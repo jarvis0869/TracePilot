@@ -104,6 +104,21 @@ Exploratory note, which does not change the decision: the 3 paired trials that d
 
 The delayed-render race itself is a real weakness of the frozen engine: it ranks a snapshot taken before a late control exists, then abstains. This is the first target of the adaptive-recovery work.
 
+## Threshold calibration sweep (amendments 9 and 10, commit `f24f12f`)
+
+Each faulted trial ran once with permissive thresholds. The full grid was then replayed exactly from the recorded recovery decisions (`benchmarks/calibration/sweep.ts`). Verified completion, out of 55 dev and 75 holdout trials:
+
+| minScore | ≤ 0.55, margin ≤ 0.10 | ≤ 0.55, margin 0.15 to 0.20 | ≥ 0.60, any margin |
+|---|---|---|---|
+| dev (selection) | 45/55 | 40/55 | 30/55 |
+| holdout (evaluation) | 65/75 [77, 93]% | 60/75 | 50/75 |
+
+- No grid point on either split produced an incorrect action or a silent failure, even minScore 0.35 with margin 0.
+- Under the pre-registered rule the default (0.55, 0.10) ties for the best dev completion and is kept. It is the loosest-safe edge of a plateau. Stricter values only lose completions on these faults.
+- Of 226 recovery decisions, the engine refused 20, all through the identity-evidence rule. On these fault types the thresholds did not separate safe from unsafe choices. The identity rule and the hard constraints did.
+- **Limitation.** The sweep covered redesign, reorder, replacement, decoy and delayed render, as pre-registered. It did not include duplicate buttons. Exact score ties happen there, and the earlier ablation showed that removing the margin gives 8 incorrect actions. The flat margin curve therefore does **not** show that the margin is unnecessary. It shows only that these five fault types do not produce near-ties. BreakingWeb did produce near-ties (margins 0.029 to 0.099), and the margin made the engine abstain rather than guess.
+- Scores are similarity scores, not probabilities. No calibrated-confidence claim is made.
+
 ## Pre-registered predictions: outcome
 
 | Prediction | Result |
