@@ -111,6 +111,8 @@ const STRATEGIES: Record<string, (c: Ctx) => Promise<Out>> = {
   D: (c) => tracepilot(c, {}),
   /** Experimental C1 + C3 (pre-registration amendment 4). */
   "D-C1C3": (c) => tracepilot(c, { ranking: { ...DEFAULT_RANKING, useContextFeatures: true }, singleSettle: true }),
+  /** EXPLORATORY, not pre-registered: C1 alone, added after H1 showed C3 lowers delayed-render completion. */
+  "D-C1": (c) => tracepilot(c, { ranking: { ...DEFAULT_RANKING, useContextFeatures: true } }),
   /** Experimental C2 (reported only). */
   "D-C2": (c) => tracepilot(c, { scaleRunBudget: true }),
 };
