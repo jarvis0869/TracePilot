@@ -136,6 +136,9 @@ Git ignores `.env`. The scripts never print the key.
 
 ## Dashboard
 
+A five-minute walkthrough is in [DEMO.md](DEMO.md).
+
+
 `pnpm dashboard` starts a local dashboard at `http://127.0.0.1:4310`. It reads only recorded traces (`.tracepilot/runs/`) and benchmark trials (`results/`). The "Live demo" page starts a real browser session for each scenario.
 
 ![Overview](docs/images/overview.png)
