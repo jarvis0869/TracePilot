@@ -25,7 +25,10 @@
     "external:validate-faults": "tsx benchmarks/external/breakingweb/validate-faults.ts",
     "external:p0b": "tsx benchmarks/external/breakingweb/p0b.ts",
     "benchmark:heldout-c": "tsx benchmarks/tracebench/run.ts heldout-c",
-    "benchmark:confirm-c1": "tsx benchmarks/tracebench/run.ts confirm-c1"
+    "benchmark:confirm-c1": "tsx benchmarks/tracebench/run.ts confirm-c1",
+    "calibrate:collect": "tsx benchmarks/calibration/sweep.ts collect --split",
+    "calibrate:report": "tsx benchmarks/calibration/sweep.ts report",
+    "llm:compare": "tsx benchmarks/llm-agent/run.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
