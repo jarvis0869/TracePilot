@@ -119,6 +119,42 @@ Each faulted trial ran once with permissive thresholds. The full grid was then r
 - **Limitation.** The sweep covered redesign, reorder, replacement, decoy and delayed render, as pre-registered. It did not include duplicate buttons. Exact score ties happen there, and the earlier ablation showed that removing the margin gives 8 incorrect actions. The flat margin curve therefore does **not** show that the margin is unnecessary. It shows only that these five fault types do not produce near-ties. BreakingWeb did produce near-ties (margins 0.029 to 0.099), and the margin made the engine abstain rather than guess.
 - Scores are similarity scores, not probabilities. No calibrated-confidence claim is made.
 
+## Adaptive recovery held-out test (amendment 11, commit `885b4a8`): not adopted
+
+A1F (primary) and A1A2 (comparator) aim to cut the 1 s wait for a missing locator without losing late-rendering elements. Development work is in [ADAPTIVE-DEV.md](ADAPTIVE-DEV.md). Every number below is verified completion on faulted trials, with Wilson 95% intervals. Latency is per trial, in ms. Analysis: `benchmarks/analysis/adaptive.ts`, output in `results/adaptive-decision.json`.
+
+**E1: TraceBench holdout tasks, fresh seeds, 345 trials.**
+
+| | D (current) | A1F | A1A2 | A1 | A2 |
+|---|---|---|---|---|---|
+| verified | 42/54 [65, 87] | 42/54 [65, 87] | 42/54 [65, 87] | 33/54 [48, 73] | 42/54 [65, 87] |
+| delayed render | 9/9 | 9/9 | 9/9 | **0/9** | 9/9 |
+| P50 / P95 | 3013 / 5888 | **1516** / 4098 | **1513** / 3619 | 1511 / 3211 | 2990 / 5943 |
+| incorrect, duplicate, silent | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
+
+All other conditions were equal across variants: redesign 12/15, reorder 12/12, replacement 3/3, decoy 3/6, duplicate 0/6 (all abstained, no duplicates) and ghost-submit 3/3.
+
+**E2: BreakingWeb, 2 new tasks, 210 trials, modified benchmark.**
+
+| Condition | B | S (Similo) | D | A1F | A1A2 | A1 | A2 |
+|---|---|---|---|---|---|---|---|
+| clean | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
+| redesign | 0/6 | 3/6, 3 wrong | 3/6 | 3/6 | 3/6 | 3/6 | 3/6 |
+| ambiguous | 0/3 | 3/3 | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| decoy | 0/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
+| swap | 0/3 | 0/3, 3 wrong | 0/3 | 0/3 | 0/3 | 0/3 | 0/3 |
+| delayed | 6/6 | 0/6, 3 wrong | 6/6 | **3/6** | **3/6** | 0/6 | 6/6 |
+| faulted total | 6/24 [12, 45] | 12/24 [31, 69] | 15/24 [43, 79] | 12/24 [31, 69] | 12/24 [31, 69] | 9/24 | 15/24 |
+| P50 / P95 | 1682 / 8207 | 1411 / 4272 | 1545 / 1855 | 907 / 1614 | 913 / 1683 | 921 / 1148 | 1545 / 1900 |
+
+"Wrong" counts clicks on a decoy, a swapped partner or another order's cancel button, plus wrong-order cancellations found by BreakingWeb's evaluator ("failed at where.symbol"). The delayed condition has no click counter, so this evaluator check is what found Similo's 3 wrong cancellations there. No TracePilot variant made a wrong action, a duplicate or a silent failure.
+
+**Decision under rule 11f.** Both candidates are safe and cut P50 latency by about half (E1) and about 41% (E2). Both fail rule 2 on E2 delayed render: 3/6 against D's 6/6, a deficit larger than the one-trial tolerance. That also makes their E2 total lower than D's (rule 3). **Neither is adopted. The engine stays as it is.** No setting was changed after the runs.
+
+**Why it failed (diagnosis after the decision).** In the delayed cancel task, A1 stops waiting before the MSFT button exists. Recovery then sees the AAPL and GOOGL "Cancel" buttons, which score almost the same (margin 0.008), and abstains as *ambiguous*. Both fallbacks fire only on *insufficient* evidence (low confidence or no candidates), so they never trigger. Abstaining was the safe result, so no wrong order was cancelled. The general lesson: failing over to recovery early exposes look-alike siblings of an element that has not rendered yet. The TraceBench delayed tasks have no look-alike siblings, so the dev data could not show this. Firing the fallback on ambiguity too might fix it, but that would be a new design and would need a new pre-registered test. It was not tried here.
+
+**Comparison with Similo.** On E2, frozen TracePilot (D) verified 15/24 against Similo's 12/24, with 0 wrong actions against Similo's 9 (redesign, swap and delayed render). P50 latency was 1545 against 1411 ms; P95 was 1855 against 4272 ms. Similo was better on ambiguous labels (3/3 against 0/3). There, its XPath and position evidence happened to be correct, while TracePilot abstained. On swap, the same evidence led Similo to the wrong button every time.
+
 ## Pre-registered predictions: outcome
 
 | Prediction | Result |
