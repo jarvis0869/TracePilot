@@ -1,0 +1,103 @@
+{
+  "scope": "dev split only, seeds 1818/1919",
+  "actions": 100,
+  "states": [
+    {
+      "state": "RESOLVING",
+      "n": 96,
+      "totalMs": 41512,
+      "p50": 6,
+      "p95": 1003
+    },
+    {
+      "state": "CLASSIFYING_FAILURE",
+      "n": 40,
+      "totalMs": 10212,
+      "p50": 255,
+      "p95": 259
+    },
+    {
+      "state": "DISCOVERING_CANDIDATES",
+      "n": 40,
+      "totalMs": 6591,
+      "p50": 158,
+      "p95": 167
+    },
+    {
+      "state": "EXECUTING",
+      "n": 56,
+      "totalMs": 1579,
+      "p50": 28,
+      "p95": 56
+    },
+    {
+      "state": "VERIFYING",
+      "n": 56,
+      "totalMs": 1501,
+      "p50": 31,
+      "p95": 58
+    },
+    {
+      "state": "RECOVERING",
+      "n": 36,
+      "totalMs": 921,
+      "p50": 20,
+      "p95": 70
+    },
+    {
+      "state": "VERIFYING_RECOVERY",
+      "n": 36,
+      "totalMs": 814,
+      "p50": 4,
+      "p95": 60
+    },
+    {
+      "state": "VALIDATING",
+      "n": 56,
+      "totalMs": 488,
+      "p50": 0,
+      "p95": 32
+    },
+    {
+      "state": "RANKING_CANDIDATES",
+      "n": 40,
+      "totalMs": 11,
+      "p50": 0,
+      "p95": 1
+    },
+    {
+      "state": "ABSTAINED",
+      "n": 4,
+      "totalMs": 1,
+      "p50": 0,
+      "p95": 0
+    },
+    {
+      "state": "SUCCEEDED",
+      "n": 92,
+      "totalMs": 0,
+      "p50": 0,
+      "p95": 1
+    },
+    {
+      "state": "POLICY_CHECK",
+      "n": 36,
+      "totalMs": 0,
+      "p50": 0,
+      "p95": 0
+    }
+  ],
+  "recoveredActions": {
+    "n": 36,
+    "p50Total": 1449,
+    "p95Total": 1603,
+    "p50Resolve": 1002,
+    "p50Discover": 158,
+    "p50Rank": 0,
+    "p50Candidates": 9
+  },
+  "plainActions": {
+    "n": 64,
+    "p50Total": 63
+  }
+}

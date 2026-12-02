@@ -265,3 +265,29 @@ export const BW_CONFIRM: BwTask[] = [
   markAll("rh_mark_notifications_read", "robinhood", "/notifications", "Mark all notifications as read"),
   markAll("reddit_mark_messages_read", "reddit", "/messages", "Mark all messages as read"),
 ];
+
+/**
+ * Adaptive-recovery held-out tasks (pre-registration amendment 11). Never used before.
+ * Checks read order rows and checkbox state, which the DOM faults do not change.
+ */
+const RH_READY = 'role=button[name="Run search"]';
+const MSFT_PENDING = '.rh-orders__row:has-text("MSFT"):has-text("pending")';
+export const BW_ADAPT: BwTask[] = [
+  {
+    id: "rh_cancel_pending_order", env: "robinhood", variant: "", fault: "", startPath: "/orders",
+    write: (u) => [
+      open(u("/orders"), RH_READY),
+      { id: "cancel", type: "click", description: "Cancel the pending MSFT order", locator: 'button[aria-label="Cancel MSFT order"]', target: { role: "button", name: "Cancel MSFT order" }, risk: "side-effecting", postconditions: [{ kind: "count", selector: MSFT_PENDING, max: 0, description: "MSFT order no longer pending" }] },
+    ],
+    check: { path: "/orders", present: [{ kind: "visible", selector: RH_READY }, { kind: "count", selector: MSFT_PENDING, max: 0 }, { kind: "count", selector: '.rh-orders__row:has-text("pending")', min: 2 }], absent: [{ kind: "visible", selector: RH_READY }, { kind: "count", selector: MSFT_PENDING, min: 1 }] },
+  },
+  {
+    id: "rh_enable_extended_hours", env: "robinhood", variant: "", fault: "", startPath: "/account",
+    write: (u) => [
+      open(u("/account"), RH_READY),
+      { id: "tick", type: "click", description: "Tick Extended Hours Trading", locator: 'label:has-text("Extended Hours Trading") input[type="checkbox"]', target: { role: "checkbox", name: "Extended Hours Trading" }, risk: "side-effecting", postconditions: [{ kind: "count", selector: 'role=checkbox[name="Extended Hours Trading"][checked=true]', min: 1, description: "box ticked" }] },
+      { id: "save", type: "click", description: "Save account settings", locator: 'button[aria-label="Save settings"]', target: { role: "button", name: "Save settings" }, risk: "side-effecting", postconditions: [{ kind: "text", selector: "body", contains: "Settings Saved", description: "save confirmed" }] },
+    ],
+    check: { path: "/account", present: [{ kind: "visible", selector: RH_READY }, { kind: "count", selector: 'role=checkbox[name="Extended Hours Trading"][checked=true]', min: 1 }], absent: [{ kind: "visible", selector: RH_READY }, { kind: "count", selector: 'role=checkbox[name="Extended Hours Trading"][checked=false]', min: 1 }] },
+  },
+];

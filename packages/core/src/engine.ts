@@ -16,7 +16,7 @@ import {
   type TargetFingerprint,
 } from "@tracepilot/recovery";
 import { checkConditions, redactUrl, type ConditionResult } from "./conditions.js";
-import { classifyActionError, firstLine, waitForDomQuiet, type Failure } from "./classify.js";
+import { classifyActionError, firstLine, waitForDomChange, waitForDomQuiet, type Failure } from "./classify.js";
 import type { ActionContract } from "./contract.js";
 import { ActionMachine, type State, type Transition } from "./machine.js";
 import { DEFAULT_POLICY, decide, type PolicyConfig, type PolicyDecision } from "@tracepilot/policy";
@@ -109,6 +109,26 @@ export interface EngineOptions {
   scaleRunBudget?: boolean;
   /** EXPERIMENTAL (C3). Skip the second DOM-quiet wait before discovery when a settle wait just ran. */
   singleSettle?: boolean;
+  /**
+   * EXPERIMENTAL (A1). Stop waiting for a missing preferred locator once the DOM
+   * has been quiet for 250 ms, instead of always waiting up to resolveTimeoutMs.
+   */
+  adaptiveResolve?: boolean;
+  /**
+   * EXPERIMENTAL (A2). When ranking abstains because no candidate is good enough
+   * (low confidence or no candidates; never ambiguity or missing identity evidence),
+   * wait once for the DOM to change, then re-resolve and, if needed, re-rank.
+   * Thresholds, margin, identity rule and policy are unchanged.
+   */
+  reobserve?: boolean;
+  /**
+   * EXPERIMENTAL (A1F). With adaptiveResolve: when ranking finds no good-enough
+   * candidate (low confidence or none), fall back to the original path: keep
+   * waiting for the preferred locator for the part of the original waits
+   * (resolveTimeoutMs, then the 1500 ms settle window) that A1 did not use,
+   * then re-resolve. Never waits longer than the original path would have.
+   */
+  adaptiveFallback?: boolean;
   /** Ablation: skip declared postconditions (implicit fill/select checks still run). */
   verifyPostconditions?: boolean;
   /** Disable all recovery (baseline mode). */
@@ -268,6 +288,10 @@ export async function executeAction(
   let failure: Failure | undefined;
   let settleUsed = false;
   let justSettled = false;
+  let reobserved = false;
+  let resolveWaitedMs = 0;
+  let settleWaitedMs = 0;
+  const SETTLE_MAX_MS = 1500;
   let recoveriesHere = 0;
   const needsElement = ["click", "fill", "select", "read"].includes(action.type);
 
@@ -279,7 +303,14 @@ export async function executeAction(
       const candidate = action.locator ? page.locator(action.locator) : action.target ? targetLocator(page, action.target) : undefined;
       if (!candidate) return { cls: "SELECTOR_MISSING", message: "no usable locator could be derived from the target", dispatch: "not-dispatched" };
       const budget = Math.min(resolveTimeoutMs, Math.max(250, remaining() / 4));
-      await candidate.first().waitFor({ state: "attached", timeout: budget }).catch(() => undefined);
+      const appeared = candidate.first().waitFor({ state: "attached", timeout: budget }).then(
+        () => true,
+        () => false,
+      );
+      const tw = performance.now();
+      if (opts.adaptiveResolve) await Promise.race([appeared, waitForDomQuiet(page, 250, budget).then(() => false)]);
+      else await appeared;
+      resolveWaitedMs = Math.max(resolveWaitedMs, performance.now() - tw);
       const n = await candidate.count();
       if (n === 0) return { cls: "SELECTOR_MISSING", message: `preferred locator matched 0 elements within ${Math.round(budget)} ms`, dispatch: "not-dispatched", matchCount: 0 };
       if (n > 1) return { cls: "SELECTOR_AMBIGUOUS", message: `preferred locator matched ${n} elements`, dispatch: "not-dispatched", matchCount: n };
@@ -389,7 +420,8 @@ export async function executeAction(
     // Delayed render: give the DOM one event-driven chance to settle, then re-resolve.
     if (failure.cls === "SELECTOR_MISSING" && action.locator && !settleUsed) {
       settleUsed = true;
-      const q = await waitForDomQuiet(page, 250, Math.min(1500, remaining()));
+      const q = await waitForDomQuiet(page, 250, Math.min(SETTLE_MAX_MS, remaining()));
+      settleWaitedMs = q.ms;
       justSettled = true;
       const n = await page.locator(action.locator).count().catch(() => 0);
       if (n === 1) {
@@ -455,6 +487,34 @@ export async function executeAction(
       };
       if (rk.decision.kind === "abstain") {
         rec.result = "abstained";
+        // A1F: A1 gave up early and the evidence is insufficient: spend the rest of the original resolve budget.
+        if (opts.adaptiveResolve && opts.adaptiveFallback && !reobserved && action.locator && (rk.decision.reason === "low-confidence" || rk.decision.reason === "no-candidates")) {
+          reobserved = true;
+          // The original path would have waited up to resolveTimeoutMs, then up to SETTLE_MAX_MS: return only what A1 did not use.
+          const left = Math.min(resolveTimeoutMs - resolveWaitedMs + (SETTLE_MAX_MS - settleWaitedMs), remaining() - 300);
+          if (left > 0) {
+            const ok = await page.locator(action.locator).first().waitFor({ state: "attached", timeout: left }).then(() => true, () => false);
+            if (ok) {
+              r.timings.recoveryMs += performance.now() - tRec;
+              go("RESOLVING", `fallback: ${rk.decision.reason}; preferred locator appeared within the original resolve budget`);
+              failure = await resolve();
+              continue;
+            }
+          }
+        }
+        // A2: not enough evidence yet. The page may still be rendering: observe once more.
+        if (opts.reobserve && !reobserved && (rk.decision.reason === "low-confidence" || rk.decision.reason === "no-candidates") && remaining() > 400) {
+          reobserved = true;
+          const ch = await waitForDomChange(page, Math.min(1500, remaining() - 300));
+          // The element may have appeared between the snapshot and the start of the wait.
+          const appearedMeanwhile = action.locator ? (await page.locator(action.locator).count().catch(() => 0)) > 0 : false;
+          if (ch.changed || appearedMeanwhile) {
+            r.timings.recoveryMs += performance.now() - tRec;
+            go("RESOLVING", `re-observe: ${rk.decision.reason}; ${ch.changed ? `DOM changed within ${ch.ms} ms` : "preferred locator now matches"}`);
+            failure = await resolve();
+            continue;
+          }
+        }
         r.timings.recoveryMs += performance.now() - tRec;
         const why =
           rk.decision.reason === "ambiguous"

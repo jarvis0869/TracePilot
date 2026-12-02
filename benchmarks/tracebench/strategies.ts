@@ -125,3 +125,12 @@ export const CONFIRM_C1: Record<string, Strategy> = {
   "D-learned": tracepilot({}, undefined, LEARNED),
   "D-C1-learned": tracepilot({ ranking: { ...DEFAULT_RANKING, useContextFeatures: true } }, undefined, LEARNED),
 };
+
+/** Adaptive recovery (amendment 11). Each option alone and both together. */
+export const ADAPTIVE: Record<string, Strategy> = {
+  D: tracepilot(),
+  "D-A1": tracepilot({ adaptiveResolve: true }),
+  "D-A2": tracepilot({ reobserve: true }),
+  "D-A1A2": tracepilot({ adaptiveResolve: true, reobserve: true }),
+  "D-A1F": tracepilot({ adaptiveResolve: true, adaptiveFallback: true }),
+};

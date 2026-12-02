@@ -15,7 +15,15 @@ import type { BrowserContext } from "playwright";
 /** A target: plain CSS, optionally filtered by exact text or by the label of its row. */
 export interface Spec { css: string; text?: string; rowLabel?: string }
 export interface Rename extends Spec { label: string; newText?: string }
-export interface DomFaults { renames: Rename[]; decoys: Spec[]; swap?: { target: Spec; partner: Spec; rename: { label: string; newText: string } } }
+export interface DomFaults {
+  renames: Rename[];
+  decoys: Spec[];
+  swap?: { target: Spec; partner: Spec; rename: { label: string; newText: string } };
+  /** ambiguous: relabel look-alike controls so that only their row distinguishes them. */
+  ambiguous?: Rename[];
+  /** delayed: detach the target when it first renders and re-attach it after ms. */
+  delay?: { spec: Spec; ms: number };
+}
 
 /** Pre-registered in docs/external/PREREGISTRATION.md (amendment 2). */
 export const P0B_FAULTS: Record<string, DomFaults> = {
@@ -69,6 +77,27 @@ Object.assign(P0B_FAULTS, {
   },
 } satisfies Record<string, DomFaults>);
 
+/** Adaptive-recovery held-out faults (pre-registration amendment 11). */
+const CANCEL_MSFT = { css: 'button[aria-label="Cancel MSFT order"]' };
+Object.assign(P0B_FAULTS, {
+  rh_cancel_pending_order: {
+    renames: [{ ...CANCEL_MSFT, label: "Withdraw MSFT order", newText: "Withdraw" }],
+    decoys: [CANCEL_MSFT],
+    swap: { target: CANCEL_MSFT, partner: { css: 'button[aria-label="Cancel AAPL order"]' }, rename: { label: "Cancel order", newText: "Cancel" } },
+    ambiguous: [
+      { ...CANCEL_MSFT, label: "Cancel order" },
+      { css: 'button[aria-label="Cancel AAPL order"]', label: "Cancel order" },
+      { css: 'button[aria-label="Cancel GOOGL order"]', label: "Cancel order" },
+    ],
+    delay: { spec: CANCEL_MSFT, ms: 1200 },
+  },
+  rh_enable_extended_hours: {
+    renames: [{ css: 'button[aria-label="Save settings"]', label: "Apply changes", newText: "Apply changes" }],
+    decoys: [{ css: 'button[aria-label="Save settings"]' }],
+    delay: { spec: { css: 'button[aria-label="Save settings"]' }, ms: 1200 },
+  },
+} satisfies Record<string, DomFaults>);
+
 /** Held-out faults (pre-registration amendment 4). */
 Object.assign(P0B_FAULTS, {
   booking_change_language: { renames: [{ css: "main button", text: "Save Settings", label: "Apply settings", newText: "Apply settings" }], decoys: [{ css: "main button", text: "Save Settings" }] },
@@ -89,7 +118,8 @@ const SCRIPT = String.raw`
       for (const l of document.querySelectorAll('label[for="' + CSS.escape(old) + '"]')) l.htmlFor = neu;
       el.id = neu;
     }
-    if (cfg.rename) for (const r of cfg.faults.renames) for (const el of q(r)) {
+    const renames = cfg.rename ? cfg.faults.renames : cfg.ambiguous ? (cfg.faults.ambiguous || []) : [];
+    for (const r of renames) for (const el of q(r)) {
       if (el.getAttribute("aria-label") !== r.label) el.setAttribute("aria-label", r.label);
       // Change the existing text node in place, so React keeps its node references.
       if (r.newText && el.childNodes.length === 1 && el.firstChild.nodeType === 3 && el.firstChild.nodeValue.trim() !== r.newText) el.firstChild.nodeValue = r.newText;
@@ -121,18 +151,32 @@ const SCRIPT = String.raw`
     if (t.childNodes.length === 1 && t.firstChild.nodeType === 3) t.firstChild.nodeValue = sw.rename.newText;
     p.addEventListener("click", () => { if (window.__tpDecoy) window.__tpDecoy(); }, true);
   };
-  const start = () => { apply(); swap(); new MutationObserver(() => { apply(); swap(); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["id", "aria-label"] }); };
+  // delayed: the first time the target renders, take it out and put it back after ms.
+  const delay = () => {
+    const d = cfg.delayed && cfg.faults.delay;
+    if (!d) return;
+    for (const el of q(d.spec)) {
+      if (el.hasAttribute("data-delayed")) continue;
+      el.setAttribute("data-delayed", "1");
+      const mark = document.createComment("delayed");
+      el.replaceWith(mark);
+      setTimeout(() => { if (mark.parentNode) mark.replaceWith(el); }, d.ms);
+    }
+  };
+  const start = () => { apply(); swap(); delay(); new MutationObserver(() => { apply(); swap(); delay(); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["id", "aria-label"] }); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 }`;
 
+export type Condition = "clean" | "redesign" | "decoy" | "swap" | "ambiguous" | "delayed";
+
 /** Install the faults for one condition on a browser context. Returns a counter of decoy clicks. */
-export async function installDomFaults(ctx: BrowserContext, task: string, condition: "clean" | "redesign" | "decoy" | "swap"): Promise<{ decoyClicks: () => number }> {
+export async function installDomFaults(ctx: BrowserContext, task: string, condition: Condition): Promise<{ decoyClicks: () => number }> {
   let clicks = 0;
   await ctx.exposeBinding("__tpDecoy", () => {
     clicks++;
   });
   if (condition !== "clean") {
-    const cfg = { faults: P0B_FAULTS[task], mutateIds: true, rename: condition === "redesign", decoy: condition === "decoy", swap: condition === "swap" };
+    const cfg = { faults: P0B_FAULTS[task], mutateIds: true, rename: condition === "redesign", decoy: condition === "decoy", swap: condition === "swap", ambiguous: condition === "ambiguous", delayed: condition === "delayed" };
     await ctx.addInitScript(`(${SCRIPT})(${JSON.stringify(cfg)})`);
   }
   return { decoyClicks: () => clicks };

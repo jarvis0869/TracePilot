@@ -1,0 +1,171 @@
+trial,strategy,task,split,condition,faults,seed,reported,indeterminate,correct,incorrect,duplicate,recoveriesAttempted,recoveriesSucceeded,recoveryMs,sessionMs,totalMs,failedAction,reason,provider,sessionId,worker
+0,D-A1A2,search,dev,replacement,component-replacement,1818,SUCCEEDED,false,true,false,false,0,0,0,112,416,,,local,local-1525-2,0
+1,D,settings,dev,redesign,"text-change,id-mutation",1919,ABSTAINED,false,false,false,false,0,0,162,552,1515,open-dialog,"best candidate <button#open-g5jhw> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-1,1
+2,D,settings,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,576,84,4417,,,local,local-1525-3,0
+3,D-A1A2,search,dev,decoy,"similar-decoy,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,429,107,1520,,,local,local-1525-2,1
+4,D,search,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,0,0,0,82,808,,,local,local-1525-3,1
+5,D-A1F,settings,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,77,366,,,local,local-1525-4,1
+6,D-A2,settings,dev,redesign,"text-change,id-mutation",1919,ABSTAINED,false,false,false,false,0,0,160,112,1505,open-dialog,"best candidate <button#open-g5jhw> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-4,0
+7,D-A1F,settings,dev,decoy,"similar-decoy,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,2504,86,4107,save,low confidence: best score 0.569 < 0.65,local,local-1525-5,1
+8,D,settings,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,0,0,0,97,875,,,local,local-1525-5,0
+9,D-A2,search,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,91,206,,,local,local-1525-6,0
+10,D-A1A2,search,dev,delayed,delayed-render,1919,SUCCEEDED,false,true,false,false,0,0,978,83,1699,,,local,local-1525-7,0
+11,D,search,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,416,78,2990,,,local,local-1525-6,1
+12,D-A1F,search,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,1,1,333,83,1426,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-8,0
+13,D-A1F,search,dev,decoy,"similar-decoy,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,421,85,1511,,,local,local-1525-9,0
+14,D-A1F,settings,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,546,81,2148,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-7,1
+15,D,settings,dev,decoy,"similar-decoy,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,508,105,4357,save,low confidence: best score 0.569 < 0.65,local,local-1525-10,0
+16,D-A1F,deploy,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,601,112,2204,,,local,local-1525-8,1
+17,D,settings,dev,redesign,"text-change,id-mutation",1818,ABSTAINED,false,false,false,false,0,0,160,87,1483,open-dialog,"best candidate <button#open-7rncv> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-9,1
+18,D,deploy,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,615,85,4458,,,local,local-1525-11,0
+19,D,search,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,430,70,3011,,,local,local-1525-10,1
+20,D-A1,settings,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,528,100,2150,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-11,1
+21,D-A2,settings,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,591,98,4427,,,local,local-1525-12,0
+22,D-A2,search,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,0,0,0,89,799,,,local,local-1525-12,1
+23,D-A2,search,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,89,215,,,local,local-1525-13,1
+24,D-A1,search,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,425,82,1512,,,local,local-1525-14,1
+25,D,search,dev,replacement,component-replacement,1919,SUCCEEDED,false,true,false,false,0,0,0,88,225,,,local,local-1525-13,0
+26,D,deploy,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,612,121,4459,,,local,local-1525-14,0
+27,D-A2,deploy,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,87,249,,,local,local-1525-15,1
+28,D-A1A2,search,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,413,99,1494,,,local,local-1525-16,1
+29,D-A1,settings,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,517,76,2130,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-17,1
+30,D-A1,settings,dev,delayed,delayed-render,1919,ABSTAINED,false,false,false,false,0,0,159,124,941,save,low confidence: best score 0.34 < 0.65,local,local-1525-15,0
+31,D-A1A2,settings,dev,decoy,"similar-decoy,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,2010,150,3629,save,low confidence: best score 0.569 < 0.65,local,local-1525-18,1
+32,D-A2,search,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,1,1,328,81,2917,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-16,0
+33,D-A1,search,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,1,1,326,86,1424,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-19,1
+34,D-A1F,deploy,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,97,268,,,local,local-1525-17,0
+35,D-A1F,search,dev,delayed,delayed-render,1919,SUCCEEDED,false,true,false,false,0,0,857,74,1585,,,local,local-1525-18,0
+36,D-A1A2,settings,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,515,84,2114,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-20,1
+37,D-A1,search,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,421,80,1506,,,local,local-1525-19,0
+38,D,search,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,1,1,329,84,2909,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-21,1
+39,D-A1,settings,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,81,279,,,local,local-1525-20,0
+40,D-A1F,deploy,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,609,79,2217,,,local,local-1525-21,0
+41,D-A2,settings,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,88,258,,,local,local-1525-22,1
+42,D-A1A2,search,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,1,1,290,92,913,,,local,local-1525-22,0
+43,D,settings,dev,delayed,delayed-render,1919,SUCCEEDED,false,true,false,false,1,1,371,93,1795,,,local,local-1525-23,1
+44,D-A1A2,search,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,1,1,330,76,1413,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-23,0
+45,D-A1F,settings,dev,delayed,delayed-render,1919,SUCCEEDED,false,true,false,false,0,0,946,77,1712,,,local,local-1525-24,1
+46,D-A1A2,search,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,444,86,1551,,,local,local-1525-24,0
+47,D-A2,search,dev,delayed,delayed-render,1919,SUCCEEDED,false,true,false,false,1,1,286,74,1713,,,local,local-1525-25,1
+48,D-A1A2,settings,dev,redesign,"text-change,id-mutation",1818,ABSTAINED,false,false,false,false,0,0,160,87,739,open-dialog,"best candidate <button#open-7rncv> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-25,0
+49,D-A2,deploy,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,608,81,4444,,,local,local-1525-26,0
+50,D,search,dev,delayed,delayed-render,1919,SUCCEEDED,false,true,false,false,1,1,308,94,1697,,,local,local-1525-26,1
+51,D-A1A2,search,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,86,209,,,local,local-1525-27,1
+52,D-A1F,settings,dev,redesign,"text-change,id-mutation",1818,ABSTAINED,false,false,false,false,0,0,159,94,748,open-dialog,"best candidate <button#open-7rncv> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-28,1
+53,D-A1F,search,dev,replacement,component-replacement,1919,SUCCEEDED,false,true,false,false,0,0,0,83,208,,,local,local-1525-29,1
+54,D,search,dev,replacement,component-replacement,1818,SUCCEEDED,false,true,false,false,0,0,0,92,242,,,local,local-1525-30,1
+55,D-A1F,search,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,411,117,1497,,,local,local-1525-27,0
+56,D-A2,deploy,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,85,257,,,local,local-1525-31,1
+57,D-A1F,search,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,408,75,1487,,,local,local-1525-32,1
+58,D-A2,settings,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,505,80,4330,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-28,0
+59,D-A1A2,deploy,dev,ghost-submit,ghost-submit,1818,ABSTAINED,true,true,false,false,0,0,0,72,3203,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-33,1
+60,D-A1F,search,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,1,1,260,84,884,,,local,local-1525-34,1
+61,D,search,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,459,69,3048,,,local,local-1525-29,0
+62,D-A1F,settings,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,505,87,2112,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-35,1
+63,D-A1A2,search,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,406,157,1489,,,local,local-1525-36,1
+64,D-A2,search,dev,decoy,"similar-decoy,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,427,94,3003,,,local,local-1525-30,0
+65,D-A1A2,deploy,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,631,90,2237,,,local,local-1525-37,1
+66,D-A2,settings,dev,redesign,"text-change,id-mutation",1818,ABSTAINED,false,false,false,false,0,0,160,80,1498,open-dialog,"best candidate <button#open-7rncv> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-31,0
+67,D-A1,deploy,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,625,88,2229,,,local,local-1525-38,1
+68,D-A1F,deploy,dev,ghost-submit,ghost-submit,1919,ABSTAINED,true,true,false,false,0,0,0,84,3207,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-32,0
+69,D-A1,settings,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,586,87,2189,,,local,local-1525-39,1
+70,D-A2,search,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,1,1,347,78,2933,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-33,0
+71,D-A1,settings,dev,redesign,"text-change,id-mutation",1919,ABSTAINED,false,false,false,false,0,0,165,110,773,open-dialog,"best candidate <button#open-g5jhw> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-40,1
+72,D-A1,deploy,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,646,105,2275,,,local,local-1525-41,1
+73,D-A1F,settings,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,88,289,,,local,local-1525-34,0
+74,D-A1,deploy,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,149,300,,,local,local-1525-35,0
+75,D,search,dev,decoy,"similar-decoy,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,431,92,3044,,,local,local-1525-42,1
+76,D,search,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,81,236,,,local,local-1525-36,0
+77,D-A1A2,deploy,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,88,271,,,local,local-1525-37,0
+78,D-A1,search,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,1,1,339,85,1431,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-38,0
+79,D-A1A2,settings,dev,decoy,"similar-decoy,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,2019,83,3658,save,low confidence: best score 0.569 < 0.65,local,local-1525-39,0
+80,D-A1A2,search,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,423,106,1524,,,local,local-1525-43,1
+81,D-A1,search,dev,replacement,component-replacement,1919,SUCCEEDED,false,true,false,false,0,0,0,112,218,,,local,local-1525-44,1
+82,D-A1A2,search,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,1,1,327,77,1423,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-45,1
+83,D-A1A2,settings,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,75,303,,,local,local-1525-40,0
+84,D,settings,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,521,78,4363,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-46,1
+85,D-A1A2,deploy,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,602,93,2204,,,local,local-1525-41,0
+86,D,deploy,dev,ghost-submit,ghost-submit,1919,ABSTAINED,true,true,false,false,0,0,0,89,3216,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-42,0
+87,D-A1F,settings,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,1,1,319,84,976,,,local,local-1525-47,1
+88,D-A2,search,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,430,113,3012,,,local,local-1525-48,1
+89,D-A2,search,dev,replacement,component-replacement,1919,SUCCEEDED,false,true,false,false,0,0,0,80,200,,,local,local-1525-43,0
+90,D-A1,search,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,93,218,,,local,local-1525-44,0
+91,D-A1A2,search,dev,replacement,component-replacement,1919,SUCCEEDED,false,true,false,false,0,0,0,78,232,,,local,local-1525-45,0
+92,D-A1F,search,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,451,85,1535,,,local,local-1525-46,0
+93,D-A1A2,search,dev,decoy,"similar-decoy,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,455,72,1646,,,local,local-1525-49,1
+94,D-A1F,deploy,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,90,280,,,local,local-1525-47,0
+95,D,search,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,85,218,,,local,local-1525-48,0
+96,D-A1A2,deploy,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,84,257,,,local,local-1525-49,0
+97,D-A1,search,dev,replacement,component-replacement,1818,SUCCEEDED,false,true,false,false,0,0,0,131,271,,,local,local-1525-50,0
+98,D-A1,settings,dev,redesign,"text-change,id-mutation",1818,ABSTAINED,false,false,false,false,0,0,162,107,738,open-dialog,"best candidate <button#open-7rncv> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-50,1
+99,D,search,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,1,1,332,90,2933,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-51,0
+100,D-A1,search,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,1,1,273,82,886,,,local,local-1525-51,1
+101,D-A1F,settings,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,596,78,2193,,,local,local-1525-52,1
+102,D-A2,search,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,413,80,2982,,,local,local-1525-52,0
+103,D,deploy,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,95,258,,,local,local-1525-53,1
+104,D-A2,settings,dev,decoy,"similar-decoy,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,2028,85,5865,save,low confidence: best score 0.569 < 0.65,local,local-1525-54,1
+105,D-A1,search,dev,delayed,delayed-render,1919,ABSTAINED,false,false,false,false,0,0,158,99,784,submit-search,low confidence: best score 0.194 < 0.55,local,local-1525-53,0
+106,D-A1,deploy,dev,ghost-submit,ghost-submit,1818,ABSTAINED,true,true,false,false,0,0,0,79,3200,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-54,0
+107,D-A1,settings,dev,decoy,"similar-decoy,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,529,105,2210,save,low confidence: best score 0.569 < 0.65,local,local-1525-55,0
+108,D-A1A2,search,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,161,229,,,local,local-1525-55,1
+109,D-A2,search,dev,replacement,component-replacement,1818,SUCCEEDED,false,true,false,false,0,0,0,82,218,,,local,local-1525-56,1
+110,D-A1A2,settings,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,617,100,2221,,,local,local-1525-57,1
+111,D,settings,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,89,300,,,local,local-1525-56,0
+112,D,search,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,418,87,3001,,,local,local-1525-57,0
+113,D-A1F,search,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,84,224,,,local,local-1525-58,1
+114,D-A2,deploy,dev,ghost-submit,ghost-submit,1919,ABSTAINED,true,true,false,false,0,0,0,81,3240,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-59,1
+115,D-A2,settings,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,86,266,,,local,local-1525-58,0
+116,D-A1F,search,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,458,80,1562,,,local,local-1525-59,0
+117,D-A1F,settings,dev,redesign,"text-change,id-mutation",1919,ABSTAINED,false,false,false,false,0,0,184,105,805,open-dialog,"best candidate <button#open-g5jhw> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-60,1
+118,D-A1,search,dev,decoy,"similar-decoy,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,427,172,1527,,,local,local-1525-61,1
+119,D,search,dev,decoy,"similar-decoy,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,449,104,3061,,,local,local-1525-60,0
+120,D-A1,settings,dev,decoy,"similar-decoy,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,534,77,2133,save,low confidence: best score 0.569 < 0.65,local,local-1525-62,1
+121,D-A2,search,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,441,97,3018,,,local,local-1525-61,0
+122,D,deploy,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,615,80,4455,,,local,local-1525-63,1
+123,D-A1A2,settings,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,611,102,2228,,,local,local-1525-62,0
+124,D,settings,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,107,326,,,local,local-1525-64,1
+125,D-A2,deploy,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,602,129,4462,,,local,local-1525-63,0
+126,D,settings,dev,decoy,"similar-decoy,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,520,81,4364,save,low confidence: best score 0.569 < 0.65,local,local-1525-65,1
+127,D-A1A2,settings,dev,redesign,"text-change,id-mutation",1919,ABSTAINED,false,false,false,false,0,0,162,107,745,open-dialog,"best candidate <button#open-g5jhw> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-1525-64,0
+128,D-A1F,search,dev,decoy,"similar-decoy,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,430,87,1525,,,local,local-1525-66,1
+129,D-A2,deploy,dev,ghost-submit,ghost-submit,1818,ABSTAINED,true,true,false,false,0,0,0,103,3208,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-65,0
+130,D-A1A2,settings,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,524,91,2126,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-67,1
+131,D,deploy,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,603,79,4494,,,local,local-1525-68,1
+132,D-A2,settings,dev,decoy,"similar-decoy,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,2028,111,5877,save,low confidence: best score 0.569 < 0.65,local,local-1525-66,0
+133,D-A2,settings,dev,duplicate,"duplicate-buttons,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,550,84,4407,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-69,1
+134,D-A1,deploy,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,617,92,2219,,,local,local-1525-67,0
+135,D-A1F,search,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,88,212,,,local,local-1525-68,0
+136,D-A1,deploy,dev,ghost-submit,ghost-submit,1919,ABSTAINED,true,true,false,false,0,0,0,101,3251,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-69,0
+137,D,settings,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,572,103,4420,,,local,local-1525-70,1
+138,D-A2,search,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,419,84,2999,,,local,local-1525-70,0
+139,D,deploy,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,82,246,,,local,local-1525-71,1
+140,D-A1A2,settings,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,87,253,,,local,local-1525-72,1
+141,D-A1A2,settings,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,1,1,320,85,1010,,,local,local-1525-73,1
+142,D-A1,deploy,dev,clean,,1818,SUCCEEDED,false,true,false,false,0,0,0,73,244,,,local,local-1525-71,0
+143,D-A2,deploy,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,613,120,4512,,,local,local-1525-74,1
+144,D-A1,search,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,2,2,422,122,1523,,,local,local-1525-72,0
+145,D-A1F,search,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,1,1,329,84,1417,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-73,0
+146,D-A2,search,dev,decoy,"similar-decoy,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,402,82,2978,,,local,local-1525-74,0
+147,D-A2,settings,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,620,80,4460,,,local,local-1525-75,1
+148,D-A1F,settings,dev,reorder,"dom-reorder,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,587,101,2202,,,local,local-1525-75,0
+149,D-A1,settings,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,1,1,329,109,990,,,local,local-1525-76,0
+150,D-A1F,settings,dev,decoy,"similar-decoy,id-mutation",1919,ABSTAINED,false,false,false,false,2,2,2530,85,4126,save,low confidence: best score 0.569 < 0.65,local,local-1525-76,1
+151,D-A2,settings,dev,delayed,delayed-render,1818,SUCCEEDED,false,true,false,false,0,0,0,81,952,,,local,local-1525-77,0
+152,D-A1F,deploy,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,580,87,2198,,,local,local-1525-78,0
+153,D-A1,deploy,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,604,107,2204,,,local,local-1525-77,1
+154,D-A1A2,deploy,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,597,86,2214,,,local,local-1525-79,0
+155,D,settings,dev,duplicate,"duplicate-buttons,id-mutation",1818,ABSTAINED,false,false,false,false,2,2,512,118,4350,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-1525-78,1
+156,D-A1F,deploy,dev,ghost-submit,ghost-submit,1818,ABSTAINED,true,true,false,false,0,0,0,81,3214,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-80,0
+157,D-A1,settings,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,80,249,,,local,local-1525-81,0
+158,D-A1F,search,dev,replacement,component-replacement,1818,SUCCEEDED,false,true,false,false,0,0,0,77,216,,,local,local-1525-82,0
+159,D-A1A2,settings,dev,delayed,delayed-render,1919,SUCCEEDED,false,true,false,false,0,0,1025,117,1849,,,local,local-1525-83,0
+160,D-A2,settings,dev,delayed,delayed-render,1919,SUCCEEDED,false,true,false,false,1,1,381,138,1832,,,local,local-1525-79,1
+161,D-A1F,deploy,dev,redesign,"text-change,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,611,201,2226,,,local,local-1525-84,0
+162,D-A1,settings,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,3,3,594,121,2230,,,local,local-1525-80,1
+163,D,deploy,dev,ghost-submit,ghost-submit,1818,ABSTAINED,true,true,false,false,0,0,0,130,3282,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-81,1
+164,D-A1,search,dev,reorder,"dom-reorder,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,419,146,1548,,,local,local-1525-85,0
+165,D-A1,search,dev,clean,,1919,SUCCEEDED,false,true,false,false,0,0,0,74,217,,,local,local-1525-86,0
+166,D-A1A2,deploy,dev,ghost-submit,ghost-submit,1919,ABSTAINED,true,true,false,false,0,0,0,80,3192,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-1525-87,0
+167,D-A1,search,dev,decoy,"similar-decoy,id-mutation",1818,SUCCEEDED,false,true,false,false,2,2,402,74,1482,,,local,local-1525-82,1
+168,D-A2,deploy,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,595,75,4435,,,local,local-1525-83,1
+169,D-A1A2,deploy,dev,redesign,"text-change,id-mutation",1919,SUCCEEDED,false,true,false,false,3,3,619,76,2216,,,local,local-1525-88,0

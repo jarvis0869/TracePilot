@@ -32,7 +32,8 @@ export const TRANSITIONS: Readonly<Record<State, readonly State[]>> = {
   // RESOLVING: re-resolve after the DOM settles (delayed render / detached element).
   CLASSIFYING_FAILURE: ["RESOLVING", "DISCOVERING_CANDIDATES", "POLICY_CHECK", "ABSTAINED", "FAILED"],
   DISCOVERING_CANDIDATES: ["RANKING_CANDIDATES", "FAILED"],
-  RANKING_CANDIDATES: ["POLICY_CHECK", "ABSTAINED"],
+  // RESOLVING: re-observe once after the DOM changes when evidence was insufficient (experimental A2).
+  RANKING_CANDIDATES: ["POLICY_CHECK", "ABSTAINED", "RESOLVING"],
   POLICY_CHECK: ["RECOVERING", "ABSTAINED", "FAILED"],
   RECOVERING: ["VERIFYING_RECOVERY", "CLASSIFYING_FAILURE", "ABSTAINED", "FAILED"],
   // CLASSIFYING_FAILURE only while the recovery budget allows another attempt.

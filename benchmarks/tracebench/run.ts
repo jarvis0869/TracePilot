@@ -11,7 +11,7 @@ import { parseArgs } from "node:util";
 import { CONDITIONS, conditionApplies, rng, startFixtureServer, TASKS, type TaskDef } from "@tracepilot/fixtures";
 import { parseWorkflow } from "@tracepilot/core";
 import { providerFromEnv, type BrowserProvider } from "@tracepilot/steel";
-import { ABLATIONS, CONFIRM_C1, GENERALIZATION, LEARNED, STRATEGIES, type Strategy } from "./strategies.js";
+import { ABLATIONS, ADAPTIVE, CONFIRM_C1, GENERALIZATION, LEARNED, STRATEGIES, type Strategy } from "./strategies.js";
 import { MemoryFingerprintStore, runWorkflow } from "@tracepilot/core";
 import { groupBy, summarize, toCsv, type Trial } from "./metrics.js";
 
@@ -33,6 +33,12 @@ const PROFILES: Record<string, Profile> = {
   standard: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: STRATEGIES },
   full: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "replacement", "decoy", "duplicate", "ghost-submit", "network", "nav-divergence"], seeds: 5, strategies: STRATEGIES },
   "confirm-c1": { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: CONFIRM_C1, learn: true, seedOffset: 3 },
+  // Development only: dev-split tasks, seeds 1818 and 1919.
+  "adaptive-dev": { tasks: TASKS.filter((t) => t.split === "dev").map((t) => t.id), conditions: ["redesign", "reorder", "replacement", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 2, strategies: ADAPTIVE, seedOffset: 17 },
+  // Development only: delayed render on dev tasks, 10 seeds 3131..4040.
+  "adaptive-dev-delayed": { tasks: TASKS.filter((t) => t.split === "dev").map((t) => t.id), conditions: ["delayed"], seeds: 10, strategies: ADAPTIVE, seedOffset: 30 },
+  // Held-out evaluation (amendment 11): holdout-split tasks, fresh seeds 2020, 2121, 2222.
+  "adaptive-heldout": { tasks: TASKS.filter((t) => t.split === "holdout").map((t) => t.id), conditions: ["redesign", "reorder", "replacement", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: ADAPTIVE, seedOffset: 19 },
   "heldout-c": { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: GENERALIZATION },
   ablation: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit", "network"], seeds: 3, strategies: ABLATIONS },
 };

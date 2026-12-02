@@ -69,3 +69,28 @@ export async function waitForDomQuiet(page: Page, quietMs = 250, maxMs = 1500): 
     .catch(() => false)) as boolean;
   return { settled, ms: Math.round(performance.now() - t0) };
 }
+
+/**
+ * Wait for the DOM to change at all, then for it to be quiet for quietMs.
+ * Resolves { changed: false } if nothing changes within maxMs.
+ * Event-driven (MutationObserver); used to re-observe when the page may still be rendering.
+ */
+export async function waitForDomChange(page: Page, maxMs = 1500, quietMs = 150): Promise<{ changed: boolean; ms: number }> {
+  const t0 = performance.now();
+  // A string expression, like waitForDomQuiet: a function argument would be serialized with
+  // build-tool helpers (e.g. esbuild's __name) that do not exist inside the page.
+  const max = Math.max(0, Math.round(maxMs));
+  const quiet = Math.max(0, Math.round(quietMs));
+  const changed = (await page
+    .evaluate(
+      `new Promise((resolve) => {
+        let seen = false, timer;
+        const done = (v) => { obs.disconnect(); clearTimeout(timer); clearTimeout(cap); resolve(v); };
+        const obs = new MutationObserver(() => { seen = true; clearTimeout(timer); timer = setTimeout(() => done(true), ${quiet}); });
+        obs.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+        const cap = setTimeout(() => done(seen), ${max});
+      })`,
+    )
+    .catch(() => false)) as boolean;
+  return { changed, ms: Math.round(performance.now() - t0) };
+}
