@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@tracepilot/core": ["packages/core/src/index.ts"],
+      "@tracepilot/recovery": ["packages/recovery/src/index.ts"],
+      "@tracepilot/steel": ["packages/steel/src/index.ts"],
+      "@tracepilot/policy": ["packages/policy/src/index.ts"],
+      "@tracepilot/fixtures": ["apps/fixtures/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src", "apps/*/src", "tests", "scripts", "vitest.config.ts"]
+}

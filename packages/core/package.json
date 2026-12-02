@@ -1,0 +1,15 @@
+{
+  "name": "@tracepilot/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@tracepilot/recovery": "workspace:*",
+    "@tracepilot/policy": "workspace:*",
+    "playwright": "1.65.2",
+    "zod": "^4.6.7"
+  }
+}
