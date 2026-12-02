@@ -27,7 +27,7 @@ for (const task of BW_TASKS.filter((t) => !process.env.ONLY || t.id === process.
       }
       const loc = page.locator(sel + ":not([data-decoy])").first(); if (process.env.ONLY) console.log("  ", a.id, sel, await loc.count());
       if (a.type === "click") await loc.click({ timeout: 5000 }); else if (a.type === "fill") await loc.fill(a.value!, { timeout: 5000 }); else if (a.type === "select") await loc.selectOption(a.value!, { timeout: 5000 });
-    } catch (e) { err = `${a.id}: ${String(e).split("\n")[0].slice(0, 90)}`; break; }
+    } catch (e) { err = `${a.id}: ${String(e).split("\n")[0]!.slice(0, 90)}`; break; }
   }
   await page.waitForTimeout(600);
   await page.goto(url(task.check.path, task.check.query));
