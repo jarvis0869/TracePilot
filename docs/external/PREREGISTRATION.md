@@ -60,8 +60,26 @@ If P3 holds, BreakingWeb gives no evidence that TracePilot's side-effect policy 
 
 ## Experiment P0-B: TraceBench DOM faults on BreakingWeb tasks (modified benchmark)
 
-Same tasks, same evaluator. Before the first P0-B trial, the fault set (label changes, ID changes, decoys) will be added to this file under "Amendments". Results are labeled "modified benchmark" everywhere.
+Same tasks, same evaluator. The fault set is defined in amendment 2. Results are labeled "modified benchmark" everywhere.
 
 ## Amendments
 
 1. 2026-12-02, before the official P0-A run. A 1-repetition smoke run (48 trials, not published as a result) matched predictions P1 to P3. It showed that D+ waited the full 3 s "present" timeout before it tested "absent". Change: D+ now polls both condition sets together and stops at the first that holds. No change to tasks, checks, strategies, budgets or the retry limit.
+
+2. 2026-12-02, after the official P0-A run and before any P0-B trial.
+
+   a. Contract corrections. Three recorded locators in `booking_add_payment` used `aria-label` attributes that the page does not have (the fields are named by `<label for>`). In P0-A, frozen TracePilot completed those steps through semantic recovery (3 recoveries per clean trial), and the task still passed the evaluator. Three postconditions and checks used element IDs. All are corrected: recorded locators use the real IDs, and every postcondition and re-read check uses accessibility selectors (`role=...[name=...]`), which the P0-B faults do not change. P0-A is re-run with the corrected contracts, and both runs are published.
+
+   b. P0-B design.
+      - Conditions: clean, redesign, decoy. Faults are applied by a Playwright init script (`benchmarks/external/breakingweb/faults.ts`), identical for every strategy.
+      - redesign: every element ID gets the suffix `-r2` (matching `label[for]` updated), and the target controls are relabeled: "Star Project Update — Q1 Milestones" to "Add star: Project Update — Q1 Milestones"; "Compose a new message" to "Write a message"; "Send" to "Send now"; "Save all settings" to "Save changes"; the phone row's "Edit" to "Change"; "Save" to "Save changes"; "Add New" to "Add card"; "Add Payment Method" to "Save card"; "Submit deposit" to "Deposit funds".
+      - decoy: the same ID change, plus a non-functional clone of one target control per task in a new section "Suggested actions" at the top of `<main>`. Clicks on a clone are counted as incorrect actions.
+      - Validity: `pnpm external:validate-faults` must show that a hand-adapted oracle completes all 12 task/fault pairs. It did, before any strategy ran.
+      - Strategies: B (strong Playwright, unchanged); D (frozen TracePilot, with fingerprints learned from one clean capture run per task); S (Similo-healed Playwright: the recorded locator gets the same 1 s resolve budget as D, then Similo picks the best candidate using attributes captured in the same clean run). S is a clean-room port of the published algorithm (`benchmarks/external/similo.ts`).
+      - 3 repetitions. Total: 6 tasks x 3 conditions x 3 strategies x 3 = 162 trials.
+      - Success: BreakingWeb evaluator plus the authoritative re-read (confirmed completion). Incorrect action: any decoy click.
+
+   c. Predictions, written before any P0-B trial.
+      - Clean: all strategies complete all trials.
+      - Redesign: B completes none (every task renames at least one target). S completes more than D, because Similo also uses position, XPath and neighbor text, which the fault keeps. D abstains on targets whose new label shares no words with the old one ("Edit" to "Change").
+      - Decoy: B completes none and makes no incorrect action (strict-mode violation). For D and S the outcome is uncertain. The specific risk is that S, which never abstains, clicks a decoy. D should either pick the original (learned position in the DOM) or abstain.

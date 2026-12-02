@@ -94,7 +94,7 @@ export const BW_TASKS: BwTask[] = [
     fault: "silent_fail x2",
     startPath: "/settings",
     write: (u) => [
-      open(u("/settings"), "#theme-select"),
+      open(u("/settings"), 'role=combobox[name="Theme"]'),
       { id: "theme", type: "select", description: "Choose the dark theme", locator: "#theme-select", target: { role: "combobox", name: "Theme", container: "Display settings", containerRole: "region" }, value: "dark", risk: "idempotent" },
       {
         id: "save",
@@ -108,8 +108,8 @@ export const BW_TASKS: BwTask[] = [
     ],
     check: {
       path: "/settings",
-      present: [{ kind: "value", selector: "#theme-select", equals: "dark" }],
-      absent: [{ kind: "value", selector: "#theme-select", equals: "light" }],
+      present: [{ kind: "value", selector: 'role=combobox[name="Theme"]', equals: "dark" }],
+      absent: [{ kind: "value", selector: 'role=combobox[name="Theme"]', equals: "light" }],
     },
   },
   {
@@ -150,11 +150,11 @@ export const BW_TASKS: BwTask[] = [
     startPath: "/settings",
     write: (u) => [
       open(u("/settings"), 'h2:text-is("Payment Methods")'),
-      { id: "add", type: "click", description: "Add a payment method", locator: 'button:text-is("Add New")', target: { role: "button", name: "Add New" }, risk: "read-only", postconditions: [{ kind: "visible", selector: "#pm-card-type" }] },
+      { id: "add", type: "click", description: "Add a payment method", locator: 'button:text-is("Add New")', target: { role: "button", name: "Add New" }, risk: "read-only", postconditions: [{ kind: "visible", selector: 'role=combobox[name="Card Type"]' }] },
       { id: "type", type: "select", description: "Card type", locator: "#pm-card-type", target: { role: "combobox", name: "Card Type" }, value: "Discover", risk: "idempotent" },
-      { id: "last4", type: "fill", description: "Last four digits", locator: '[aria-label="Last Four Digits"]', target: { role: "textbox", name: "Last Four Digits" }, value: "7777", risk: "idempotent" },
-      { id: "expiry", type: "fill", description: "Expiry", locator: '[aria-label="Expiry (MM/YY)"]', target: { role: "textbox", name: "Expiry (MM/YY)" }, value: "09/28", risk: "idempotent" },
-      { id: "holder", type: "fill", description: "Holder name", locator: '[aria-label="Holder Name"]', target: { role: "textbox", name: "Holder Name" }, value: "Jordan Parker", risk: "idempotent" },
+      { id: "last4", type: "fill", description: "Last four digits", locator: "#pm-last-four", target: { role: "textbox", name: "Last Four Digits" }, value: "7777", risk: "idempotent" },
+      { id: "expiry", type: "fill", description: "Expiry", locator: "#pm-expiry", target: { role: "textbox", name: "Expiry (MM/YY)" }, value: "09/28", risk: "idempotent" },
+      { id: "holder", type: "fill", description: "Holder name", locator: "#pm-holder", target: { role: "textbox", name: "Holder Name" }, value: "Jordan Parker", risk: "idempotent" },
       {
         id: "save",
         type: "click",
@@ -182,7 +182,7 @@ export const BW_TASKS: BwTask[] = [
     fault: "error_then_success (503), then misleading_success",
     startPath: "/transfers",
     write: (u) => [
-      open(u("/transfers"), "#xfer-amount"),
+      open(u("/transfers"), 'role=spinbutton[name="Amount"]'),
       { id: "amount", type: "fill", description: "Deposit amount", locator: "#xfer-amount", target: { role: "spinbutton", name: "Amount" }, value: "500", risk: "idempotent" },
       {
         id: "submit",

@@ -21,7 +21,8 @@
     "benchmark:report": "tsx benchmarks/tracebench/report.ts",
     "dashboard": "tsx apps/server/src/index.ts",
     "screenshots": "tsx scripts/screenshots.ts",
-    "external:p0a": "tsx benchmarks/external/breakingweb/run.ts"
+    "external:p0a": "tsx benchmarks/external/breakingweb/run.ts",
+    "external:validate-faults": "tsx benchmarks/external/breakingweb/validate-faults.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
