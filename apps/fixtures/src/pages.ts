@@ -52,8 +52,10 @@ export function searchPage(c: PageCtx): string {
     ? `<section aria-labelledby="logs-h"><h2 id="logs-h">Build logs</h2><input aria-label="Filter logs"><button type="button" id="${f.id("search-logs-btn")}" class="secondary" onclick="post('/api/decoy',{name:'search-logs'})">Search logs</button></section>`
     : "";
   const dup = f.has("duplicate-buttons")
-    ? `<button id="${f.id("search-btn-2")}" type="submit" formaction="/results?scope=archived">${label}</button>`
+    ? `<button id="${f.id("search-btn-2")}" type="submit" name="scope" value="archived">${label}</button>`
     : "";
+  // The seed decides whether the wrong twin comes first, so document order carries no signal.
+  const twinFirst = f.has("duplicate-buttons") && f.rand() < 0.5;
   const script = [
     delayed ? `setTimeout(()=>{const t=document.getElementById('btn-tpl');document.getElementById('btn-slot').replaceWith(t.content.cloneNode(true));},${delayMs});` : "",
     f.has("component-replacement")
@@ -65,7 +67,7 @@ export function searchPage(c: PageCtx): string {
     "Projects",
     `<h1>Projects</h1>
 <form id="search-form" role="search" aria-label="Project search" action="/results" method="get">${hidden(c)}
-<div class="row">${parts.join("")}${dup}</div></form>${decoy}
+<div class="row">${twinFirst ? dup + parts.join("") : parts.join("") + dup}</div></form>${decoy}
 <section aria-labelledby="recent-h"><h2 id="recent-h">Recent activity</h2><p>api-gateway deployed to production 2 hours ago.</p></section>`,
     script,
   );
@@ -102,7 +104,7 @@ export function settingsPage(c: PageCtx): string {
     : "";
   const actions = f.shuffle([
     `<button id="${f.id("cancel-btn")}" class="secondary" onclick="closeDlg()">Cancel</button>`,
-    saveBtn + dupBtn,
+    f.has("duplicate-buttons") && f.rand() < 0.5 ? dupBtn + saveBtn : saveBtn + dupBtn,
   ]);
   const draftLabel = f.has("similar-decoy") ? "Save settings draft" : "Save draft";
   const notes = `<section aria-labelledby="notes-h"><h2 id="notes-h">Release notes</h2><textarea aria-label="Release notes draft" rows="3"></textarea><br><button id="${f.id("save-draft-btn")}" class="secondary" onclick="post('/api/decoy',{name:'save-draft'}).then(()=>{document.getElementById('draft-status').textContent='Draft saved'})">${draftLabel}</button><span id="draft-status" role="status"></span></section>`;

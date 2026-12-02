@@ -100,6 +100,11 @@ export interface EngineOptions {
    * settle wait. Default 1000 ms.
    */
   resolveTimeoutMs?: number;
+  /**
+   * Max time to wait for postconditions after an action. Kept below the
+   * action budget so a safe retry still has time. Default 3000 ms.
+   */
+  verifyTimeoutMs?: number;
   /** Ablation: skip declared postconditions (implicit fill/select checks still run). */
   verifyPostconditions?: boolean;
   /** Disable all recovery (baseline mode). */
@@ -218,6 +223,7 @@ export async function executeAction(
   const declaredPost = opts.verifyPostconditions === false ? [] : action.postconditions;
   const identityThreshold = opts.identityThreshold ?? 0.45;
   const resolveTimeoutMs = opts.resolveTimeoutMs ?? 1000;
+  const verifyTimeoutMs = opts.verifyTimeoutMs ?? 3000;
   const m = new ActionMachine(action.id);
   const startedAt = new Date().toISOString();
   const deadline = performance.now() + action.timeoutMs;
@@ -329,7 +335,7 @@ export async function executeAction(
         // ---- VERIFYING ------------------------------------------------------
         go("VERIFYING");
         const t0 = performance.now();
-        const vt = Math.min(5000, Math.max(200, remaining()));
+        const vt = Math.min(verifyTimeoutMs, Math.max(200, remaining()));
         const [imp, post] = await Promise.all([implicitCheck(action, loc, vt), checkConditions(page, declaredPost, vt, action.evidence)]);
         r.postconditions = [...imp, ...post.results];
         r.timings.verifyMs += performance.now() - t0;
@@ -486,7 +492,7 @@ export async function executeAction(
     // ---- VERIFYING_RECOVERY -----------------------------------------------
     go("VERIFYING_RECOVERY");
     const t3 = performance.now();
-    const vt = Math.min(5000, Math.max(200, remaining()));
+    const vt = Math.min(verifyTimeoutMs, Math.max(200, remaining()));
     const [imp, post] = await Promise.all([implicitCheck(action, recLoc, vt), checkConditions(page, declaredPost, vt, action.evidence)]);
     r.postconditions = [...imp, ...post.results];
     rec.timings.verifyMs = Math.round(performance.now() - t3);

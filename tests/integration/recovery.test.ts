@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startFixtureServer, TASKS, type FixtureServer } from "@tracepilot/fixtures";
 import { LocalProvider, withSession } from "@tracepilot/steel";
+import { DEFAULT_RANKING } from "@tracepilot/recovery";
 import { MemoryFingerprintStore, parseWorkflow, runWorkflow, type EngineOptions, type RunResult } from "@tracepilot/core";
 
 let server: FixtureServer;
@@ -120,6 +121,53 @@ describe("abstention and safety", () => {
     expect(last(res)).toMatchObject({ outcome: "ABSTAINED", indeterminate: true });
     expect(truth.droppedWrites).toBe(1);
     expect(truth.settingsSaves).toHaveLength(0);
+  });
+});
+
+describe("benchmark validity (regressions)", () => {
+  it("the side-effect policy is what prevents the duplicate: without it, the same budget duplicates", async () => {
+    const task = TASKS.find((t) => t.id === "deploy")!;
+    const runId = `it-nopolicy-${++n}`;
+    const actions = parseWorkflow(task.actions(`${server.url}/deploy?run=${runId}&fault=ghost-submit&seed=1`)).map((a) => ({ ...a, timeoutMs: 5000, risk: "idempotent" as const }));
+    await withSession(provider, (s) => runWorkflow(s.page, runId, actions));
+    expect(server.truth(runId).deployments).toHaveLength(2);
+  });
+
+  it("clicking the wrong duplicate twin is visible to ground truth", async () => {
+    const runId = `it-twin-${++n}`;
+    await withSession(provider, async (s) => {
+      await s.page.goto(`${server.url}/search?run=${runId}&fault=duplicate-buttons&seed=7`);
+      await s.page.fill("input[name=q]", "billing");
+      await s.page.click("button[name=scope]");
+      await s.page.waitForURL(/results/);
+    });
+    expect(TASKS.find((t) => t.id === "search")!.validate(server.truth(runId)).incorrect).toBe(true);
+  });
+
+  it("twin order depends on the seed, so document order carries no signal", async () => {
+    const orders = new Set<string>();
+    await withSession(provider, async (s) => {
+      for (let seed = 1; seed <= 8; seed++) {
+        await s.page.goto(`${server.url}/search?run=order&fault=duplicate-buttons&seed=${seed}`);
+        orders.add(await s.page.locator("#search-form button").evaluateAll((bs) => bs.map((b) => (b.getAttribute("name") ? "wrong" : "right")).join(",")));
+      }
+    });
+    expect(orders).toEqual(new Set(["right,wrong", "wrong,right"]));
+  });
+
+  it("without the margin check, a wrong-first twin leads to an incorrect action", async () => {
+    let seed = 1;
+    await withSession(provider, async (s) => {
+      for (; seed < 50; seed++) {
+        await s.page.goto(`${server.url}/search?run=probe&fault=duplicate-buttons,id-mutation&seed=${seed}`);
+        if (await s.page.locator("#search-form button").first().getAttribute("name")) break;
+      }
+    });
+    const { truth } = await run("search", "duplicate-buttons,id-mutation", { ranking: { ...DEFAULT_RANKING, useMargin: false } }, seed);
+    expect(TASKS.find((t) => t.id === "search")!.validate(truth).incorrect).toBe(true);
+    const full = await run("search", "duplicate-buttons,id-mutation", {}, seed);
+    expect(full.res.outcome).toBe("ABSTAINED");
+    expect(full.truth.searches).toHaveLength(0);
   });
 });
 
