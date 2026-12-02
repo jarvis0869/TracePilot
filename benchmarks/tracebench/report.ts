@@ -63,7 +63,7 @@ function delta(f: File, a: string, b: string): string {
 
 function envBlock(f: File): string {
   const e = f.env;
-  return `Commit \`${e.git.commit?.slice(0, 10)}\`${e.git.dirty ? " (dirty)" : ""}; provider \`${e.provider}\`; browser ${e.browser}; Node ${e.node}; Playwright ${e.packages.playwright}; ${e.hardware.cpus} CPU, ${e.hardware.memGB} GB; concurrency ${e.config.concurrency}; action budget ${e.config.actionTimeoutMs} ms; seeds ${e.config.seeds.join(", ")}; ${e.config.trials} trials; ${e.startedAt} to ${e.finishedAt}.`;
+  return `Commit \`${e.git.commit?.slice(0, 10)}\`${e.git.dirty ? ` (dirty: ${(e.git.changed ?? ["unknown"]).join(", ")})` : " (clean tree)"}; provider \`${e.provider}\`; browser ${e.browser}; Node ${e.node}; Playwright ${e.packages.playwright}; ${e.hardware.cpus} CPU, ${e.hardware.memGB} GB; concurrency ${e.config.concurrency}; action budget ${e.config.actionTimeoutMs} ms; seeds ${e.config.seeds.join(", ")}; ${e.config.trials} trials; ${e.startedAt} to ${e.finishedAt}.`;
 }
 
 const smoke = load("smoke");

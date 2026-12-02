@@ -116,7 +116,10 @@ await probe.release();
 const env = {
   profile: profileName,
   startedAt: new Date().toISOString(),
-  git: { commit: sh("git rev-parse HEAD"), dirty: (sh("git status --porcelain -- . ':!results'") ?? "") !== "" },
+  git: (() => {
+    const changed = (sh("git status --porcelain -- . ':!results'") ?? "").split("\n").filter(Boolean);
+    return { commit: sh("git rev-parse HEAD"), dirty: changed.length > 0, changed };
+  })(),
   node: process.version,
   packages: { playwright: pkgVersion("playwright"), "steel-sdk": pkgVersion("packages/steel/node_modules/steel-sdk") },
   browser: browserVersion,

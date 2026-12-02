@@ -128,7 +128,7 @@ export function toCsv(ts: Trial[]): string {
 export interface Profile {
   env: {
     profile: string;
-    git: { commit: string | null; dirty: boolean };
+    git: { commit: string | null; dirty: boolean; changed?: string[] };
     browser: string | null;
     provider: string;
     node: string;
