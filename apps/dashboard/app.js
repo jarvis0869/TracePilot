@@ -170,7 +170,7 @@ function rankingChart(rk, chosen) {
   rows.forEach((c, i) => {
     const y = 4 + i * rowH;
     const sel = chosen && chosen.cid === c.cid;
-    out += `<text x="0" y="${y + 14}" class="${sel ? "ink" : ""} mono">${sel ? "▶ " : ""}#${c.rank} ${esc(c.summary.slice(0, 40))}</text>`;
+    out += `<text x="0" y="${y + 14}" class="${sel ? "ink" : ""} mono">${sel ? "▶ " : ""}#${c.rank} ${esc(c.summary.length > 36 ? c.summary.slice(0, 35) + "…" : c.summary)}</text>`;
     let acc = 0;
     for (const f of c.contributions) {
       const w = x(acc + f.contribution) - x(acc);

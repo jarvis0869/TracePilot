@@ -53,7 +53,7 @@ Create a staging deployment of auth-service [ghost-submit]
   expected behaviour: YES   ground truth: {"searches":0,"deployments":1}
 ```
 
-The command exits with code 0 only if both scenarios behave as expected. Traces go to `.tracepilot/runs/steel-*.json`. The dashboard shows them with the Steel session ID and viewer link.
+The command exits with code 0 only if both scenarios behave as expected. Traces go to `.tracepilot/runs/<task>-<condition>-<id>.json`. The script prints each path. The dashboard shows them with the Steel session ID and viewer link.
 
 Optional benchmark on Steel (one session at a time):
 

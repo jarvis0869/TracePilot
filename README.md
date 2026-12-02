@@ -88,6 +88,7 @@ stateDiagram-v2
 | `packages/steel` | Steel Cloud, self-hosted Steel and local Chromium providers |
 | `apps/fixtures` | Fault-injection site, tasks and ground-truth validators |
 | `benchmarks/tracebench` | Strategies, runner, metrics, report |
+| `apps/server`, `apps/dashboard` | Local API and static dashboard ([ADR 0005](docs/adr/0005-dependency-free-dashboard.md)) |
 | `results/` | Raw trials (JSONL, CSV), summaries and `REPORT.md` |
 
 ## Recovery algorithm
@@ -105,43 +106,6 @@ When the preferred locator fails and the action was not dispatched:
 
 Text similarity is the mean of a soft token Jaccard index and normalized Levenshtein similarity. Scoring cost is O(n · L²) for n candidates and names capped at L characters. The scores are heuristics. They are not calibrated probabilities.
 
-## Results
-
-All numbers come from `results/REPORT.md`. The report is generated from the raw trials in `results/*/trials.jsonl`. Environment: commit `ece924f`, local Chromium 158, 2 CPUs, concurrency 2, action budget 5,000 ms, seeds 101, 202 and 303.
-
-These results come from a synthetic fixture site. They are not results for MiniWoB++, BrowserGym, WebArena or a leaderboard.
-
-Standard profile, 270 faulted trials (90 for each strategy), 72 clean control trials:
-
-| Strategy | Confirmed completion | Incorrect action | Duplicate side effect | Silent failure | Abstained | p50 ms | p95 ms |
-|---|---|---|---|---|---|---|---|
-| A: CSS selectors | 20.0% [13, 29] | 0/90 | 0/90 | 0/90 | 0/90 | 5074 | 5161 |
-| B: role/label locators, scoped | 40.0% [30, 50] | 0/90 | 0/90 | 0/90 | 0/90 | 1988 | 5164 |
-| D: TracePilot | 66.7% [56, 76] | 0/90 | 0/90 | 0/90 | 30/90 | 3033 | 5891 |
-
-Brackets show Wilson 95% intervals. Confirmed completion means that the strategy reported success and the server-side ground truth agrees. All three strategies complete 24/24 clean control trials.
-
-Findings:
-
-- TracePilot completes 26.7 percentage points more faulted trials than baseline B.
-- B is better under DOM reordering with ID changes than A. B and D both complete 21/21 of these trials. B has a lower median latency than D.
-- No strategy completes a trial with two indistinguishable buttons. TracePilot abstains in all 12. A and B fail.
-- When the server commits a write but the page shows an error, TracePilot abstains as indeterminate in 6/6 trials. It does not retry.
-- TracePilot completes 61.5% of dev-task trials and 70.6% of held-out-task trials.
-
-Ablation, 102 faulted trials for each variant:
-
-| Variant | Confirmed completion | Incorrect action | Duplicate | Silent failure | Abstained |
-|---|---|---|---|---|---|
-| Full | 58.8% | 0 | 0 | 0 | 42 |
-| No semantic features (name only) | 8.8% | 0 | 0 | 0 | 93 |
-| No contextual constraints | 40.2% | 12 | 0 | 0 | 55 |
-| No margin check | 61.8% | 8 | 0 | 8 | 31 |
-| No postcondition verification | 63.7% | 0 | 0 | 12 | 25 |
-| No side-effect policy | 70.6% | 0 | 6 | 0 | 24 |
-| No recovery | 12.7% | 0 | 0 | 0 | 0 |
-
-Each safeguard costs some completion and prevents one type of error. For example, the side-effect policy lowers completion by 11.8 points. It prevents 6 duplicate writes. It also abstains on writes that were dropped before they committed.
 
 ## Steel integration
 
@@ -152,26 +116,136 @@ Each safeguard costs some completion and prevents one type of error. For example
 3. Use the existing context, `browser.contexts()[0]`, and its first page.
 4. In `finally`: `browser.close()`, then `client.sessions.release(id)`.
 
-The provider also releases sessions on SIGINT and SIGTERM. It sets a Steel-side session timeout. It removes API keys and tokens from errors and from viewer URLs.
+The provider also releases sessions on SIGINT and SIGTERM. It sets a Steel-side session timeout. It removes API keys and tokens from errors and from viewer URLs. Traces keep the Steel session ID and the viewer link, and the dashboard shows them.
 
 Verification status:
 
 - Unit tests with a mocked Steel API cover create, connect, release on error, release on connect failure, key redaction and websocket host rewrite.
 - The provider is **not yet verified against a live Steel session**. The development environment cannot reach `api.steel.dev`.
 
-Run on Steel Cloud. A cloud browser cannot reach `localhost` on your computer. Expose the fixture server with a tunnel first:
+To run the live test, follow [docs/STEEL.md](docs/STEEL.md). In short:
 
 ```
-cloudflared tunnel --url http://localhost:4173
-TP_PROVIDER=steel-cloud STEEL_API_KEY=... TP_FIXTURE_PUBLIC_URL=https://<tunnel-host> pnpm demo:steel
+cp .env.example .env                              # put STEEL_API_KEY in .env with an editor
+cloudflared tunnel --url http://localhost:4173    # terminal 1
+# in .env: TP_PROVIDER=steel-cloud and TP_FIXTURE_PUBLIC_URL=<tunnel URL>
+pnpm demo:steel                                   # terminal 2
 ```
 
-Run on self-hosted Steel Browser (API on port 3000, no API key):
+Git ignores `.env`. The scripts never print the key.
 
-```
-TP_PROVIDER=steel-self-hosted STEEL_BASE_URL=http://localhost:3000 \
-TP_FIXTURE_PUBLIC_URL=http://host.docker.internal:4173 pnpm demo:steel
-```
+## Dashboard
+
+`pnpm dashboard` starts a local dashboard at `http://127.0.0.1:4310`. It reads only recorded traces (`.tracepilot/runs/`) and benchmark trials (`results/`). The "Live demo" page starts a real browser session for each scenario.
+
+![Overview](docs/images/overview.png)
+
+Recovery from a redesign. The preferred locator fails. The policy permits recovery because nothing was dispatched. One candidate remains inside the search form. It has no name match, but its `type=submit` attribute matches. The postconditions confirm the results page.
+
+![Recovery](docs/images/inspector-recovery.png)
+
+Decoy refused. The decoy "Save settings draft" is outside the open modal dialog, so a hard constraint rejects it. The remaining candidates ("Cancel", "Apply") have no name evidence, so the runtime abstains.
+
+![Decoy rejected](docs/images/ranking-detail.png)
+
+Uncertain write. The server commits the deployment and the page shows "HTTP 502". The runtime does not retry. It reports an indeterminate result.
+
+![Uncertain write](docs/images/inspector-ghost-submit.png)
+
+TraceBench views: completion with intervals, safety counts, reconciliation, condition matrix, latency, ablation, and trial inspection with CSV and JSON downloads.
+
+![Completion](docs/images/bench-completion.png)
+
+![Ablation](docs/images/bench-ablation.png)
+
+![Latency](docs/images/bench-latency.png)
+
+`pnpm screenshots` drives every view in a real browser. It fails on a console error or a failed request. It also makes these images.
+
+## Results
+
+All numbers come from `results/REPORT.md`. `pnpm benchmark:report` generates it from the raw trials in `results/*/trials.jsonl`. All three profiles ran on commit `190bd27` with a clean working tree, local Chromium 158, 2 CPUs, concurrency 2, an action budget of 5,000 ms and seeds 101, 202 and 303.
+
+These results come from a synthetic fixture site. They are not results for MiniWoB++, BrowserGym, WebArena or a leaderboard.
+
+### Metrics
+
+- **Confirmed completion**: the strategy reported success, and server-side ground truth agrees. This is the main metric.
+- **Verified completion**: ground truth shows that the intended effect happened exactly once, with no unintended effect. This is true even if the strategy reported failure.
+- **Silent failure**: the strategy reported success, but ground truth disagrees.
+- Brackets show Wilson 95% intervals. Clean control trials are reported separately.
+
+### Standard profile: 90 faulted trials per strategy
+
+| Strategy | Confirmed | Verified | Incorrect action | Duplicate | Silent failure | Abstained | p50 ms | p95 ms |
+|---|---|---|---|---|---|---|---|---|
+| A: CSS selectors | 18/90 = 20.0% [13, 29] | 24/90 | 0 | 0 | 0 | 0 | 5083 | 5161 |
+| B: role/label locators, scoped | 36/90 = 40.0% [30, 50] | 42/90 | 0 | 0 | 0 | 0 | 2004 | 5209 |
+| D: TracePilot | 59/90 = 65.6% [55, 75] | 65/90 | 0 | 0 | 0 | 31 | 3044 | 5885 |
+
+All three strategies confirm 24/24 clean control trials.
+
+By fault condition (confirmed / trials). The dashboard shows the same matrix:
+
+![Condition matrix](docs/images/bench-conditions.png)
+
+
+| Condition | A | B | D | D abstained |
+|---|---|---|---|---|
+| redesign (ID and label changes) | 3/24 | 0/24 | 18/24 | 6 |
+| reorder (DOM order and ID changes) | 0/21 | 21/21 | 21/21 | 0 |
+| delayed rendering | 15/15 | 15/15 | 14/15 | 1 |
+| decoy outside the target container | 0/12 | 0/12 | 6/12 | 6 |
+| two identical buttons | 0/12 | 0/12 | 0/12 | 12 |
+| server commits, client shows error | 0/6 | 0/6 | 0/6 | 6 |
+
+Findings:
+
+- D confirms 25.6 percentage points more faulted trials than B (64% relative).
+- B equals D under reordering. B has a lower median latency (2.0 s against 3.0 s).
+- B is better than D under delayed rendering by one trial. See "Run-to-run variance".
+- No strategy completes the identical-button trials. D abstains in all 12. A and B fail.
+- When the server commits a write and the page shows an error, D abstains in 6/6 trials. It does not retry. The effect happens exactly once.
+- D recovery actions: 142/142 passed their postconditions. False recoveries: 0/64.
+- D confirms 59.0% of dev-task trials (n=39) and 70.6% of held-out-task trials (n=51).
+
+### Ablation: 102 faulted trials per variant
+
+| Variant | Confirmed | Incorrect action | Duplicate | Silent failure | Abstained |
+|---|---|---|---|---|---|
+| Full | 60/102 = 58.8% | 0 | 0 | 0 | 42 |
+| No semantic features (name only) | 21/102 = 20.6% | 0 | 0 | 0 | 81 |
+| No contextual constraints | 42/102 = 41.2% | 12 | 0 | 0 | 54 |
+| No margin check | 64/102 = 62.7% | 8 | 0 | 8 | 30 |
+| No postcondition verification | 66/102 = 64.7% | 0 | 0 | 12 | 24 |
+| No side-effect policy | 72/102 = 70.6% | 0 | 6 | 0 | 24 |
+| No recovery | 13/102 = 12.7% | 0 | 0 | 0 | 0 |
+
+Trade-offs:
+
+- Each safeguard lowers completion or increases abstention. Each one prevents one type of error.
+- The margin check costs 3.9 points of completion. It prevents 8 incorrect actions.
+- Postcondition verification costs 5.9 points of completion. It prevents 12 silent failures.
+- The side-effect policy costs 11.8 points of completion. It prevents 6 duplicate writes. It also abstains on writes that were dropped before they committed, because it cannot tell them apart from committed writes.
+- Recovery adds latency. D's median is about 1 s higher than B's.
+
+### Reconciling the percentages
+
+TracePilot's rate is different in each profile because each profile uses a different grid of tasks and faults. The metric is the same. The denominators are different.
+
+| Profile | Fault conditions | Faulted trials | Confirmed | Verified | Verified but not claimed |
+|---|---|---|---|---|---|
+| smoke | redesign, decoy, delayed, ghost-submit | 26 | 16/26 = 61.5% | 18/26 = 69.2% | 2 ghost-submit |
+| standard | smoke conditions + reorder, duplicate | 90 | 59/90 = 65.6% | 65/90 = 72.2% | 6 ghost-submit |
+| ablation (full variant) | standard conditions + network | 102 | 60/102 = 58.8% | 66/102 = 64.7% | 6 ghost-submit |
+
+![Reconciliation](docs/images/bench-reconcile.png)
+
+The ablation grid adds 12 network-interruption trials. TracePilot abstains in all of them by design. Verified is higher than confirmed in the ghost-submit trials: the server committed the write, and the runtime correctly did not claim success.
+
+### Run-to-run variance
+
+Seeds fix the faults, but they do not fix wall-clock timing. In the delayed-rendering condition, the Save button appears up to 1.5 s after the dialog opens. The runtime waits 1 s for the preferred locator, then for 250 ms with no DOM changes. In an earlier run of the standard profile (commit `ece924f`), D confirmed 15/15 delayed-rendering trials, including `settings / delayed / seed 303`. In the published run, the button appeared after these waits and the runtime abstained. This was a safe abstention, not a wrong action. A longer wait prevents it, but adds about 1 s to every real selector failure.
 
 ## Installation
 
@@ -188,12 +262,14 @@ The local provider uses `TP_CHROME_PATH` or a system Chrome. Set `TP_USE_BUNDLED
 
 ## Usage
 
-Run the tests and the local demonstration:
+Run the tests, the local demonstration and the dashboard:
 
 ```
 pnpm typecheck
-pnpm test
-pnpm demo
+pnpm test                 # 83 tests, 32 in a real browser
+pnpm demo                 # four scenarios in the terminal
+pnpm dashboard            # http://127.0.0.1:4310
+pnpm screenshots          # end-to-end dashboard check; the dashboard must be running
 ```
 
 Run the benchmark and make the report:
@@ -205,7 +281,7 @@ pnpm benchmark:ablation   # 882 trials, about 18 minutes
 pnpm benchmark:report     # writes results/REPORT.md
 ```
 
-Each run records the commit, the dirty state, dependency versions, browser version, hardware, provider, seeds, time budget and concurrency. The runner does not start while another run holds the lock.
+Each run records the commit, the changed paths if the tree is dirty, dependency versions, browser version, hardware, provider, seeds, time budget and concurrency. The runner does not start while another run holds the lock.
 
 Define and run actions in code:
 
@@ -237,9 +313,10 @@ See [docs/LIMITATIONS.md](docs/LIMITATIONS.md). The most important ones:
 - The fixture site, the tasks and the runtime have the same authors. The benchmark can favor TracePilot.
 - There are 8 tasks. Some held-out tasks are parameter variants of dev tasks.
 - Recovery cannot map a label with no lexical overlap, for example "Save settings" to "Apply". It abstains.
+- Delayed rendering longer than the resolve budget can cause an abstention. See "Run-to-run variance".
 - Iframes and shadow DOM are not traversed.
 - The Steel provider is not verified against a live session.
-- The dashboard, the API server, BrowserGym and MiniWoB++ integration, and the calibration sweep are not implemented yet.
+- BrowserGym and MiniWoB++ integration, the threshold calibration sweep and the full benchmark profile (20 tasks) are not implemented.
 
 ## AI assistance
 

@@ -37,10 +37,14 @@ for (const [label, name] of [["Recover from a redesign", "inspector-recovery"], 
   console.log(`  ${label}: runtime ${outcome}`);
   const ranking = page.locator("svg[aria-label='Candidate ranking']").last();
   if (await ranking.count()) await ranking.scrollIntoViewIfNeeded();
-  await shot(name);
+  if (name !== "inspector-decoy") await shot(name);
+  if (name === "inspector-decoy") {
+    const act = page.locator("details.action", { has: page.locator("svg[aria-label='Candidate ranking']") }).last();
+    await act.locator("summary", { hasText: "Rejected candidates" }).click();
+    await act.screenshot({ path: "docs/images/ranking-detail.png" });
+    console.log("  docs/images/ranking-detail.png");
+  }
 }
-await page.locator("details.action[open]").last().screenshot({ path: "docs/images/ranking-detail.png" });
-console.log("  docs/images/ranking-detail.png");
 
 // 3. Benchmarks
 await page.goto(`${BASE}/#bench/standard`);

@@ -12,4 +12,5 @@
 - Chrome retries a POST when a reused keep-alive connection closes before the response starts. The fixture's network fault therefore truncates a response that has already started.
 - Verification waits at most 3,000 ms by default (`verifyTimeoutMs`). If an application confirms a side-effecting action more slowly, the runtime reports it as indeterminate.
 - The side-effect policy also abstains when a write was dropped before it committed (the `network` condition). It cannot tell this case from a committed write. In the ablation this policy costs completion (see results/REPORT.md) and prevents all duplicates.
-- The Steel provider is tested with a mocked Steel API only. It is not verified against a live Steel session.
+- The Steel provider is tested with a mocked Steel API only. It is not verified against a live Steel session. See docs/STEEL.md for the live test.
+- Delayed rendering is timing-dependent. Seeds fix the delay, but the delay starts at the click, not at resolution. If an element appears after the 1 s resolve budget and the 250 ms DOM-quiet window, the runtime abstains. One standard-profile trial changed outcome between runs for this reason.
