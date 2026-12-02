@@ -5,3 +5,4 @@ export * from "./classify.js";
 export * from "./engine.js";
 export * from "@tracepilot/policy";
 export * from "./trace.js";
+export * from "./verified-retry.js";

@@ -64,4 +64,4 @@ Same tasks, same evaluator. Before the first P0-B trial, the fault set (label ch
 
 ## Amendments
 
-None yet.
+1. 2026-12-02, before the official P0-A run. A 1-repetition smoke run (48 trials, not published as a result) matched predictions P1 to P3. It showed that D+ waited the full 3 s "present" timeout before it tested "absent". Change: D+ now polls both condition sets together and stops at the first that holds. No change to tasks, checks, strategies, budgets or the retry limit.

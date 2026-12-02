@@ -20,7 +20,8 @@
     "benchmark:ablation": "tsx benchmarks/tracebench/run.ts ablation",
     "benchmark:report": "tsx benchmarks/tracebench/report.ts",
     "dashboard": "tsx apps/server/src/index.ts",
-    "screenshots": "tsx scripts/screenshots.ts"
+    "screenshots": "tsx scripts/screenshots.ts",
+    "external:p0a": "tsx benchmarks/external/breakingweb/run.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
