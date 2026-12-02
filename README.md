@@ -136,6 +136,9 @@ Git ignores `.env`. The scripts never print the key.
 
 ## Dashboard
 
+A five-minute walkthrough is in [DEMO.md](DEMO.md).
+
+
 `pnpm dashboard` starts a local dashboard at `http://127.0.0.1:4310`. It reads only recorded traces (`.tracepilot/runs/`) and benchmark trials (`results/`). The "Live demo" page starts a real browser session for each scenario.
 
 ![Overview](docs/images/overview.png)
@@ -246,6 +249,31 @@ The ablation grid adds 12 network-interruption trials. TracePilot abstains in al
 ### Run-to-run variance
 
 Seeds fix the faults, but they do not fix wall-clock timing. In the delayed-rendering condition, the Save button appears up to 1.5 s after the dialog opens. The runtime waits 1 s for the preferred locator, then for 250 ms with no DOM changes. In an earlier run of the standard profile (commit `ece924f`), D confirmed 15/15 delayed-rendering trials, including `settings / delayed / seed 303`. In the published run, the button appeared after these waits and the runtime abstained. This was a safe abstention, not a wrong action. A longer wait prevents it, but adds about 1 s to every real selector failure.
+
+## External validation and experiments
+
+This branch (`main`) is the release. It contains only adopted features. All experiments, their code and their raw trials are on the branch [`experimental/external-validation`](https://github.com/jarvis0869/TracePilot/tree/experimental/external-validation/). Every test there was pre-registered.
+
+- [docs/REPORT.md](docs/REPORT.md): the research report, with every result and negative result.
+- [docs/ENGINEERING_GUIDE.md](docs/ENGINEERING_GUIDE.md): how each part works, the mathematics, and the trade-offs.
+- Decisions: [ADR 0006](docs/adr/0006-recovery-candidates-c1-c2-c3.md) (C1, C2, C3) and [ADR 0007](docs/adr/0007-adaptive-recovery-not-adopted.md) (adaptive resolve).
+
+| Status | Features |
+|---|---|
+| Adopted (this release) | Contracts, state machine, fingerprint recovery with abstention, side-effect policy, postcondition verification, default thresholds (confirmed by a calibration sweep), select-by-label fix |
+| Exploratory (experiment branch only) | Verified-absence retry |
+| Rejected (experiment branch only, off by default) | C1 context features, C2 scaled run budget, C3 single settle wait, A1/A1F/A1A2 adaptive resolve |
+| Not built | Progressive ranking, fingerprint cache, visual evidence stage (profiling showed no possible gain) |
+| Pending | LLM-agent comparison (pre-registered, $5 cap, needs an API key) |
+
+Main findings:
+
+- In every experiment, the adopted runtime made 0 wrong actions, 0 duplicate side effects and 0 silent failures.
+- On new BreakingWeb tasks, TracePilot verified 15/24 faulted trials with 0 wrong actions. Similo verified 12/24 with 9 wrong actions. Similo was better when the page layout still identified the target. It clicked the wrong button when the layout pointed at the wrong element.
+- On BreakingWeb's own write faults, a blind retry completes 30/30 and TracePilot 0/30, because every BreakingWeb write fault leaves the write uncommitted.
+- Shortening the 1 s locator wait halved median latency, but lost late-rendering trials on new tasks. It was not adopted.
+
+![Decision ledger](docs/images/external-ledger.png)
 
 ## Installation
 
