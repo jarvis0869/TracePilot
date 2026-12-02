@@ -1,10 +1,11 @@
 {
   "env": {
     "profile": "smoke",
-    "startedAt": "2026-12-02T17:43:02.448Z",
+    "startedAt": "2026-12-02T18:59:21.221Z",
     "git": {
-      "commit": "ece924f103cbb8cc1b39efd6723ea282f7b8baa2",
-      "dirty": false
+      "commit": "190bd27365a9ddaf397273a4aad5ed33959d3767",
+      "dirty": false,
+      "changed": []
     },
     "node": "v22.23.5",
     "packages": {
@@ -69,7 +70,7 @@
         "notify-toggle/ghost-submit"
       ]
     },
-    "finishedAt": "2026-12-02T17:45:31.742Z"
+    "finishedAt": "2026-12-02T19:01:51.284Z"
   },
   "overall": {
     "B-strong": {
@@ -80,6 +81,13 @@
         "p": 0.38461538461538464,
         "lo": 0.22428594334869204,
         "hi": 0.5746515005655976
+      },
+      "confirmedCompletion": {
+        "k": 8,
+        "n": 26,
+        "p": 0.3076923076923077,
+        "lo": 0.16501315511905632,
+        "hi": 0.4998825847380929
       },
       "silentFailure": {
         "k": 0,
@@ -131,10 +139,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 5077,
-        "p95": 5160,
-        "p99": 5202,
-        "mean": 3837
+        "p50": 5087,
+        "p95": 5162,
+        "p99": 5183,
+        "mean": 3844
       },
       "recoveryMsMean": null
     },
@@ -147,6 +155,13 @@
         "lo": 0.22428594334869204,
         "hi": 0.5746515005655976
       },
+      "confirmedCompletion": {
+        "k": 8,
+        "n": 26,
+        "p": 0.3076923076923077,
+        "lo": 0.16501315511905632,
+        "hi": 0.4998825847380929
+      },
       "silentFailure": {
         "k": 0,
         "n": 26,
@@ -197,10 +212,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 5065,
-        "p95": 5148,
-        "p99": 5156,
-        "mean": 3821
+        "p50": 5073,
+        "p95": 5178,
+        "p99": 5187,
+        "mean": 3826
       },
       "recoveryMsMean": null
     },
@@ -212,6 +227,13 @@
         "p": 0.6923076923076923,
         "lo": 0.500117415261907,
         "hi": 0.8349868448809437
+      },
+      "confirmedCompletion": {
+        "k": 16,
+        "n": 26,
+        "p": 0.6153846153846154,
+        "lo": 0.42534849943440245,
+        "hi": 0.775714056651308
       },
       "silentFailure": {
         "k": 0,
@@ -256,19 +278,19 @@
         "hi": 1
       },
       "falseRecovery": {
-        "k": 4,
+        "k": 0,
         "n": 12,
-        "p": 0.3333333333333333,
-        "lo": 0.13812009012485987,
-        "hi": 0.6093779130595061
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
       },
       "latencyMs": {
-        "p50": 2986,
-        "p95": 4447,
-        "p99": 4452,
-        "mean": 2486
+        "p50": 3003,
+        "p95": 4478,
+        "p99": 4498,
+        "mean": 2496
       },
-      "recoveryMsMean": 544
+      "recoveryMsMean": 547
     }
   },
   "clean": {
@@ -281,6 +303,13 @@
         "lo": 0.7224671969739421,
         "hi": 0.9999999999999999
       },
+      "confirmedCompletion": {
+        "k": 10,
+        "n": 10,
+        "p": 1,
+        "lo": 0.7224671969739421,
+        "hi": 0.9999999999999999
+      },
       "silentFailure": {
         "k": 0,
         "n": 10,
@@ -331,10 +360,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 219,
-        "p95": 355,
-        "p99": 355,
-        "mean": 230
+        "p50": 231,
+        "p95": 342,
+        "p99": 342,
+        "mean": 245
       },
       "recoveryMsMean": null
     },
@@ -347,66 +376,7 @@
         "lo": 0.7224671969739421,
         "hi": 0.9999999999999999
       },
-      "silentFailure": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "incorrectAction": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "duplicateSideEffect": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "abstention": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "indeterminate": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "recoverySuccess": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "falseRecovery": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "latencyMs": {
-        "p50": 268,
-        "p95": 316,
-        "p99": 316,
-        "mean": 269
-      },
-      "recoveryMsMean": null
-    },
-    "A-css": {
-      "n": 10,
-      "verifiedCompletion": {
+      "confirmedCompletion": {
         "k": 10,
         "n": 10,
         "p": 1,
@@ -463,10 +433,83 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 212,
-        "p95": 274,
-        "p99": 274,
-        "mean": 213
+        "p50": 301,
+        "p95": 362,
+        "p99": 362,
+        "mean": 303
+      },
+      "recoveryMsMean": null
+    },
+    "A-css": {
+      "n": 10,
+      "verifiedCompletion": {
+        "k": 10,
+        "n": 10,
+        "p": 1,
+        "lo": 0.7224671969739421,
+        "hi": 0.9999999999999999
+      },
+      "confirmedCompletion": {
+        "k": 10,
+        "n": 10,
+        "p": 1,
+        "lo": 0.7224671969739421,
+        "hi": 0.9999999999999999
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "abstention": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 223,
+        "p95": 290,
+        "p99": 290,
+        "mean": 227
       },
       "recoveryMsMean": null
     }
@@ -481,6 +524,13 @@
         "lo": 0,
         "hi": 0.2775328030260577
       },
+      "confirmedCompletion": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
       "silentFailure": {
         "k": 0,
         "n": 10,
@@ -531,10 +581,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 5077,
-        "p95": 5155,
-        "p99": 5155,
-        "mean": 5089
+        "p50": 5087,
+        "p95": 5150,
+        "p99": 5150,
+        "mean": 5099
       },
       "recoveryMsMean": null
     },
@@ -547,6 +597,13 @@
         "lo": 0.6755924316585924,
         "hi": 1
       },
+      "confirmedCompletion": {
+        "k": 8,
+        "n": 8,
+        "p": 1,
+        "lo": 0.6755924316585924,
+        "hi": 1
+      },
       "silentFailure": {
         "k": 0,
         "n": 8,
@@ -597,10 +654,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 954,
-        "p95": 1044,
-        "p99": 1044,
-        "mean": 980
+        "p50": 977,
+        "p95": 990,
+        "p99": 990,
+        "mean": 975
       },
       "recoveryMsMean": null
     },
@@ -613,6 +670,13 @@
         "lo": 0,
         "hi": 0.39033429165637346
       },
+      "confirmedCompletion": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
       "silentFailure": {
         "k": 0,
         "n": 6,
@@ -663,10 +727,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 5117,
-        "p95": 5133,
-        "p99": 5133,
-        "mean": 5113
+        "p50": 5120,
+        "p95": 5140,
+        "p99": 5140,
+        "mean": 5118
       },
       "recoveryMsMean": null
     },
@@ -679,6 +743,13 @@
         "lo": 0,
         "hi": 0.2775328030260577
       },
+      "confirmedCompletion": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
       "silentFailure": {
         "k": 0,
         "n": 10,
@@ -729,10 +800,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 5074,
-        "p95": 5095,
-        "p99": 5095,
-        "mean": 5074
+        "p50": 5076,
+        "p95": 5097,
+        "p99": 5097,
+        "mean": 5079
       },
       "recoveryMsMean": null
     },
@@ -745,132 +816,7 @@
         "lo": 0.6755924316585924,
         "hi": 1
       },
-      "silentFailure": {
-        "k": 0,
-        "n": 8,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.3244075683414076
-      },
-      "incorrectAction": {
-        "k": 0,
-        "n": 8,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.3244075683414076
-      },
-      "duplicateSideEffect": {
-        "k": 0,
-        "n": 8,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.3244075683414076
-      },
-      "abstention": {
-        "k": 0,
-        "n": 8,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.3244075683414076
-      },
-      "indeterminate": {
-        "k": 0,
-        "n": 8,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.3244075683414076
-      },
-      "recoverySuccess": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "falseRecovery": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "latencyMs": {
-        "p50": 973,
-        "p95": 1018,
-        "p99": 1018,
-        "mean": 979
-      },
-      "recoveryMsMean": null
-    },
-    "B-strong|ghost-submit": {
-      "n": 2,
-      "verifiedCompletion": {
-        "k": 2,
-        "n": 2,
-        "p": 1,
-        "lo": 0.3423802239546494,
-        "hi": 1
-      },
-      "silentFailure": {
-        "k": 0,
-        "n": 2,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.6576197760453506
-      },
-      "incorrectAction": {
-        "k": 0,
-        "n": 2,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.6576197760453506
-      },
-      "duplicateSideEffect": {
-        "k": 0,
-        "n": 2,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.6576197760453506
-      },
-      "abstention": {
-        "k": 0,
-        "n": 2,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.6576197760453506
-      },
-      "indeterminate": {
-        "k": 0,
-        "n": 2,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.6576197760453506
-      },
-      "recoverySuccess": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "falseRecovery": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "latencyMs": {
-        "p50": 5160,
-        "p95": 5202,
-        "p99": 5202,
-        "mean": 5181
-      },
-      "recoveryMsMean": null
-    },
-    "D-tracepilot|delayed": {
-      "n": 8,
-      "verifiedCompletion": {
+      "confirmedCompletion": {
         "k": 8,
         "n": 8,
         "p": 1,
@@ -927,10 +873,156 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 948,
-        "p95": 985,
-        "p99": 985,
-        "mean": 952
+        "p50": 989,
+        "p95": 1026,
+        "p99": 1026,
+        "mean": 988
+      },
+      "recoveryMsMean": null
+    },
+    "B-strong|ghost-submit": {
+      "n": 2,
+      "verifiedCompletion": {
+        "k": 2,
+        "n": 2,
+        "p": 1,
+        "lo": 0.3423802239546494,
+        "hi": 1
+      },
+      "confirmedCompletion": {
+        "k": 0,
+        "n": 2,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.6576197760453506
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 2,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.6576197760453506
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 2,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.6576197760453506
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 2,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.6576197760453506
+      },
+      "abstention": {
+        "k": 0,
+        "n": 2,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.6576197760453506
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 2,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.6576197760453506
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5162,
+        "p95": 5183,
+        "p99": 5183,
+        "mean": 5173
+      },
+      "recoveryMsMean": null
+    },
+    "D-tracepilot|delayed": {
+      "n": 8,
+      "verifiedCompletion": {
+        "k": 8,
+        "n": 8,
+        "p": 1,
+        "lo": 0.6755924316585924,
+        "hi": 1
+      },
+      "confirmedCompletion": {
+        "k": 8,
+        "n": 8,
+        "p": 1,
+        "lo": 0.6755924316585924,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 8,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.3244075683414076
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 8,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.3244075683414076
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 8,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.3244075683414076
+      },
+      "abstention": {
+        "k": 0,
+        "n": 8,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.3244075683414076
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 8,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.3244075683414076
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 944,
+        "p95": 1062,
+        "p99": 1062,
+        "mean": 969
       },
       "recoveryMsMean": null
     },
@@ -942,6 +1034,13 @@
         "p": 1,
         "lo": 0.3423802239546494,
         "hi": 1
+      },
+      "confirmedCompletion": {
+        "k": 0,
+        "n": 2,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.6576197760453506
       },
       "silentFailure": {
         "k": 0,
@@ -993,9 +1092,9 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 3265,
-        "p95": 3265,
-        "p99": 3265,
+        "p50": 3246,
+        "p95": 3283,
+        "p99": 3283,
         "mean": 3265
       },
       "recoveryMsMean": null
@@ -1009,6 +1108,13 @@
         "lo": 0,
         "hi": 0.39033429165637346
       },
+      "confirmedCompletion": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
       "silentFailure": {
         "k": 0,
         "n": 6,
@@ -1059,16 +1165,23 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 5072,
-        "p95": 5089,
-        "p99": 5089,
-        "mean": 5076
+        "p50": 5079,
+        "p95": 5119,
+        "p99": 5119,
+        "mean": 5088
       },
       "recoveryMsMean": null
     },
     "D-tracepilot|decoy": {
       "n": 6,
       "verifiedCompletion": {
+        "k": 2,
+        "n": 6,
+        "p": 0.3333333333333333,
+        "lo": 0.09677141021353453,
+        "hi": 0.7000066870052566
+      },
+      "confirmedCompletion": {
         "k": 2,
         "n": 6,
         "p": 0.3333333333333333,
@@ -1118,23 +1231,30 @@
         "hi": 1
       },
       "falseRecovery": {
-        "k": 4,
+        "k": 0,
         "n": 6,
-        "p": 0.6666666666666666,
-        "lo": 0.29999331299474324,
-        "hi": 0.9032285897864654
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
       },
       "latencyMs": {
-        "p50": 4356,
-        "p95": 4423,
-        "p99": 4423,
-        "mean": 3916
+        "p50": 4350,
+        "p95": 4478,
+        "p99": 4478,
+        "mean": 3939
       },
-      "recoveryMsMean": 487
+      "recoveryMsMean": 491
     },
     "D-tracepilot|redesign": {
       "n": 10,
       "verifiedCompletion": {
+        "k": 6,
+        "n": 10,
+        "p": 0.6,
+        "lo": 0.3126737679211953,
+        "hi": 0.831819671473593
+      },
+      "confirmedCompletion": {
         "k": 6,
         "n": 10,
         "p": 0.6,
@@ -1191,12 +1311,12 @@
         "hi": 0.39033429165637346
       },
       "latencyMs": {
-        "p50": 2987,
-        "p95": 4452,
-        "p99": 4452,
-        "mean": 2700
+        "p50": 3009,
+        "p95": 4498,
+        "p99": 4498,
+        "mean": 2698
       },
-      "recoveryMsMean": 602
+      "recoveryMsMean": 603
     },
     "A-css|ghost-submit": {
       "n": 2,
@@ -1206,6 +1326,13 @@
         "p": 1,
         "lo": 0.3423802239546494,
         "hi": 1
+      },
+      "confirmedCompletion": {
+        "k": 0,
+        "n": 2,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.6576197760453506
       },
       "silentFailure": {
         "k": 0,
@@ -1257,10 +1384,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 5148,
-        "p95": 5156,
-        "p99": 5156,
-        "mean": 5152
+        "p50": 5178,
+        "p95": 5187,
+        "p99": 5187,
+        "mean": 5183
       },
       "recoveryMsMean": null
     }
@@ -1275,6 +1402,13 @@
         "lo": 0.18481232451546453,
         "hi": 0.6135895962338866
       },
+      "confirmedCompletion": {
+        "k": 4,
+        "n": 16,
+        "p": 0.25,
+        "lo": 0.10182067420167085,
+        "hi": 0.4949831672970316
+      },
       "silentFailure": {
         "k": 0,
         "n": 16,
@@ -1325,10 +1459,10 @@
         "hi": null
       },
       "latencyMs": {
-        "p50": 5084,
-        "p95": 5202,
-        "p99": 5202,
-        "mean": 4080
+        "p50": 5097,
+        "p95": 5183,
+        "p99": 5183,
+        "mean": 4085
       },
       "recoveryMsMean": null
     },
@@ -1340,6 +1474,13 @@
         "p": 0.375,
         "lo": 0.18481232451546453,
         "hi": 0.6135895962338866
+      },
+      "confirmedCompletion": {
+        "k": 4,
+        "n": 16,
+        "p": 0.25,
+        "lo": 0.10182067420167085,
+        "hi": 0.4949831672970316
       },
       "silentFailure": {
         "k": 0,
@@ -1375,6 +1516,152 @@
         "p": 0,
         "lo": 0,
         "hi": 0.1936076829974049
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5072,
+        "p95": 5187,
+        "p99": 5187,
+        "mean": 4067
+      },
+      "recoveryMsMean": null
+    },
+    "A-css|holdout": {
+      "n": 10,
+      "verifiedCompletion": {
+        "k": 4,
+        "n": 10,
+        "p": 0.4,
+        "lo": 0.1681803285264069,
+        "hi": 0.6873262320788047
+      },
+      "confirmedCompletion": {
+        "k": 4,
+        "n": 10,
+        "p": 0.4,
+        "lo": 0.1681803285264069,
+        "hi": 0.6873262320788047
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "abstention": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5073,
+        "p95": 5097,
+        "p99": 5097,
+        "mean": 3441
+      },
+      "recoveryMsMean": null
+    },
+    "B-strong|holdout": {
+      "n": 10,
+      "verifiedCompletion": {
+        "k": 4,
+        "n": 10,
+        "p": 0.4,
+        "lo": 0.1681803285264069,
+        "hi": 0.6873262320788047
+      },
+      "confirmedCompletion": {
+        "k": 4,
+        "n": 10,
+        "p": 0.4,
+        "lo": 0.1681803285264069,
+        "hi": 0.6873262320788047
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "abstention": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 10,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2775328030260577
       },
       "recoverySuccess": {
         "k": 0,
@@ -1392,147 +1679,22 @@
       },
       "latencyMs": {
         "p50": 5065,
-        "p95": 5156,
-        "p99": 5156,
-        "mean": 4065
-      },
-      "recoveryMsMean": null
-    },
-    "A-css|holdout": {
-      "n": 10,
-      "verifiedCompletion": {
-        "k": 4,
-        "n": 10,
-        "p": 0.4,
-        "lo": 0.1681803285264069,
-        "hi": 0.6873262320788047
-      },
-      "silentFailure": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "incorrectAction": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "duplicateSideEffect": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "abstention": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "indeterminate": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "recoverySuccess": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "falseRecovery": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "latencyMs": {
-        "p50": 5064,
-        "p95": 5084,
-        "p99": 5084,
-        "mean": 3430
-      },
-      "recoveryMsMean": null
-    },
-    "B-strong|holdout": {
-      "n": 10,
-      "verifiedCompletion": {
-        "k": 4,
-        "n": 10,
-        "p": 0.4,
-        "lo": 0.1681803285264069,
-        "hi": 0.6873262320788047
-      },
-      "silentFailure": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "incorrectAction": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "duplicateSideEffect": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "abstention": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "indeterminate": {
-        "k": 0,
-        "n": 10,
-        "p": 0,
-        "lo": 0,
-        "hi": 0.2775328030260577
-      },
-      "recoverySuccess": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "falseRecovery": {
-        "k": 0,
-        "n": 0,
-        "p": null,
-        "lo": null,
-        "hi": null
-      },
-      "latencyMs": {
-        "p50": 5069,
-        "p95": 5133,
-        "p99": 5133,
-        "mean": 3449
+        "p95": 5140,
+        "p99": 5140,
+        "mean": 3458
       },
       "recoveryMsMean": null
     },
     "D-tracepilot|holdout": {
       "n": 10,
       "verifiedCompletion": {
+        "k": 6,
+        "n": 10,
+        "p": 0.6,
+        "lo": 0.3126737679211953,
+        "hi": 0.831819671473593
+      },
+      "confirmedCompletion": {
         "k": 6,
         "n": 10,
         "p": 0.6,
@@ -1582,19 +1744,19 @@
         "hi": 1
       },
       "falseRecovery": {
-        "k": 2,
+        "k": 0,
         "n": 4,
-        "p": 0.5,
-        "lo": 0.15003898774401986,
-        "hi": 0.8499610122559802
+        "p": 0,
+        "lo": 0,
+        "hi": 0.4898908403969213
       },
       "latencyMs": {
-        "p50": 1499,
-        "p95": 4423,
-        "p99": 4423,
-        "mean": 2174
+        "p50": 1485,
+        "p95": 4401,
+        "p99": 4401,
+        "mean": 2162
       },
-      "recoveryMsMean": 570
+      "recoveryMsMean": 563
     },
     "D-tracepilot|dev": {
       "n": 16,
@@ -1604,6 +1766,13 @@
         "p": 0.75,
         "lo": 0.5050168327029684,
         "hi": 0.8981793257983292
+      },
+      "confirmedCompletion": {
+        "k": 10,
+        "n": 16,
+        "p": 0.625,
+        "lo": 0.38641040376611335,
+        "hi": 0.8151876754845355
       },
       "silentFailure": {
         "k": 0,
@@ -1648,19 +1817,19 @@
         "hi": 1
       },
       "falseRecovery": {
-        "k": 2,
+        "k": 0,
         "n": 8,
-        "p": 0.25,
-        "lo": 0.07147921209795555,
-        "hi": 0.5907245720727483
+        "p": 0,
+        "lo": 0,
+        "hi": 0.3244075683414076
       },
       "latencyMs": {
-        "p50": 2987,
-        "p95": 4452,
-        "p99": 4452,
-        "mean": 2681
+        "p50": 3009,
+        "p95": 4498,
+        "p99": 4498,
+        "mean": 2704
       },
-      "recoveryMsMean": 532
+      "recoveryMsMean": 539
     }
   }
 }

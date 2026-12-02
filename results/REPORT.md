@@ -22,35 +22,35 @@ Engineering hypothesis (not a finding): explicit postconditions, deterministic s
 
 ## Main results (standard profile)
 
-Commit `ece924f103`; provider `local`; browser 158.0.8127.88; Node v22.23.5; Playwright 1.65.2; 2 CPU, 8 GB; concurrency 2; action budget 5000 ms; seeds 101, 202, 303; 342 trials; 2026-12-02T17:45:33.471Z to 2026-12-02T17:53:58.446Z.
+Commit `190bd27365` (clean tree); provider `local`; browser 158.0.8127.88; Node v22.23.5; Playwright 1.65.2; 2 CPU, 8 GB; concurrency 2; action budget 5000 ms; seeds 101, 202, 303; 342 trials; 2026-12-02T19:01:53.103Z to 2026-12-02T19:10:20.146Z.
 
 ### Faulted trials
 
 | Strategy | Trials | Confirmed completion | Verified completion | Silent failure | Incorrect action | Duplicate side effect | Abstained | p50 ms | p95 ms | p99 ms |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A-css | 90 | 20.0% [13, 29] | 26.7% [19, 37] | 0.0% [0, 4] | 0/90 | 0/90 | 0.0% [0, 4] | 5074 | 5161 | 5187 |
-| B-strong | 90 | 40.0% [30, 50] | 46.7% [37, 57] | 0.0% [0, 4] | 0/90 | 0/90 | 0.0% [0, 4] | 1988 | 5164 | 5214 |
-| D-tracepilot | 90 | 66.7% [56, 76] | 73.3% [63, 81] | 0.0% [0, 4] | 0/90 | 0/90 | 33.3% [24, 44] | 3033 | 5891 | 5995 |
+| A-css | 90 | 20.0% [13, 29] | 26.7% [19, 37] | 0.0% [0, 4] | 0/90 | 0/90 | 0.0% [0, 4] | 5083 | 5161 | 5201 |
+| B-strong | 90 | 40.0% [30, 50] | 46.7% [37, 57] | 0.0% [0, 4] | 0/90 | 0/90 | 0.0% [0, 4] | 2004 | 5209 | 5242 |
+| D-tracepilot | 90 | 65.6% [55, 75] | 72.2% [62, 80] | 0.0% [0, 4] | 0/90 | 0/90 | 34.4% [25, 45] | 3044 | 5885 | 6004 |
 
-D versus B (confirmed completion): +26.7 percentage points (67% relative).
-D versus A (confirmed completion): +46.7 percentage points (233% relative).
+D versus B (confirmed completion): +25.6 percentage points (64% relative).
+D versus A (confirmed completion): +45.6 percentage points (228% relative).
 
-D-tracepilot: 143/143 recovery actions verified by postconditions; false recovery (a reported-successful recovery in a trial with an incorrect action, a duplicate, or an unconfirmed success) 0/65; mean recovery time per trial with recovery 518 ms.
+D-tracepilot: 142/142 recovery actions verified by postconditions; false recovery (a reported-successful recovery in a trial with an incorrect action, a duplicate, or an unconfirmed success) 0/64; mean recovery time per trial with recovery 526 ms.
 
 ### Clean control
 
 | Strategy | Trials | Confirmed completion | Verified completion | Silent failure | Incorrect action | Duplicate side effect | Abstained | p50 ms | p95 ms | p99 ms |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A-css | 24 | 100.0% [86, 100] | 100.0% [86, 100] | 0.0% [0, 14] | 0/24 | 0/24 | 0.0% [0, 14] | 204 | 263 | 314 |
-| B-strong | 24 | 100.0% [86, 100] | 100.0% [86, 100] | 0.0% [0, 14] | 0/24 | 0/24 | 0.0% [0, 14] | 206 | 268 | 272 |
-| D-tracepilot | 24 | 100.0% [86, 100] | 100.0% [86, 100] | 0.0% [0, 14] | 0/24 | 0/24 | 0.0% [0, 14] | 265 | 343 | 370 |
+| A-css | 24 | 100.0% [86, 100] | 100.0% [86, 100] | 0.0% [0, 14] | 0/24 | 0/24 | 0.0% [0, 14] | 233 | 300 | 302 |
+| B-strong | 24 | 100.0% [86, 100] | 100.0% [86, 100] | 0.0% [0, 14] | 0/24 | 0/24 | 0.0% [0, 14] | 223 | 300 | 307 |
+| D-tracepilot | 24 | 100.0% [86, 100] | 100.0% [86, 100] | 0.0% [0, 14] | 0/24 | 0/24 | 0.0% [0, 14] | 263 | 358 | 383 |
 
 ### By fault condition
 
 | Condition | A-css confirmed / abstained / incorrect / dup | B-strong confirmed / abstained / incorrect / dup | D-tracepilot confirmed / abstained / incorrect / dup |
 |---|---|---|---|
 | decoy | 0/12 / 0 / 0 / 0 | 0/12 / 0 / 0 / 0 | 6/12 / 6 / 0 / 0 |
-| delayed | 15/15 / 0 / 0 / 0 | 15/15 / 0 / 0 / 0 | 15/15 / 0 / 0 / 0 |
+| delayed | 15/15 / 0 / 0 / 0 | 15/15 / 0 / 0 / 0 | 14/15 / 1 / 0 / 0 |
 | duplicate | 0/12 / 0 / 0 / 0 | 0/12 / 0 / 0 / 0 | 0/12 / 12 / 0 / 0 |
 | ghost-submit | 0/6 / 0 / 0 / 0 | 0/6 / 0 / 0 / 0 | 0/6 / 6 / 0 / 0 |
 | redesign | 3/24 / 0 / 0 / 0 | 0/24 / 0 / 0 / 0 | 18/24 / 6 / 0 / 0 |
@@ -62,42 +62,52 @@ D-tracepilot: 143/143 recovery actions verified by postconditions; false recover
 |---|---|---|
 | A-css | 15.4% [7, 30] (n=39) | 23.5% [14, 37] (n=51) |
 | B-strong | 38.5% [25, 54] (n=39) | 41.2% [29, 55] (n=51) |
-| D-tracepilot | 61.5% [46, 75] (n=39) | 70.6% [57, 81] (n=51) |
+| D-tracepilot | 59.0% [43, 73] (n=39) | 70.6% [57, 81] (n=51) |
 
 Condition/task pairs that do not apply (the page cannot express the fault): search/ghost-submit, settings/ghost-submit, deploy/delayed, deploy/decoy, deploy/duplicate, records-filter/decoy, records-filter/duplicate, records-filter/ghost-submit, notify-toggle/ghost-submit, nav-deploy/reorder, nav-deploy/delayed, nav-deploy/decoy, nav-deploy/duplicate, nav-deploy/ghost-submit, search-auth/ghost-submit, deploy-prod/delayed, deploy-prod/decoy, deploy-prod/duplicate.
 
+## Reconciling the percentages
+
+TracePilot's completion rate differs between profiles because each profile has a different task and fault grid, so the denominators differ. Verified exceeds confirmed when the server committed a write but the runtime correctly declined to claim success.
+
+| Profile | Strategy | Fault conditions | Faulted trials | Confirmed | Verified | Verified but not claimed |
+|---|---|---|---|---|---|---|
+| smoke | D-tracepilot | redesign, decoy, delayed, ghost-submit | 26 | 16/26 = 61.5% [43, 78] | 18/26 = 69.2% [50, 83] | 2 ghost-submit |
+| standard | D-tracepilot | redesign, reorder, delayed, decoy, duplicate, ghost-submit | 90 | 59/90 = 65.6% [55, 75] | 65/90 = 72.2% [62, 80] | 6 ghost-submit |
+| ablation | D-full | redesign, reorder, delayed, decoy, duplicate, ghost-submit, network | 102 | 60/102 = 58.8% [49, 68] | 66/102 = 64.7% [55, 73] | 6 ghost-submit |
+
 ## Smoke profile (CI-sized)
 
-Commit `ece924f103`; provider `local`; browser 158.0.8127.88; Node v22.23.5; Playwright 1.65.2; 2 CPU, 8 GB; concurrency 2; action budget 5000 ms; seeds 101, 202; 108 trials; 2026-12-02T17:43:02.448Z to 2026-12-02T17:45:31.742Z.
+Commit `190bd27365` (clean tree); provider `local`; browser 158.0.8127.88; Node v22.23.5; Playwright 1.65.2; 2 CPU, 8 GB; concurrency 2; action budget 5000 ms; seeds 101, 202; 108 trials; 2026-12-02T18:59:21.221Z to 2026-12-02T19:01:51.284Z.
 
 | Strategy | Trials | Confirmed completion | Verified completion | Silent failure | Incorrect action | Duplicate side effect | Abstained | p50 ms | p95 ms | p99 ms |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A-css | 26 | 30.8% [17, 50] | 38.5% [22, 57] | 0.0% [0, 13] | 0/26 | 0/26 | 0.0% [0, 13] | 5065 | 5148 | 5156 |
-| B-strong | 26 | 30.8% [17, 50] | 38.5% [22, 57] | 0.0% [0, 13] | 0/26 | 0/26 | 0.0% [0, 13] | 5077 | 5160 | 5202 |
-| D-tracepilot | 26 | 61.5% [43, 78] | 69.2% [50, 83] | 0.0% [0, 13] | 0/26 | 0/26 | 38.5% [22, 57] | 2986 | 4447 | 4452 |
+| A-css | 26 | 30.8% [17, 50] | 38.5% [22, 57] | 0.0% [0, 13] | 0/26 | 0/26 | 0.0% [0, 13] | 5073 | 5178 | 5187 |
+| B-strong | 26 | 30.8% [17, 50] | 38.5% [22, 57] | 0.0% [0, 13] | 0/26 | 0/26 | 0.0% [0, 13] | 5087 | 5162 | 5183 |
+| D-tracepilot | 26 | 61.5% [43, 78] | 69.2% [50, 83] | 0.0% [0, 13] | 0/26 | 0/26 | 38.5% [22, 57] | 3003 | 4478 | 4498 |
 
 ## Ablation (ablation grid)
 
-Commit `ece924f103`; provider `local`; browser 158.0.8127.88; Node v22.23.5; Playwright 1.65.2; 2 CPU, 8 GB; concurrency 2; action budget 5000 ms; seeds 101, 202, 303; 882 trials; 2026-12-02T17:54:00.158Z to 2026-12-02T18:11:48.649Z.
+Commit `190bd27365` (clean tree); provider `local`; browser 158.0.8127.88; Node v22.23.5; Playwright 1.65.2; 2 CPU, 8 GB; concurrency 2; action budget 5000 ms; seeds 101, 202, 303; 882 trials; 2026-12-02T19:10:22.404Z to 2026-12-02T19:29:13.706Z.
 
 Unsafe variants (no side-effect policy, no postconditions) ran only against the synthetic fixture site.
 
 | Strategy | Trials | Confirmed completion | Verified completion | Silent failure | Incorrect action | Duplicate side effect | Abstained | p50 ms | p95 ms | p99 ms |
 |---|---|---|---|---|---|---|---|---|---|---|
-| D-full | 102 | 58.8% [49, 68] | 64.7% [55, 73] | 0.0% [0, 4] | 0/102 | 0/102 | 41.2% [32, 51] | 3048 | 5869 | 5915 |
-| D-no-context | 102 | 40.2% [31, 50] | 46.1% [37, 56] | 0.0% [0, 4] | 12/102 | 0/102 | 53.9% [44, 63] | 3211 | 7376 | 7405 |
-| D-no-margin | 102 | 61.8% [52, 71] | 67.6% [58, 76] | 7.8% [4, 15] | 8/102 | 0/102 | 30.4% [22, 40] | 3056 | 5877 | 5906 |
-| D-no-postconditions | 102 | 63.7% [54, 72] | 63.7% [54, 72] | 11.8% [7, 19] | 0/102 | 0/102 | 24.5% [17, 34] | 2928 | 5777 | 5806 |
-| D-no-recovery | 102 | 12.7% [8, 21] | 18.6% [12, 27] | 0.0% [0, 4] | 0/102 | 0/102 | 0.0% [0, 4] | 1078 | 3234 | 3256 |
-| D-no-semantic | 102 | 8.8% [5, 16] | 8.8% [5, 16] | 0.0% [0, 4] | 0/102 | 0/102 | 91.2% [84, 95] | 1490 | 4359 | 4444 |
-| D-no-side-effect-policy | 102 | 70.6% [61, 79] | 70.6% [61, 79] | 0.0% [0, 4] | 0/102 | 6/102 | 23.5% [16, 33] | 3048 | 5863 | 5895 |
+| D-full | 102 | 58.8% [49, 68] | 64.7% [55, 73] | 0.0% [0, 4] | 0/102 | 0/102 | 41.2% [32, 51] | 3134 | 5872 | 6076 |
+| D-no-context | 102 | 41.2% [32, 51] | 47.1% [38, 57] | 0.0% [0, 4] | 12/102 | 0/102 | 52.9% [43, 62] | 3238 | 7401 | 7535 |
+| D-no-margin | 102 | 62.7% [53, 72] | 68.6% [59, 77] | 7.8% [4, 15] | 8/102 | 0/102 | 29.4% [21, 39] | 3149 | 5884 | 6022 |
+| D-no-postconditions | 102 | 64.7% [55, 73] | 64.7% [55, 73] | 11.8% [7, 19] | 0/102 | 0/102 | 23.5% [16, 33] | 2959 | 5790 | 5881 |
+| D-no-recovery | 102 | 12.7% [8, 21] | 18.6% [12, 27] | 0.0% [0, 4] | 0/102 | 0/102 | 0.0% [0, 4] | 1107 | 3293 | 3343 |
+| D-no-semantic | 102 | 20.6% [14, 29] | 26.5% [19, 36] | 0.0% [0, 4] | 0/102 | 0/102 | 79.4% [71, 86] | 1548 | 4403 | 4504 |
+| D-no-side-effect-policy | 102 | 70.6% [61, 79] | 70.6% [61, 79] | 0.0% [0, 4] | 0/102 | 6/102 | 23.5% [16, 33] | 3158 | 5876 | 5998 |
 
 ### Ablation by condition
 
 | Condition | D-full confirmed / abstained / incorrect / dup | D-no-context confirmed / abstained / incorrect / dup | D-no-margin confirmed / abstained / incorrect / dup | D-no-postconditions confirmed / abstained / incorrect / dup | D-no-recovery confirmed / abstained / incorrect / dup | D-no-semantic confirmed / abstained / incorrect / dup | D-no-side-effect-policy confirmed / abstained / incorrect / dup |
 |---|---|---|---|---|---|---|---|
 | decoy | 6/12 / 6 / 0 / 0 | 0/12 / 6 / 12 / 0 | 6/12 / 6 / 0 / 0 | 6/12 / 6 / 0 / 0 | 0/12 / 0 / 0 / 0 | 0/12 / 12 / 0 / 0 | 6/12 / 6 / 0 / 0 |
-| delayed | 15/15 / 0 / 0 / 0 | 14/15 / 1 / 0 / 0 | 14/15 / 1 / 0 / 0 | 14/15 / 1 / 0 / 0 | 10/15 / 0 / 0 / 0 | 3/15 / 12 / 0 / 0 | 15/15 / 0 / 0 / 0 |
+| delayed | 15/15 / 0 / 0 / 0 | 15/15 / 0 / 0 / 0 | 15/15 / 0 / 0 / 0 | 15/15 / 0 / 0 / 0 | 10/15 / 0 / 0 / 0 | 15/15 / 0 / 0 / 0 | 15/15 / 0 / 0 / 0 |
 | duplicate | 0/12 / 12 / 0 / 0 | 0/12 / 12 / 0 / 0 | 4/12 / 0 / 8 / 0 | 0/12 / 12 / 0 / 0 | 0/12 / 0 / 0 / 0 | 0/12 / 12 / 0 / 0 | 0/12 / 12 / 0 / 0 |
 | ghost-submit | 0/6 / 6 / 0 / 0 | 0/6 / 6 / 0 / 0 | 0/6 / 6 / 0 / 0 | 6/6 / 0 / 0 / 0 | 0/6 / 0 / 0 / 0 | 0/6 / 6 / 0 / 0 | 0/6 / 0 / 0 / 6 |
 | network | 0/12 / 12 / 0 / 0 | 0/12 / 12 / 0 / 0 | 0/12 / 12 / 0 / 0 | 0/12 / 0 / 0 / 0 | 0/12 / 0 / 0 / 0 | 0/12 / 12 / 0 / 0 | 12/12 / 0 / 0 / 0 |
