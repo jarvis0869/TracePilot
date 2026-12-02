@@ -160,6 +160,10 @@ TraceBench views: completion with intervals, safety counts, reconciliation, cond
 
 ![Latency](docs/images/bench-latency.png)
 
+External validation view (this branch): the decision ledger, and one card per experiment. Each card shows verified completion per condition with Wilson intervals, wrong actions, and P50/P95 latency. `pnpm external:summary` builds its data from the published trial files.
+
+![External experiment E2](docs/images/external-e2.png)
+
 `pnpm screenshots` drives every view in a real browser. It fails on a console error or a failed request. It also makes these images.
 
 ## Results
@@ -247,14 +251,32 @@ The ablation grid adds 12 network-interruption trials. TracePilot abstains in al
 
 Seeds fix the faults, but they do not fix wall-clock timing. In the delayed-rendering condition, the Save button appears up to 1.5 s after the dialog opens. The runtime waits 1 s for the preferred locator, then for 250 ms with no DOM changes. In an earlier run of the standard profile (commit `ece924f`), D confirmed 15/15 delayed-rendering trials, including `settings / delayed / seed 303`. In the published run, the button appeared after these waits and the runtime abstained. This was a safe abstention, not a wrong action. A longer wait prevents it, but adds about 1 s to every real selector failure.
 
-## External validation (branch `experimental/external-validation`)
+## External validation and experiments (branch `experimental/external-validation`)
 
-TracePilot was also tested on BreakingWeb, a third-party benchmark, with scripted action replay and BreakingWeb's own evaluator. Full method, predictions and results: [docs/external/RESULTS.md](docs/external/RESULTS.md).
+TracePilot was also tested on BreakingWeb, a third-party benchmark, and against Similo, a published element-relocation algorithm. Every test was pre-registered. Read these documents:
 
-- BreakingWeb's own write faults (240 trials): frozen TracePilot completes 0/30 faulted trials (25 abstentions). A blind retry completes 30/30, because every BreakingWeb write fault leaves the write uncommitted. TracePilot with the experimental verified-absence retry also completes 30/30, with no duplicates.
-- TraceBench DOM faults on BreakingWeb tasks (162 trials, modified benchmark): under redesign, Similo completes 18/18, TracePilot 12/18 and strong Playwright 0/18. Under decoys, Similo and TracePilot complete 18/18. No strategy clicked a decoy.
-- Held-out follow-up: experimental context features let TracePilot match Similo on 4 new BreakingWeb redesign tasks (12/12; frozen TracePilot 3/12), with no incorrect actions. They are not yet the default. See [docs/external/REDESIGN-ANALYSIS.md](docs/external/REDESIGN-ANALYSIS.md).
-- These are negative or neutral results for TracePilot. They are reported as measured.
+- [docs/REPORT.md](docs/REPORT.md): the research report, with every result and negative result.
+- [docs/ENGINEERING_GUIDE.md](docs/ENGINEERING_GUIDE.md): how each part works, the mathematics, and the trade-offs.
+- [docs/external/RESULTS.md](docs/external/RESULTS.md): all tables. [docs/external/PREREGISTRATION.md](docs/external/PREREGISTRATION.md): all rules, written before each run.
+
+Status of each feature:
+
+| Status | Features |
+|---|---|
+| Adopted (this release) | Contracts, state machine, fingerprint recovery with abstention, side-effect policy, postcondition verification, default thresholds (confirmed by a calibration sweep), select-by-label fix |
+| Exploratory (branch only) | Verified-absence retry |
+| Rejected (branch only, off by default) | C1 context features, C2 scaled run budget, C3 single settle wait, A1/A1F/A1A2 adaptive resolve |
+| Not built | Progressive ranking, fingerprint cache, visual evidence stage (profiling showed no possible gain) |
+| Pending | LLM-agent comparison (pre-registered, $5 cap, needs an API key) |
+
+Main findings:
+
+- In every experiment, the adopted runtime made 0 wrong actions, 0 duplicate side effects and 0 silent failures.
+- On new BreakingWeb tasks, TracePilot verified 15/24 faulted trials with 0 wrong actions. Similo verified 12/24 with 9 wrong actions. Similo was better when the page layout still identified the target (redesign, ambiguous labels). It clicked the wrong button when the layout pointed at the wrong element (swapped buttons, late rendering).
+- On BreakingWeb's own write faults, a blind retry completes 30/30 and frozen TracePilot 0/30, because every BreakingWeb write fault leaves the write uncommitted.
+- Shortening the 1 s locator wait halved median latency, but lost late-rendering trials on new tasks. It was not adopted.
+
+![Decision ledger](docs/images/external-ledger.png)
 
 ## Installation
 

@@ -36,6 +36,23 @@ pnpm external:p0a --reps 5 --concurrency 2 --out results/external/breakingweb-p0
 pnpm external:p0b --reps 3
 ```
 
+Later experiments (restart the BreakingWeb backend before each one):
+
+```
+SET=heldout pnpm external:validate-faults && pnpm external:p0b --set heldout --reps 3 --strategies B,S,D,D-C1C3,D-C1,D-C2   # H2 (amendments 4-6)
+pnpm benchmark:heldout-c                                                                                                     # H1
+SET=confirm pnpm external:validate-faults && pnpm external:p0b --set confirm --swap --reps 3 --strategies B,S,D,D-C1         # K1 (amendment 7)
+pnpm benchmark:confirm-c1                                                                                                    # K2 (amendment 7)
+pnpm calibrate:collect dev && pnpm calibrate:collect holdout && pnpm calibrate:report                                        # calibration (amendments 9-10)
+pnpm tsx benchmarks/tracebench/run.ts adaptive-heldout                                                                      # E1 (amendment 11)
+SET=adapt pnpm external:validate-faults && pnpm external:p0b --set adapt --reps 3 --strategies B,S,D,D-A1,D-A2,D-A1F,D-A1A2  # E2 (amendment 11)
+pnpm adaptive:decision        # re-applies the amendment 11 rule to E1 and E2
+pnpm external:summary         # rebuilds results/external/summary.json for the dashboard
+pnpm llm:compare --seed 707   # LLM comparison (amendment 8): needs ANTHROPIC_API_KEY in .env.local; hard cap $5
+```
+
+The calibration collector refuses to overwrite collected data. Delete `results/calibration/<split>.jsonl` yourself to collect it again.
+
 Each run writes `trials.jsonl`, `trials.csv` and `env.json` (TracePilot commit, dirty flag, BreakingWeb commit, provider, budgets). P0-B also writes `captures.json` (the Similo attributes and TracePilot fingerprints captured on the clean condition).
 
 ## 3. On Steel
