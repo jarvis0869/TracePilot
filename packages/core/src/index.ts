@@ -4,3 +4,4 @@ export * from "./conditions.js";
 export * from "./classify.js";
 export * from "./engine.js";
 export * from "@tracepilot/policy";
+export * from "./trace.js";

@@ -8,10 +8,9 @@
  * A cloud browser cannot reach your localhost: expose port 4173 with a tunnel
  * (for example `cloudflared tunnel --url http://localhost:4173`) and pass its URL.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
-import { startFixtureServer, TASKS } from "@tracepilot/fixtures";
-import { providerFromEnv, withSession } from "@tracepilot/steel";
-import { parseWorkflow, runWorkflow } from "@tracepilot/core";
+import { startFixtureServer } from "@tracepilot/fixtures";
+import { providerFromEnv } from "@tracepilot/steel";
+import { runScenario } from "@tracepilot/server";
 
 // Credentials come from the environment or a git-ignored .env file, never from arguments.
 try {
@@ -41,24 +40,16 @@ if (!health && kind === "steel-cloud") {
 if (!health) console.warn(`Warning: ${publicUrl} is not reachable from this machine. It may still be reachable from the Steel container.`);
 console.log(`Fixture URL ${publicUrl}. Provider ${kind}. API key ${process.env.STEEL_API_KEY ? "set (not shown)" : "not set"}.`);
 const provider = await providerFromEnv();
-mkdirSync(".tracepilot/runs", { recursive: true });
 let failed = 0;
 try {
-  for (const [taskId, fault] of [["search", "id-mutation,text-change"], ["deploy", "ghost-submit"]] as const) {
-    const task = TASKS.find((t) => t.id === taskId)!;
-    const runId = `steel-${Date.now()}-${taskId}`;
-    const start = `${publicUrl.replace(/\/$/, "")}${task.startPath}?run=${runId}&fault=${fault}&seed=7`;
-    const out = await withSession(provider, async (s) => {
-      console.log(`\n${task.title} [${fault}]\n  provider=${s.provider} session=${s.sessionId} connect=${Math.round(s.connectMs)} ms`);
-      if (s.viewerUrl) console.log(`  viewer: ${s.viewerUrl}`);
-      const res = await runWorkflow(s.page, runId, parseWorkflow(task.actions(start)));
-      return { res, session: { provider: s.provider, sessionId: s.sessionId, viewerUrl: s.viewerUrl, connectMs: Math.round(s.connectMs) } };
-    });
-    writeFileSync(`.tracepilot/runs/${runId}.json`, JSON.stringify({ ...out.res, session: out.session }, null, 2));
-    for (const a of out.res.actions) console.log(`  ${a.actionId.padEnd(14)} ${a.outcome.padEnd(10)} ${a.reason ?? ""}`);
-    const t = server.truth(runId);
-    const ok = taskId === "search" ? out.res.outcome === "SUCCEEDED" && t.searches.length === 1 : out.res.outcome === "ABSTAINED" && t.deployments.length === 1;
-    console.log(`  expected behaviour: ${ok ? "YES" : "NO"}   ground truth: ${JSON.stringify({ searches: t.searches.length, deployments: t.deployments.length })}`);
+  for (const [task, condition, expect] of [["search", "redesign", "SUCCEEDED"], ["deploy", "ghost-submit", "ABSTAINED"]] as const) {
+    const t = await runScenario(provider, server, { task, condition }, { baseUrl: publicUrl });
+    console.log(`\n${t.scenario.title} [${t.scenario.faults}]\n  provider=${t.session.provider} session=${t.session.sessionId} connect=${t.session.connectMs} ms`);
+    if (t.session.viewerUrl) console.log(`  viewer: ${t.session.viewerUrl}`);
+    for (const a of t.run.actions) console.log(`  ${a.actionId.padEnd(14)} ${a.outcome.padEnd(10)} ${a.reason ?? ""}`);
+    // search: must recover and complete. deploy/ghost-submit: must abstain and leave exactly one deployment.
+    const ok = t.run.outcome === expect && !t.groundTruth!.verdict.duplicate && !t.groundTruth!.verdict.incorrect && (expect === "ABSTAINED" || t.groundTruth!.verdict.correct);
+    console.log(`  expected behaviour: ${ok ? "YES" : "NO"}   trace: .tracepilot/runs/${t.id}.json`);
     if (!ok) failed++;
   }
 } finally {

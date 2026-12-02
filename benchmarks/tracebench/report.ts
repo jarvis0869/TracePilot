@@ -2,32 +2,12 @@
  * Build results/REPORT.md from results/<profile>/summary.json.
  * Every number in the report comes from those files.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { groupBy, summarize, type Rate, type Summary, type Trial } from "./metrics.js";
+import { writeFileSync } from "node:fs";
+import { loadProfile, type Profile, type Rate, type Summary } from "./metrics.js";
 
-interface File {
-  env: { profile: string; git: { commit: string | null; dirty: boolean }; browser: string | null; provider: string; node: string; packages: Record<string, string | null>; hardware: Record<string, unknown>; config: { trials: number; concurrency: number; actionTimeoutMs: number; seeds: number[]; tasks: string[]; conditions: string[]; notApplicable: string[] }; startedAt: string; finishedAt: string };
-  overall: Record<string, Summary>;
-  clean: Record<string, Summary>;
-  byCondition: Record<string, Summary>;
-  bySplit: Record<string, Summary>;
-}
 
-/** Metrics are recomputed from raw trials, so metric definitions can change without rerunning trials. */
-function load(p: string): File | null {
-  if (!existsSync(`results/${p}/trials.jsonl`)) return null;
-  const env = JSON.parse(readFileSync(`results/${p}/summary.json`, "utf8")).env as File["env"];
-  const ts: Trial[] = readFileSync(`results/${p}/trials.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l));
-  const by = (xs: Trial[], k: (t: Trial) => string) => Object.fromEntries([...groupBy(xs, k)].map(([g, v]) => [g, summarize(v)]));
-  const faulted = ts.filter((t) => t.condition !== "clean");
-  return {
-    env,
-    overall: by(faulted, (t) => t.strategy),
-    clean: by(ts.filter((t) => t.condition === "clean"), (t) => t.strategy),
-    byCondition: by(faulted, (t) => `${t.strategy}|${t.condition}`),
-    bySplit: by(faulted, (t) => `${t.strategy}|${t.split}`),
-  };
-}
+const load = (p: string) => loadProfile(`results/${p}`);
+type File = Profile;
 const pct = (r: Rate) => (r.p === null ? "n/a" : `${(100 * r.p).toFixed(1)}% [${(100 * r.lo!).toFixed(0)}, ${(100 * r.hi!).toFixed(0)}]`);
 const frac = (r: Rate) => `${r.k}/${r.n}`;
 const ms = (x: number | null) => (x === null ? "n/a" : String(x));
@@ -57,6 +37,19 @@ function recoveryLine(f: File, s: string): string {
   const m = f.overall[s];
   if (!m || m.recoverySuccess.n === 0) return "";
   return `${s}: ${m.recoverySuccess.k}/${m.recoverySuccess.n} recovery actions verified by postconditions; false recovery (a reported-successful recovery in a trial with an incorrect action, a duplicate, or an unconfirmed success) ${frac(m.falseRecovery)}; mean recovery time per trial with recovery ${m.recoveryMsMean} ms.`;
+}
+
+/** Why TracePilot's percentage differs between profiles: same metric, different denominators. */
+function reconciliation(profiles: [string, File | null][]): string {
+  const rows = profiles.filter((p): p is [string, File] => !!p[1]).map(([name, f]) => {
+    const k = f.overall["D-tracepilot"] ? "D-tracepilot" : "D-full";
+    const m = f.overall[k]!;
+    const gap = f.trials.filter((t) => t.strategy === k && t.condition !== "clean" && t.correct && !t.incorrect && !t.duplicate && t.reported !== "SUCCEEDED");
+    const by = new Map<string, number>();
+    for (const t of gap) by.set(t.condition, (by.get(t.condition) ?? 0) + 1);
+    return `| ${name} | ${k} | ${f.env.config.conditions.join(", ")} | ${m.n} | ${frac(m.confirmedCompletion)} = ${pct(m.confirmedCompletion)} | ${frac(m.verifiedCompletion)} = ${pct(m.verifiedCompletion)} | ${[...by].map(([c, n]) => `${n} ${c}`).join(", ") || "none"} |`;
+  });
+  return ["| Profile | Strategy | Fault conditions | Faulted trials | Confirmed | Verified | Verified but not claimed |", "|---|---|---|---|---|---|---|", ...rows].join("\n");
 }
 
 function delta(f: File, a: string, b: string): string {
@@ -129,6 +122,12 @@ ${splitTable(main)}
 
 Condition/task pairs that do not apply (the page cannot express the fault): ${main.env.config.notApplicable.join(", ") || "none"}.`);
 }
+
+parts.push(`## Reconciling the percentages
+
+TracePilot's completion rate differs between profiles because each profile has a different task and fault grid, so the denominators differ. Verified exceeds confirmed when the server committed a write but the runtime correctly declined to claim success.
+
+${reconciliation([["smoke", smoke], ["standard", standard], ["ablation", ablation]])}`);
 
 if (smoke && standard) parts.push(`## Smoke profile (CI-sized)\n\n${envBlock(smoke)}\n\n${mainTable(smoke.overall)}`);
 

@@ -3,20 +3,19 @@
  *   pnpm demo            (headless)
  *   HEADED=1 pnpm demo   (watch the browser)
  */
-import { mkdirSync, writeFileSync } from "node:fs";
-import { startFixtureServer, TASKS } from "@tracepilot/fixtures";
-import { LocalProvider, withSession } from "@tracepilot/steel";
-import { parseWorkflow, runWorkflow, type ActionResult, type RunResult } from "@tracepilot/core";
+import { startFixtureServer } from "@tracepilot/fixtures";
+import { LocalProvider } from "@tracepilot/steel";
+import { runScenario } from "@tracepilot/server";
+import type { ActionResult } from "@tracepilot/core";
 
 const server = await startFixtureServer();
 const provider = new LocalProvider({ headless: process.env.HEADED !== "1" });
-mkdirSync(".tracepilot/runs", { recursive: true });
 
 const scenes = [
-  { task: "search", fault: "", title: "1. Clean run" },
-  { task: "search", fault: "id-mutation,text-change", title: "2. Site redesign: ids mutated, 'Search' renamed 'Find'" },
-  { task: "settings", fault: "similar-decoy,id-mutation", title: "3. Misleading decoy outside the dialog" },
-  { task: "deploy", fault: "ghost-submit", title: "4. Server commits, client shows an error" },
+  { task: "search", condition: "clean", title: "1. Clean run" },
+  { task: "search", condition: "redesign", title: "2. Site redesign: ids mutated, 'Search' renamed 'Find'" },
+  { task: "settings", condition: "decoy", title: "3. Misleading decoy outside the dialog" },
+  { task: "deploy", condition: "ghost-submit", title: "4. Server commits, client shows an error" },
 ];
 
 const pad = (s: unknown, n: number) => String(s).padEnd(n).slice(0, n);
@@ -34,20 +33,16 @@ function explain(a: ActionResult) {
   }
 }
 
-for (const [i, sc] of scenes.entries()) {
-  const task = TASKS.find((t) => t.id === sc.task)!;
-  const runId = `demo-${Date.now()}-${i}`;
-  const start = `${server.url}${task.startPath}?run=${runId}&fault=${sc.fault}&seed=7`;
-  const res: RunResult = await withSession(provider, (s) => runWorkflow(s.page, runId, parseWorkflow(task.actions(start))));
-  writeFileSync(`.tracepilot/runs/${runId}.json`, JSON.stringify(res, null, 2));
-  console.log(`\n${sc.title}\n   task: ${task.title}   faults: ${sc.fault || "none"}`);
-  for (const a of res.actions) {
+for (const sc of scenes) {
+  const t = await runScenario(provider, server, { task: sc.task, condition: sc.condition });
+  console.log(`\n${sc.title}\n   task: ${t.scenario.title}   faults: ${t.scenario.faults || "none"}`);
+  for (const a of t.run.actions) {
     console.log(`   ${pad(a.actionId, 14)} ${pad(a.outcome, 10)} ${pad(a.timings.totalMs + " ms", 8)} executed=${a.executed} verified=${a.verified}${a.indeterminate ? " INDETERMINATE" : ""}${a.reason ? `  ${a.reason}` : ""}`);
     if (a.recovery.length) explain(a);
   }
-  const t = server.truth(runId);
-  console.log(`   run: ${res.outcome} in ${res.totalMs} ms   ground truth: searches=${t.searches.length} saves=${t.settingsSaves.length} deployments=${t.deployments.length} decoy=${t.decoyActions.length}`);
+  const g = t.groundTruth!;
+  console.log(`   run: ${t.run.outcome} in ${t.run.totalMs} ms   ground truth: ${JSON.stringify(g.verdict)}`);
 }
-console.log(`\nTraces written to .tracepilot/runs/`);
+console.log(`\nTraces written to .tracepilot/runs/. Open them with pnpm dashboard.`);
 await provider.close();
 await server.close();

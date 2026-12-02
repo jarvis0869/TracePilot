@@ -20,7 +20,8 @@
       "@tracepilot/recovery": ["packages/recovery/src/index.ts"],
       "@tracepilot/steel": ["packages/steel/src/index.ts"],
       "@tracepilot/policy": ["packages/policy/src/index.ts"],
-      "@tracepilot/fixtures": ["apps/fixtures/src/index.ts"]
+      "@tracepilot/fixtures": ["apps/fixtures/src/index.ts"],
+      "@tracepilot/server": ["apps/server/src/scenario.ts"]
     }
   },
   "include": ["packages/*/src", "apps/*/src", "benchmarks", "tests", "scripts", "vitest.config.ts"]

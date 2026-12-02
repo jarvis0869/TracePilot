@@ -11,6 +11,7 @@ export default defineConfig({
       "@tracepilot/policy": r("./packages/policy/src/index.ts"),
       "@tracepilot/steel": r("./packages/steel/src/index.ts"),
       "@tracepilot/fixtures": r("./apps/fixtures/src/index.ts"),
+      "@tracepilot/server": r("./apps/server/src/scenario.ts"),
     },
   },
   test: {

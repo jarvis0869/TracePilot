@@ -171,6 +171,14 @@ describe("benchmark validity (regressions)", () => {
   });
 });
 
+describe("ablation sanity", () => {
+  it.each(TASKS.map((t) => t.id))("no-semantic ablation still completes the clean %s task", async (t) => {
+    const { res } = await run(t, "", { ranking: { ...DEFAULT_RANKING, useSemanticFeatures: false } });
+    expect(res.outcome).toBe("SUCCEEDED");
+    expect(res.recoveriesUsed).toBe(0);
+  });
+});
+
 describe("learned identities", () => {
   it("stores fingerprints only after verified, non-recovered success", async () => {
     const store = new MemoryFingerprintStore();

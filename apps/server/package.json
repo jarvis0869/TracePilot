@@ -1,0 +1,15 @@
+{
+  "name": "@tracepilot/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/scenario.ts"
+  },
+  "dependencies": {
+    "@tracepilot/core": "workspace:*",
+    "@tracepilot/fixtures": "workspace:*",
+    "@tracepilot/steel": "workspace:*",
+    "fastify": "^5.12.8"
+  }
+}

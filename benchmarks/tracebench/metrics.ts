@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+
 export interface Trial {
   trial: number;
   strategy: string;
@@ -121,4 +123,41 @@ export function toCsv(ts: Trial[]): string {
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [CSV_COLS.join(","), ...ts.map((t) => CSV_COLS.map((c) => cell(t[c])).join(","))].join("\n") + "\n";
+}
+
+export interface Profile {
+  env: {
+    profile: string;
+    git: { commit: string | null; dirty: boolean };
+    browser: string | null;
+    provider: string;
+    node: string;
+    packages: Record<string, string | null>;
+    hardware: Record<string, unknown>;
+    config: { trials: number; concurrency: number; actionTimeoutMs: number; seeds: number[]; tasks: string[]; conditions: string[]; notApplicable: string[] };
+    startedAt: string;
+    finishedAt: string;
+  };
+  overall: Record<string, Summary>;
+  clean: Record<string, Summary>;
+  byCondition: Record<string, Summary>;
+  bySplit: Record<string, Summary>;
+  trials: Trial[];
+}
+
+/** Load a results directory. Metrics are recomputed from raw trials, so definitions can change without rerunning trials. */
+export function loadProfile(dir: string): Profile | null {
+  if (!existsSync(`${dir}/trials.jsonl`)) return null;
+  const env = JSON.parse(readFileSync(`${dir}/summary.json`, "utf8")).env as Profile["env"];
+  const trials: Trial[] = readFileSync(`${dir}/trials.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  const by = (xs: Trial[], k: (t: Trial) => string) => Object.fromEntries([...groupBy(xs, k)].map(([g, v]) => [g, summarize(v)]));
+  const faulted = trials.filter((t) => t.condition !== "clean");
+  return {
+    env,
+    overall: by(faulted, (t) => t.strategy),
+    clean: by(trials.filter((t) => t.condition === "clean"), (t) => t.strategy),
+    byCondition: by(faulted, (t) => `${t.strategy}|${t.condition}`),
+    bySplit: by(faulted, (t) => `${t.strategy}|${t.split}`),
+    trials,
+  };
 }

@@ -30,6 +30,21 @@ importers:
         specifier: ^5.12.8
         version: 5.12.8
 
+  apps/server:
+    dependencies:
+      '@tracepilot/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@tracepilot/fixtures':
+        specifier: workspace:*
+        version: link:../fixtures
+      '@tracepilot/steel':
+        specifier: workspace:*
+        version: link:../../packages/steel
+      fastify:
+        specifier: ^5.12.8
+        version: 5.12.8
+
   packages/core:
     dependencies:
       '@tracepilot/policy':

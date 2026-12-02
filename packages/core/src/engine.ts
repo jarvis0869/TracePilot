@@ -296,9 +296,11 @@ export async function executeAction(
       go("VALIDATING");
       if (loc && target && recoveryEnabled && r.resolvedBy !== "recovery") {
         const fp = await fingerprintLocator(page, loc).catch(() => null);
-        if (fp) {
+        // No comparable features means no evidence either way: skip the check rather than call it a mismatch.
+        const scored = fp ? scoreCandidate(target, fp, ranking) : null;
+        if (fp && scored && scored.contributions.length > 0) {
           r.fingerprint = fp;
-          r.identityScore = round(scoreCandidate(target, fp, ranking).score);
+          r.identityScore = round(scored.score);
           if (r.identityScore < identityThreshold)
             failure = {
               cls: "IDENTITY_MISMATCH",

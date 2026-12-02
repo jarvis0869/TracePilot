@@ -8,26 +8,12 @@ import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { parseArgs } from "node:util";
-import { rng, startFixtureServer, TASKS, type TaskDef } from "@tracepilot/fixtures";
+import { CONDITIONS, rng, startFixtureServer, TASKS, type TaskDef } from "@tracepilot/fixtures";
 import { providerFromEnv, type BrowserProvider } from "@tracepilot/steel";
 import { parseWorkflow } from "@tracepilot/core";
 import { ABLATIONS, STRATEGIES, type Strategy } from "./strategies.js";
 import { groupBy, summarize, toCsv, type Trial } from "./metrics.js";
 
-/** Named fault conditions. The first fault is the one a task must support for the condition to apply. */
-const CONDITIONS: Record<string, string> = {
-  clean: "",
-  redesign: "text-change,id-mutation",
-  "id-mutation": "id-mutation",
-  reorder: "dom-reorder,id-mutation",
-  delayed: "delayed-render",
-  replacement: "component-replacement",
-  decoy: "similar-decoy,id-mutation",
-  duplicate: "duplicate-buttons,id-mutation",
-  "ghost-submit": "ghost-submit",
-  network: "network-interruption",
-  "nav-divergence": "navigation-divergence",
-};
 
 interface Profile {
   tasks: string[];
