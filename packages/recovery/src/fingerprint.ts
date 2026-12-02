@@ -22,6 +22,8 @@ export interface ElementFingerprint {
   enabled: boolean;
   /** true/false when an aria-modal dialog is open (inside it or not); null when no modal is open. */
   inModal: boolean | null;
+  /** Up to 6 ancestor tags (with explicit roles), outermost first. IDs and indices excluded. */
+  path: string;
 }
 
 /** What we believe the intended element looks like. Every field is optional. */
@@ -39,6 +41,7 @@ export interface TargetFingerprint {
   containerRole?: string | undefined;
   nearbyText?: string | undefined;
   depth?: number | undefined;
+  path?: string | undefined;
 }
 
 export interface SnapshotOptions {
@@ -147,6 +150,7 @@ const IN_PAGE = String.raw`
   };
   const INTERACTIVE = new Set(["button", "link", "textbox", "searchbox", "combobox", "listbox", "checkbox", "radio", "switch", "tab", "menuitem", "option", "slider", "spinbutton"]);
   const ARIA_KEYS = ["aria-expanded", "aria-pressed", "aria-checked", "aria-selected", "aria-haspopup", "aria-controls"];
+  const pathOf = (el) => { const a = []; for (let p = el.parentElement, i = 0; p && i < 6; p = p.parentElement, i++) { const r = p.getAttribute("role"); a.unshift(p.tagName.toLowerCase() + (r ? "[" + r + "]" : "")); } return a.join("/"); };
   const depthOf = (el) => { let d = 0; for (let p = el.parentElement; p; p = p.parentElement) d++; return d; };
   const modal = Array.from(document.querySelectorAll('[role=dialog][aria-modal=true],[role=alertdialog][aria-modal=true],dialog[open]')).find((d) => visible(d)) || null;
   const fp = (el, cid) => {
@@ -171,6 +175,7 @@ const IN_PAGE = String.raw`
       visible: visible(el),
       enabled: enabled(el),
       inModal: modal ? modal.contains(el) : null,
+      path: pathOf(el),
     };
   };
 
@@ -233,5 +238,6 @@ export function toTarget(fp: ElementFingerprint): TargetFingerprint {
     containerRole: fp.container?.role,
     nearbyText: fp.nearbyText || undefined,
     depth: fp.depth,
+    path: fp.path || undefined,
   };
 }

@@ -9,19 +9,22 @@ import { execSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import type { Locator, Page } from "playwright";
-import { checkConditions, MemoryFingerprintStore, parseWorkflow, runWorkflow, type ActionContract } from "@tracepilot/core";
+import { checkConditions, MemoryFingerprintStore, parseWorkflow, runWorkflow, type ActionContract, type EngineOptions } from "@tracepilot/core";
 import { fingerprintLocator, toTarget, type TargetFingerprint } from "@tracepilot/recovery";
 import { LocalProvider } from "@tracepilot/steel";
 import { strongLocator } from "../../tracebench/strategies.js";
 import { wilson } from "../../tracebench/metrics.js";
 import { captureSimilo, similoLocate, type SimiloAttrs } from "../similo.js";
 import { installDomFaults } from "./faults.js";
-import { BW_TASKS, type BwTask } from "./tasks.js";
+import { BW_HELDOUT, BW_TASKS, type BwTask } from "./tasks.js";
+import { DEFAULT_RANKING } from "@tracepilot/recovery";
 
-const { values } = parseArgs({ options: { reps: { type: "string" }, out: { type: "string" } } });
+const { values } = parseArgs({ options: { reps: { type: "string" }, out: { type: "string" }, set: { type: "string" }, strategies: { type: "string" } } });
+const SET = values.set ?? "p0b";
+const TASKS = SET === "heldout" ? BW_HELDOUT : BW_TASKS;
 const BW = (process.env.BREAKINGWEB_URL ?? "http://127.0.0.1:8080").replace(/\/$/, "");
 const REPS = Number(values.reps ?? 3);
-const OUT = values.out ?? "results/external/breakingweb-p0b";
+const OUT = values.out ?? (SET === "heldout" ? "results/external/breakingweb-heldout" : "results/external/breakingweb-p0b");
 const BUDGET = 8000;
 const CONDITIONS = ["clean", "redesign", "decoy"] as const;
 type Condition = (typeof CONDITIONS)[number];
@@ -42,7 +45,7 @@ async function newRun(task: BwTask, condition: Condition) {
 // ---- capture: one clean run per task ------------------------------------
 interface Capture { similo: Record<string, SimiloAttrs>; tracepilot: Record<string, TargetFingerprint>; evaluatorSuccess: boolean }
 const captures: Record<string, Capture> = {};
-for (const task of BW_TASKS) {
+for (const task of TASKS) {
   const r = await newRun(task, "clean");
   const cap: Capture = { similo: {}, tracepilot: {}, evaluatorSuccess: false };
   for (const a of r.write) {
@@ -105,34 +108,43 @@ const STRATEGIES: Record<string, (c: Ctx) => Promise<Out>> = {
       if (!hit) throw new Error("similo: no candidate");
       return { loc: hit.locator, healed: true };
     }),
-  async D(c) {
+  D: (c) => tracepilot(c, {}),
+  /** Experimental C1 + C3 (pre-registration amendment 4). */
+  "D-C1C3": (c) => tracepilot(c, { ranking: { ...DEFAULT_RANKING, useContextFeatures: true }, singleSettle: true }),
+  /** Experimental C2 (reported only). */
+  "D-C2": (c) => tracepilot(c, { scaleRunBudget: true }),
+};
+
+async function tracepilot(c: Ctx, opts: EngineOptions): Promise<Out> {
+  {
     const store = new MemoryFingerprintStore();
     for (const [id, t] of Object.entries(captures[c.task.id]!.tracepilot)) store.set(id, t);
     const verify = parseWorkflow([
       { id: "reload", type: "navigate", description: "Reload", url: c.checkUrl, risk: "read-only" },
       { id: "assert", type: "assert", description: "Effect present", risk: "read-only", postconditions: c.task.check.present },
     ]);
-    const res = await runWorkflow(c.page, "D", [...c.write, ...verify], { store });
+    const res = await runWorkflow(c.page, "D", [...c.write, ...verify], { ...opts, store });
     const bad = res.actions.find((x) => x.outcome !== "SUCCEEDED" && x.outcome !== "SKIPPED");
     return { reported: res.outcome, reason: bad ? `${bad.actionId}: ${bad.reason ?? bad.outcome}` : "verified", healed: res.actions.filter((x) => x.recovered).length };
-  },
-};
+  }
+}
 
 // ---- trials ------------------------------------------------------------
-const plan = BW_TASKS.flatMap((task) => CONDITIONS.flatMap((condition) => Object.keys(STRATEGIES).flatMap((strategy) => Array.from({ length: REPS }, (_, rep) => ({ task, condition, strategy, rep })))));
+const STRATS = values.strategies ? values.strategies.split(",") : ["B", "S", "D"];
+const plan = TASKS.flatMap((task) => CONDITIONS.flatMap((condition) => STRATS.flatMap((strategy) => Array.from({ length: REPS }, (_, rep) => ({ task, condition, strategy, rep })))));
 let seed = 7;
 const rand = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
 for (let i = plan.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [plan[i], plan[j]] = [plan[j]!, plan[i]!]; }
 
 const sh = (c: string) => { try { return execSync(c, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { return null; } };
 const env = {
-  experiment: "P0-B BreakingWeb tasks with TraceBench DOM faults (modified benchmark)",
+  experiment: SET === "heldout" ? "Held-out validation of C1/C2/C3 (amendment 4), BreakingWeb tasks with DOM faults (modified benchmark)" : "P0-B BreakingWeb tasks with TraceBench DOM faults (modified benchmark)",
   startedAt: new Date().toISOString(),
   tracepilot: { commit: sh("git rev-parse HEAD"), dirty: (sh("git status --porcelain -- . ':!results'") ?? "") !== "" },
   breakingweb: { url: BW, commit: process.env.BREAKINGWEB_COMMIT ?? null },
   similo: { reference: "github.com/michelnass/Similo2@743ddede", implementation: "clean-room port, benchmarks/external/similo.ts" },
   provider: provider.kind,
-  config: { reps: REPS, actionBudgetMs: BUDGET, conditions: CONDITIONS, strategies: Object.keys(STRATEGIES), trials: plan.length },
+  config: { set: SET, tasks: TASKS.map((t) => t.id), reps: REPS, actionBudgetMs: BUDGET, conditions: CONDITIONS, strategies: STRATS, trials: plan.length },
 };
 const trials: Record<string, unknown>[] = [];
 for (const [i, p] of plan.entries()) {
@@ -161,7 +173,7 @@ writeFileSync(`${OUT}/env.json`, JSON.stringify({ ...env, finishedAt: new Date()
 
 console.log("\ncondition  strategy  n   confirmed           abstain  incorrect(decoy)  healed  p50ms");
 for (const c of CONDITIONS)
-  for (const s of Object.keys(STRATEGIES)) {
+  for (const s of STRATS) {
     const ts = trials.filter((t) => t.condition === c && t.strategy === s);
     const k = wilson(ts.filter((t) => t.reported === "SUCCEEDED" && t.success).length, ts.length);
     const lat = ts.map((t) => Number(t.totalMs)).sort((a, b) => a - b);

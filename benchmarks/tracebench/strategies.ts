@@ -105,3 +105,10 @@ export const ABLATIONS: Record<string, Strategy> = {
   "D-no-side-effect-policy": tracepilot({ policy: { sideEffectScoreBonus: 0, runRecoveryBudget: 5 } }, (a) => ({ ...a, risk: "idempotent" })),
   "D-no-recovery": tracepilot({ recoveryEnabled: false }),
 };
+
+/** Held-out validation of experimental changes (pre-registration amendment 4). */
+export const GENERALIZATION: Record<string, Strategy> = {
+  "D-tracepilot": tracepilot(),
+  "D-C1C3": tracepilot({ ranking: { ...DEFAULT_RANKING, useContextFeatures: true }, singleSettle: true }),
+  "D-C2": tracepilot({ scaleRunBudget: true }),
+};

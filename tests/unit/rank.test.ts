@@ -30,6 +30,7 @@ function fp(p: Partial<ElementFingerprint>): ElementFingerprint {
     visible: true,
     enabled: true,
     inModal: null,
+    path: "",
     ...p,
   };
 }
@@ -158,5 +159,23 @@ describe("toTarget", () => {
     const t = toTarget(fp({ name: "Next", container: { role: "group", name: "Step 1" }, label: null, testId: null }));
     expect(t).toMatchObject({ role: "button", name: "Next", container: "Step 1", containerRole: "group" });
     expect(t.label).toBeUndefined();
+  });
+});
+
+describe("C1 context features (experimental, off by default)", () => {
+  const t = { role: "button", name: "Submit deposit", nearbyText: "Amount", path: "main/div/form" };
+  const real = fp({ name: "Deposit funds", nearbyText: "Amount", path: "main/div/form" });
+  const tab = fp({ name: "Deposit", nearbyText: "Transfers", path: "main/div/nav" });
+  it("does not change scores when off", () => {
+    expect(scoreCandidate(t, real).contributions.map((c) => c.feature)).toEqual(["name", "role"]);
+  });
+  it("adds neighbor and path evidence when on, and never counts it as identity evidence", () => {
+    const on = { ...DEFAULT_RANKING, useContextFeatures: true };
+    const r = scoreCandidate(t, real, on), w = scoreCandidate(t, tab, on);
+    expect(r.contributions.map((c) => c.feature)).toEqual(["name", "role", "neighbors", "path"]);
+    expect(r.score).toBeGreaterThan(w.score);
+    // A candidate that matches only by context (no name evidence) is still rejected.
+    const ctxOnly = rankCandidates({ role: "button", name: "Save", nearbyText: "Amount", path: "main/div/form" }, [fp({ name: "Zzz", nearbyText: "Amount", path: "main/div/form" })], "click", on);
+    expect(ctxOnly.decision.kind).toBe("abstain");
   });
 });

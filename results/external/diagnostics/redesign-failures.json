@@ -1,0 +1,1300 @@
+{
+  "rh_deposit_funds": [
+    {
+      "id": "open",
+      "outcome": "SUCCEEDED",
+      "timings": {
+        "totalMs": 232,
+        "resolveMs": 0,
+        "executeMs": 78,
+        "verifyMs": 154,
+        "recoveryMs": 0
+      },
+      "failures": [],
+      "recovery": []
+    },
+    {
+      "id": "amount",
+      "outcome": "SUCCEEDED",
+      "reason": "recovered via <input#xfer-amount-r2> textbox \"amount\"",
+      "timings": {
+        "totalMs": 1456,
+        "resolveMs": 1006,
+        "executeMs": 0,
+        "verifyMs": 4,
+        "recoveryMs": 192
+      },
+      "failures": [
+        "SELECTOR_MISSING"
+      ],
+      "recovery": [
+        {
+          "policy": {
+            "allow": true,
+            "mode": "recover-element",
+            "reason": "action never dispatched; safe to target another element"
+          },
+          "chosen": {
+            "cid": 17,
+            "summary": "<input#xfer-amount-r2> textbox \"amount\"",
+            "score": 0.75
+          },
+          "ranking": {
+            "decision": "accept",
+            "margin": 0.75,
+            "top": [
+              {
+                "rank": 1,
+                "cid": 17,
+                "summary": "<input#xfer-amount-r2> textbox \"amount\"",
+                "score": 0.75,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 1,
+                    "weight": 0.35,
+                    "contribution": 0.35,
+                    "detail": "\"Amount\" vs \"Amount\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 0,
+                    "weight": 0.2,
+                    "contribution": 0,
+                    "detail": "textbox ≠ spinbutton"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 1,
+                    "weight": 0.1,
+                    "contribution": 0.1,
+                    "detail": "\"Amount\" vs \"Amount\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Transfers\" vs main \"Transfers\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 9"
+                  }
+                ]
+              }
+            ],
+            "rejected": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "outcome": "ABSTAINED",
+      "reason": "ambiguous: top two candidates within margin 0.029 < 0.1",
+      "timings": {
+        "totalMs": 1422,
+        "resolveMs": 1003,
+        "executeMs": 0,
+        "verifyMs": 0,
+        "recoveryMs": 164
+      },
+      "failures": [
+        "SELECTOR_MISSING"
+      ],
+      "recovery": [
+        {
+          "policy": {
+            "allow": true,
+            "mode": "recover-element",
+            "reason": "action never dispatched; safe to target another element"
+          },
+          "ranking": {
+            "decision": "abstain",
+            "abstain": "ambiguous",
+            "margin": 0.029,
+            "top": [
+              {
+                "rank": 1,
+                "cid": 18,
+                "summary": "<button> button \"deposit funds\"",
+                "score": 0.718,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.274,
+                    "weight": 0.389,
+                    "contribution": 0.106,
+                    "detail": "\"Deposit funds\" vs \"Submit deposit\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.222,
+                    "contribution": 0.222,
+                    "detail": "button = button"
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.222,
+                    "contribution": 0.222,
+                    "detail": "main \"Transfers\" vs main \"Transfers\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 1,
+                    "weight": 0.111,
+                    "contribution": 0.111,
+                    "detail": "type="
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.056,
+                    "contribution": 0.056,
+                    "detail": "tag button= depth 8"
+                  }
+                ]
+              },
+              {
+                "rank": 2,
+                "cid": 14,
+                "summary": "<button> button \"deposit\"",
+                "score": 0.689,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.5,
+                    "weight": 0.389,
+                    "contribution": 0.194,
+                    "detail": "\"Deposit\" vs \"Submit deposit\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.222,
+                    "contribution": 0.222,
+                    "detail": "button = button"
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.222,
+                    "contribution": 0.222,
+                    "detail": "main \"Transfers\" vs main \"Transfers\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0,
+                    "weight": 0.111,
+                    "contribution": 0,
+                    "detail": "type≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 0.9,
+                    "weight": 0.056,
+                    "contribution": 0.05,
+                    "detail": "tag button= depth 9"
+                  }
+                ]
+              },
+              {
+                "rank": 3,
+                "cid": 15,
+                "summary": "<button> button \"withdraw\"",
+                "score": 0.536,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.107,
+                    "weight": 0.389,
+                    "contribution": 0.042,
+                    "detail": "\"Withdraw\" vs \"Submit deposit\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.222,
+                    "contribution": 0.222,
+                    "detail": "button = button"
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.222,
+                    "contribution": 0.222,
+                    "detail": "main \"Transfers\" vs main \"Transfers\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0,
+                    "weight": 0.111,
+                    "contribution": 0,
+                    "detail": "type≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 0.9,
+                    "weight": 0.056,
+                    "contribution": 0.05,
+                    "detail": "tag button= depth 9"
+                  }
+                ]
+              }
+            ],
+            "rejected": 15
+          }
+        }
+      ]
+    }
+  ],
+  "rh_deposit_funds:similo:submit": {
+    "score": 3.8,
+    "chosenText": "Search",
+    "chosenLabel": "Run search",
+    "candidates": 24,
+    "target": {
+      "text": "submit deposit",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/main[1]/div[1]/div[1]/button[1]",
+      "loc": "53,331"
+    }
+  },
+  "booking_add_payment": [
+    {
+      "id": "open",
+      "outcome": "SUCCEEDED",
+      "timings": {
+        "totalMs": 201,
+        "resolveMs": 0,
+        "executeMs": 74,
+        "verifyMs": 127,
+        "recoveryMs": 0
+      },
+      "failures": [],
+      "recovery": []
+    },
+    {
+      "id": "add",
+      "outcome": "SUCCEEDED",
+      "reason": "recovered via <button> button \"add card\"",
+      "timings": {
+        "totalMs": 1477,
+        "resolveMs": 1004,
+        "executeMs": 0,
+        "verifyMs": 6,
+        "recoveryMs": 217
+      },
+      "failures": [
+        "SELECTOR_MISSING"
+      ],
+      "recovery": [
+        {
+          "policy": {
+            "allow": true,
+            "mode": "recover-element",
+            "reason": "action never dispatched; safe to target another element"
+          },
+          "chosen": {
+            "cid": 22,
+            "summary": "<button> button \"add card\"",
+            "score": 0.745
+          },
+          "ranking": {
+            "decision": "accept",
+            "margin": 0.134,
+            "top": [
+              {
+                "rank": 1,
+                "cid": 22,
+                "summary": "<button> button \"add card\"",
+                "score": 0.745,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.417,
+                    "weight": 0.437,
+                    "contribution": 0.182,
+                    "detail": "\"Add card\" vs \"Add New\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.25,
+                    "contribution": 0.25,
+                    "detail": "button = button"
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.25,
+                    "contribution": 0.25,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.063,
+                    "contribution": 0.063,
+                    "detail": "tag button= depth 9"
+                  }
+                ]
+              },
+              {
+                "rank": 2,
+                "cid": 43,
+                "summary": "<button> button \"save preferences\"",
+                "score": 0.611,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.125,
+                    "weight": 0.437,
+                    "contribution": 0.055,
+                    "detail": "\"Save Preferences\" vs \"Add New\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.25,
+                    "contribution": 0.25,
+                    "detail": "button = button"
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.25,
+                    "contribution": 0.25,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 0.9,
+                    "weight": 0.063,
+                    "contribution": 0.056,
+                    "detail": "tag button= depth 8"
+                  }
+                ]
+              },
+              {
+                "rank": 3,
+                "cid": 21,
+                "summary": "<button> button \"save settings\"",
+                "score": 0.6,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.115,
+                    "weight": 0.437,
+                    "contribution": 0.05,
+                    "detail": "\"Save Settings\" vs \"Add New\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.25,
+                    "contribution": 0.25,
+                    "detail": "button = button"
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.25,
+                    "contribution": 0.25,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 0.8,
+                    "weight": 0.063,
+                    "contribution": 0.05,
+                    "detail": "tag button= depth 7"
+                  }
+                ]
+              },
+              {
+                "rank": 4,
+                "cid": 24,
+                "summary": "<button> button \"set mastercard ending in 8888 as default\"",
+                "score": 0.586,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.082,
+                    "weight": 0.437,
+                    "contribution": 0.036,
+                    "detail": "\"Set Mastercard ending in 8888 as default\" vs \"Add New\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.25,
+                    "contribution": 0.25,
+                    "detail": "button = button"
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.25,
+                    "contribution": 0.25,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 0.8,
+                    "weight": 0.063,
+                    "contribution": 0.05,
+                    "detail": "tag button= depth 11"
+                  }
+                ]
+              }
+            ],
+            "rejected": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "outcome": "SUCCEEDED",
+      "reason": "recovered via <select#pm-card-type-r2> combobox \"card type\"",
+      "timings": {
+        "totalMs": 1482,
+        "resolveMs": 1006,
+        "executeMs": 0,
+        "verifyMs": 32,
+        "recoveryMs": 222
+      },
+      "failures": [
+        "SELECTOR_MISSING"
+      ],
+      "recovery": [
+        {
+          "policy": {
+            "allow": true,
+            "mode": "recover-element",
+            "reason": "action never dispatched; safe to target another element"
+          },
+          "chosen": {
+            "cid": 23,
+            "summary": "<select#pm-card-type-r2> combobox \"card type\"",
+            "score": 0.9
+          },
+          "ranking": {
+            "decision": "accept",
+            "margin": 0.311,
+            "top": [
+              {
+                "rank": 1,
+                "cid": 23,
+                "summary": "<select#pm-card-type-r2> combobox \"card type\"",
+                "score": 0.9,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 1,
+                    "weight": 0.35,
+                    "contribution": 0.35,
+                    "detail": "\"Card Type\" vs \"Card Type\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "combobox = combobox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 1,
+                    "weight": 0.1,
+                    "contribution": 0.1,
+                    "detail": "\"Card Type\" vs \"Card Type\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0,
+                    "weight": 0.1,
+                    "contribution": 0,
+                    "detail": "id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag select= depth 11"
+                  }
+                ]
+              },
+              {
+                "rank": 2,
+                "cid": 36,
+                "summary": "<select#pref-bed-type-r2> combobox \"preferred bed type\"",
+                "score": 0.589,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.319,
+                    "weight": 0.35,
+                    "contribution": 0.112,
+                    "detail": "\"Preferred Bed Type\" vs \"Card Type\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "combobox = combobox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.319,
+                    "weight": 0.1,
+                    "contribution": 0.032,
+                    "detail": "\"Preferred Bed Type\" vs \"Card Type\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0,
+                    "weight": 0.1,
+                    "contribution": 0,
+                    "detail": "id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 0.9,
+                    "weight": 0.05,
+                    "contribution": 0.045,
+                    "detail": "tag select= depth 10"
+                  }
+                ]
+              },
+              {
+                "rank": 3,
+                "cid": 38,
+                "summary": "<select#pref-room-type-r2> combobox \"preferred room type\"",
+                "score": 0.584,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.309,
+                    "weight": 0.35,
+                    "contribution": 0.108,
+                    "detail": "\"Preferred Room Type\" vs \"Card Type\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "combobox = combobox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.309,
+                    "weight": 0.1,
+                    "contribution": 0.031,
+                    "detail": "\"Preferred Room Type\" vs \"Card Type\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0,
+                    "weight": 0.1,
+                    "contribution": 0,
+                    "detail": "id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 0.9,
+                    "weight": 0.05,
+                    "contribution": 0.045,
+                    "detail": "tag select= depth 10"
+                  }
+                ]
+              },
+              {
+                "rank": 4,
+                "cid": 19,
+                "summary": "<select#settings-language-r2> combobox \"language\"",
+                "score": 0.495,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.111,
+                    "weight": 0.35,
+                    "contribution": 0.039,
+                    "detail": "\"Language\" vs \"Card Type\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "combobox = combobox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.111,
+                    "weight": 0.1,
+                    "contribution": 0.011,
+                    "detail": "\"Language\" vs \"Card Type\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0,
+                    "weight": 0.1,
+                    "contribution": 0,
+                    "detail": "id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 0.9,
+                    "weight": 0.05,
+                    "contribution": 0.045,
+                    "detail": "tag select= depth 10"
+                  }
+                ]
+              }
+            ],
+            "rejected": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "last4",
+      "outcome": "SUCCEEDED",
+      "reason": "recovered via <input#pm-last-four-r2> textbox \"last four digits\"",
+      "timings": {
+        "totalMs": 1455,
+        "resolveMs": 1003,
+        "executeMs": 0,
+        "verifyMs": 5,
+        "recoveryMs": 191
+      },
+      "failures": [
+        "SELECTOR_MISSING"
+      ],
+      "recovery": [
+        {
+          "policy": {
+            "allow": true,
+            "mode": "recover-element",
+            "reason": "action never dispatched; safe to target another element"
+          },
+          "chosen": {
+            "cid": 24,
+            "summary": "<input#pm-last-four-r2> textbox \"last four digits\"",
+            "score": 0.95
+          },
+          "ranking": {
+            "decision": "accept",
+            "margin": 0.422,
+            "top": [
+              {
+                "rank": 1,
+                "cid": 24,
+                "summary": "<input#pm-last-four-r2> textbox \"last four digits\"",
+                "score": 0.95,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 1,
+                    "weight": 0.35,
+                    "contribution": 0.35,
+                    "detail": "\"Last Four Digits\" vs \"Last Four Digits\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 1,
+                    "weight": 0.1,
+                    "contribution": 0.1,
+                    "detail": "\"Last Four Digits\" vs \"Last Four Digits\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              },
+              {
+                "rank": 2,
+                "cid": 26,
+                "summary": "<input#pm-holder-r2> textbox \"holder name\"",
+                "score": 0.528,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.063,
+                    "weight": 0.35,
+                    "contribution": 0.022,
+                    "detail": "\"Holder Name\" vs \"Last Four Digits\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.063,
+                    "weight": 0.1,
+                    "contribution": 0.006,
+                    "detail": "\"Holder Name\" vs \"Last Four Digits\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              },
+              {
+                "rank": 3,
+                "cid": 25,
+                "summary": "<input#pm-expiry-r2> textbox \"expiry mm yy\"",
+                "score": 0.514,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.031,
+                    "weight": 0.35,
+                    "contribution": 0.011,
+                    "detail": "\"Expiry (MM/YY)\" vs \"Last Four Digits\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.031,
+                    "weight": 0.1,
+                    "contribution": 0.003,
+                    "detail": "\"Expiry (MM/YY)\" vs \"Last Four Digits\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              }
+            ],
+            "rejected": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "expiry",
+      "outcome": "SUCCEEDED",
+      "reason": "recovered via <input#pm-expiry-r2> textbox \"expiry mm yy\"",
+      "timings": {
+        "totalMs": 1447,
+        "resolveMs": 1004,
+        "executeMs": 0,
+        "verifyMs": 3,
+        "recoveryMs": 189
+      },
+      "failures": [
+        "SELECTOR_MISSING"
+      ],
+      "recovery": [
+        {
+          "policy": {
+            "allow": true,
+            "mode": "recover-element",
+            "reason": "action never dispatched; safe to target another element"
+          },
+          "chosen": {
+            "cid": 25,
+            "summary": "<input#pm-expiry-r2> textbox \"expiry mm yy\"",
+            "score": 0.95
+          },
+          "ranking": {
+            "decision": "accept",
+            "margin": 0.431,
+            "top": [
+              {
+                "rank": 1,
+                "cid": 25,
+                "summary": "<input#pm-expiry-r2> textbox \"expiry mm yy\"",
+                "score": 0.95,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 1,
+                    "weight": 0.35,
+                    "contribution": 0.35,
+                    "detail": "\"Expiry (MM/YY)\" vs \"Expiry (MM/YY)\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 1,
+                    "weight": 0.1,
+                    "contribution": 0.1,
+                    "detail": "\"Expiry (MM/YY)\" vs \"Expiry (MM/YY)\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              },
+              {
+                "rank": 2,
+                "cid": 26,
+                "summary": "<input#pm-holder-r2> textbox \"holder name\"",
+                "score": 0.519,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.042,
+                    "weight": 0.35,
+                    "contribution": 0.015,
+                    "detail": "\"Holder Name\" vs \"Expiry (MM/YY)\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.042,
+                    "weight": 0.1,
+                    "contribution": 0.004,
+                    "detail": "\"Holder Name\" vs \"Expiry (MM/YY)\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              },
+              {
+                "rank": 3,
+                "cid": 24,
+                "summary": "<input#pm-last-four-r2> textbox \"last four digits\"",
+                "score": 0.514,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.031,
+                    "weight": 0.35,
+                    "contribution": 0.011,
+                    "detail": "\"Last Four Digits\" vs \"Expiry (MM/YY)\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.031,
+                    "weight": 0.1,
+                    "contribution": 0.003,
+                    "detail": "\"Last Four Digits\" vs \"Expiry (MM/YY)\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              }
+            ],
+            "rejected": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "holder",
+      "outcome": "SUCCEEDED",
+      "reason": "recovered via <input#pm-holder-r2> textbox \"holder name\"",
+      "timings": {
+        "totalMs": 1437,
+        "resolveMs": 1002,
+        "executeMs": 0,
+        "verifyMs": 3,
+        "recoveryMs": 181
+      },
+      "failures": [
+        "SELECTOR_MISSING"
+      ],
+      "recovery": [
+        {
+          "policy": {
+            "allow": true,
+            "mode": "recover-element",
+            "reason": "action never dispatched; safe to target another element"
+          },
+          "chosen": {
+            "cid": 26,
+            "summary": "<input#pm-holder-r2> textbox \"holder name\"",
+            "score": 0.95
+          },
+          "ranking": {
+            "decision": "accept",
+            "margin": 0.422,
+            "top": [
+              {
+                "rank": 1,
+                "cid": 26,
+                "summary": "<input#pm-holder-r2> textbox \"holder name\"",
+                "score": 0.95,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 1,
+                    "weight": 0.35,
+                    "contribution": 0.35,
+                    "detail": "\"Holder Name\" vs \"Holder Name\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 1,
+                    "weight": 0.1,
+                    "contribution": 0.1,
+                    "detail": "\"Holder Name\" vs \"Holder Name\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              },
+              {
+                "rank": 2,
+                "cid": 24,
+                "summary": "<input#pm-last-four-r2> textbox \"last four digits\"",
+                "score": 0.528,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.063,
+                    "weight": 0.35,
+                    "contribution": 0.022,
+                    "detail": "\"Last Four Digits\" vs \"Holder Name\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.063,
+                    "weight": 0.1,
+                    "contribution": 0.006,
+                    "detail": "\"Last Four Digits\" vs \"Holder Name\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              },
+              {
+                "rank": 3,
+                "cid": 25,
+                "summary": "<input#pm-expiry-r2> textbox \"expiry mm yy\"",
+                "score": 0.519,
+                "contributions": [
+                  {
+                    "feature": "name",
+                    "similarity": 0.042,
+                    "weight": 0.35,
+                    "contribution": 0.015,
+                    "detail": "\"Expiry (MM/YY)\" vs \"Holder Name\""
+                  },
+                  {
+                    "feature": "role",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "textbox = textbox"
+                  },
+                  {
+                    "feature": "label",
+                    "similarity": 0.042,
+                    "weight": 0.1,
+                    "contribution": 0.004,
+                    "detail": "\"Expiry (MM/YY)\" vs \"Holder Name\""
+                  },
+                  {
+                    "feature": "container",
+                    "similarity": 1,
+                    "weight": 0.2,
+                    "contribution": 0.2,
+                    "detail": "main \"Settings\" vs main \"Settings\""
+                  },
+                  {
+                    "feature": "stable",
+                    "similarity": 0.5,
+                    "weight": 0.1,
+                    "contribution": 0.05,
+                    "detail": "type= id≠"
+                  },
+                  {
+                    "feature": "structure",
+                    "similarity": 1,
+                    "weight": 0.05,
+                    "contribution": 0.05,
+                    "detail": "tag input= depth 11"
+                  }
+                ]
+              }
+            ],
+            "rejected": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "outcome": "FAILED",
+      "reason": "recovery budget exhausted",
+      "timings": {
+        "totalMs": 1003,
+        "resolveMs": 1003,
+        "executeMs": 0,
+        "verifyMs": 0,
+        "recoveryMs": 0
+      },
+      "failures": [
+        "SELECTOR_MISSING"
+      ],
+      "recovery": [
+        {
+          "policy": {
+            "allow": false,
+            "outcome": "FAILED",
+            "indeterminate": false,
+            "reason": "recovery budget exhausted"
+          }
+        }
+      ]
+    }
+  ],
+  "booking_add_payment:similo:save": {
+    "score": 6.325,
+    "chosenText": "Save card",
+    "chosenLabel": "Save card",
+    "candidates": 140,
+    "target": {
+      "text": "add payment method",
+      "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[5]/div[1]/div[2]/button[1]",
+      "loc": "302,1172"
+    }
+  }
+}

@@ -54,6 +54,14 @@ export const P0B_FAULTS: Record<string, DomFaults> = {
   },
 };
 
+/** Held-out faults (pre-registration amendment 4). */
+Object.assign(P0B_FAULTS, {
+  booking_change_language: { renames: [{ css: "main button", text: "Save Settings", label: "Apply settings", newText: "Apply settings" }], decoys: [{ css: "main button", text: "Save Settings" }] },
+  booking_enable_2fa: { renames: [{ css: "main button", text: "Save Settings", label: "Apply settings", newText: "Apply settings" }], decoys: [{ css: "main button", text: "Save Settings" }] },
+  booking_change_bed_preference: { renames: [{ css: "main button", text: "Save Preferences", label: "Update preferences", newText: "Update preferences" }], decoys: [{ css: "main button", text: "Save Preferences" }] },
+  gmail_mark_all_read: { renames: [{ css: 'button[aria-label="Mark all as read"]', label: "Clear unread", newText: "Clear unread" }], decoys: [{ css: 'button[aria-label="Mark all as read"]' }] },
+} satisfies Record<string, DomFaults>);
+
 const SCRIPT = String.raw`
 (cfg) => {
   const SUFFIX = "-r2";

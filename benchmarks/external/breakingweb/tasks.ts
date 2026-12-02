@@ -202,3 +202,46 @@ export const BW_TASKS: BwTask[] = [
     records: { path: "/transfers", selector: '[aria-label="Transfer history"] >> text=$500.00' },
   },
 ];
+
+/**
+ * Held-out tasks for validating the C1/C2/C3 changes (pre-registration
+ * amendment 4). Never used to design or tune anything.
+ */
+const SETTINGS_SAVE = { postconditions: [{ kind: "text" as const, selector: "main", contains: "Saved", description: "save confirmed" }] };
+export const BW_HELDOUT: BwTask[] = [
+  {
+    id: "booking_change_language", env: "booking", variant: "", fault: "", startPath: "/settings",
+    write: (u) => [
+      open(u("/settings"), 'role=combobox[name="Language"]'),
+      { id: "language", type: "select", description: "Choose French", locator: "#settings-language", target: { role: "combobox", name: "Language" }, value: "French", risk: "idempotent" },
+      { id: "save", type: "click", description: "Save settings", locator: 'main button:text-is("Save Settings")', target: { role: "button", name: "Save Settings" }, risk: "side-effecting", ...SETTINGS_SAVE },
+    ],
+    check: { path: "/settings", present: [{ kind: "value", selector: 'role=combobox[name="Language"]', equals: "French" }], absent: [{ kind: "value", selector: 'role=combobox[name="Language"]', equals: "English" }] },
+  },
+  {
+    id: "booking_enable_2fa", env: "booking", variant: "", fault: "", startPath: "/settings",
+    write: (u) => [
+      open(u("/settings"), 'role=checkbox[name="Two-Factor Authentication"]'),
+      { id: "toggle", type: "click", description: "Tick two-factor authentication", locator: 'label:has-text("Two-Factor Authentication") input[type="checkbox"]', target: { role: "checkbox", name: "Two-Factor Authentication" }, risk: "side-effecting", postconditions: [{ kind: "count", selector: 'role=checkbox[name="Two-Factor Authentication"][checked=true]', min: 1, description: "box ticked" }] },
+      { id: "save", type: "click", description: "Save settings", locator: 'main button:text-is("Save Settings")', target: { role: "button", name: "Save Settings" }, risk: "side-effecting", ...SETTINGS_SAVE },
+    ],
+    check: { path: "/settings", present: [{ kind: "count", selector: 'role=checkbox[name="Two-Factor Authentication"][checked=true]', min: 1 }], absent: [{ kind: "count", selector: 'role=checkbox[name="Two-Factor Authentication"][checked=false]', min: 1 }] },
+  },
+  {
+    id: "booking_change_bed_preference", env: "booking", variant: "", fault: "", startPath: "/settings",
+    write: (u) => [
+      open(u("/settings"), 'role=combobox[name="Preferred Bed Type"]'),
+      { id: "bed", type: "select", description: "Choose Queen", locator: "#pref-bed-type", target: { role: "combobox", name: "Preferred Bed Type" }, value: "Queen", risk: "idempotent" },
+      { id: "save", type: "click", description: "Save travel preferences", locator: 'main button:text-is("Save Preferences")', target: { role: "button", name: "Save Preferences" }, risk: "side-effecting", ...SETTINGS_SAVE },
+    ],
+    check: { path: "/settings", present: [{ kind: "value", selector: 'role=combobox[name="Preferred Bed Type"]', equals: "queen" }], absent: [{ kind: "value", selector: 'role=combobox[name="Preferred Bed Type"]', equals: "" }] },
+  },
+  {
+    id: "gmail_mark_all_read", env: "gmail", variant: "", fault: "", startPath: "/inbox",
+    write: (u) => [
+      open(u("/inbox"), '[aria-label="Email results"]'),
+      { id: "mark", type: "click", description: "Mark all as read", locator: 'button[aria-label="Mark all as read"]', target: { role: "button", name: "Mark all as read" }, risk: "side-effecting", postconditions: [{ kind: "count", selector: 'article[aria-label^="Unread thread"]', max: 0, description: "no unread rows" }] },
+    ],
+    check: { path: "/inbox", present: [{ kind: "count", selector: 'article[aria-label^="Read thread"]', min: 1 }, { kind: "count", selector: 'article[aria-label^="Unread thread"]', max: 0 }], absent: [{ kind: "count", selector: 'article[aria-label^="Unread thread"]', min: 1 }] },
+  },
+];

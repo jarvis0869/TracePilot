@@ -85,3 +85,22 @@ Same tasks, same evaluator. The fault set is defined in amendment 2. Results are
       - Decoy: B completes none and makes no incorrect action (strict-mode violation). For D and S the outcome is uncertain. The specific risk is that S, which never abstains, clicks a decoy. D should either pick the original (learned position in the DOM) or abstain.
 
 3. 2026-12-02, after the first P0-B run. That run is discarded. A harness bug made every Similo (S) trial crash before Similo ran: Playwright evaluates a string passed to `locator.evaluate` as an expression and does not call it, so the Similo capture step stored no attributes. The same pattern hid a latent engine bug: the fallback that verifies a `select` by its visible label never ran (no published result changed, because every select in TraceBench and BreakingWeb matches by value). Both are fixed, with regression tests that fail on the old code. In the discarded run, B and D results were valid, but all of P0-B is re-run from the fixed commit so that all strategies share one provenance. The S predictions in amendment 2 are unchanged and were not yet tested.
+
+4. 2026-12-02, after P0-B and before any held-out trial: generalization changes and their held-out validation.
+
+   a. Root causes of TracePilot's 6 P0-B redesign failures (diagnostic traces in `results/external/diagnostics/`):
+      - `rh_deposit_funds`: "Deposit funds" (correct) 0.718 vs the "Deposit" tab 0.689; margin 0.029 < 0.10, so it abstained. The learned fingerprint stores nearby text but no feature scores it, and the ancestor path is not stored.
+      - `booking_add_payment`: 5 recoveries succeeded (margins 0.13 to 0.43); the 6th was refused by the fixed per-run cap of 5.
+      - Latency: per recovery about 1 s resolve wait (S pays the same), 250 ms DOM-quiet wait, then a second 150 ms quiet wait, then about 190 ms ranking.
+
+   b. Candidate changes. All are engine options, off by default; published results are unchanged.
+      - C1 `useContextFeatures`: add `neighbors` (nearby-text similarity, weight 0.10) and `path` (ancestor-tag path similarity, weight 0.10) to the score, only when the target came from a learned fingerprint. They never count as identity evidence. Thresholds, margin and the identity rule are unchanged.
+      - C2 `scaleRunBudget`: run recovery budget = max(5, number of element actions). Per-action caps unchanged. This loosens a global limit, so it is reported but **not adopted** without the owner's decision.
+      - C3 `singleSettle`: skip the second DOM-quiet wait when a settle wait has just run. Safety-neutral by construction.
+
+   c. Held-out validation. None of these scenarios was used to design the changes.
+      - H2 (BreakingWeb, 4 new tasks, never run before): `booking_change_language`, `booking_enable_2fa`, `booking_change_bed_preference` (the page has two save buttons, "Save Settings" and "Save Preferences"), `gmail_mark_all_read`. Faults, fixed now: IDs get `-r2`; redesign renames "Save Settings" to "Apply settings", "Save Preferences" to "Update preferences", "Mark all as read" to "Clear unread"; decoy clones the same controls. Fault validity is checked with the oracle first.
+      - Strategies: B, S, D, D-C1C3 (C1 and C3), D-C2. Conditions: clean, redesign, decoy. 3 repetitions. 180 trials.
+      - H1 (TraceBench standard grid, 8 tasks): D, D-C1C3, D-C2, as a safety regression. C1 is inert there, because TraceBench targets are declared, not learned; this run therefore tests C2 and C3 only.
+
+   d. Adoption rule for C1+C3, fixed before the held-out runs. Adopt as the branch default only if, on H1 and H2 together: (1) no incorrect actions (decoy clicks or ground-truth incorrect) and no silent failures; (2) confirmed completion of D-C1C3 is at least that of D in every condition; (3) completion is higher in at least one fault condition, or the median latency is lower. Otherwise keep it off and report why.

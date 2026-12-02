@@ -3,7 +3,7 @@ import { normalizeText, textSimilarity } from "./similarity.js";
 
 export type ActionKind = "click" | "fill" | "select" | "read" | "assert" | "navigate";
 
-export type Feature = "name" | "role" | "label" | "container" | "stable" | "structure";
+export type Feature = "name" | "role" | "label" | "container" | "stable" | "structure" | "neighbors" | "path";
 
 export interface Weights {
   name: number;
@@ -12,6 +12,8 @@ export interface Weights {
   container: number;
   stable: number;
   structure: number;
+  neighbors: number;
+  path: number;
 }
 
 export const DEFAULT_WEIGHTS: Weights = {
@@ -21,6 +23,8 @@ export const DEFAULT_WEIGHTS: Weights = {
   container: 0.2,
   stable: 0.1,
   structure: 0.05,
+  neighbors: 0.1,
+  path: 0.1,
 };
 
 export interface RankingPolicy {
@@ -34,6 +38,12 @@ export interface RankingPolicy {
   useMargin: boolean;
   /** When false, only name/text similarity is used (no semantic fingerprint). */
   useSemanticFeatures: boolean;
+  /**
+   * EXPERIMENTAL (C1). Also score nearby text and ancestor path. Only applies
+   * when the target carries them, i.e. it was learned from a verified run.
+   * Context features never count as identity evidence.
+   */
+  useContextFeatures?: boolean;
 }
 
 export const DEFAULT_RANKING: RankingPolicy = {
@@ -186,6 +196,11 @@ export function scoreCandidate(
     }
   }
 
+  if (policy.useSemanticFeatures && policy.useContextFeatures) {
+    if (target.nearbyText) raw.push({ feature: "neighbors", sim: textSimilarity(target.nearbyText, c.nearbyText), detail: `"${c.nearbyText}" vs "${target.nearbyText}"` });
+    if (target.path) raw.push({ feature: "path", sim: pathSimilarity(target.path, c.path), detail: `${c.path} vs ${target.path}` });
+  }
+
   const wsum = raw.reduce((a, r) => a + W[r.feature], 0);
   const contributions: Contribution[] = raw.map((r) => {
     const weight = wsum > 0 ? W[r.feature] / wsum : 0;
@@ -241,6 +256,23 @@ export function hasIdentifyingEvidence(c: ScoredCandidate): boolean {
   const identifying = (["name", "label", "stable"] as const).filter((k) => f.has(k));
   if (identifying.length === 0) return true;
   return (f.get("name") ?? 0) >= 0.3 || (f.get("label") ?? 0) >= 0.5 || (f.get("stable") ?? 0) >= 0.5;
+}
+
+/** 1 - (segment edit distance / longer length) over ancestor tag paths. */
+export function pathSimilarity(a: string | undefined, b: string | undefined): number {
+  if (!a || !b) return 0;
+  const x = a.split("/"), y = b.split("/");
+  const d: number[] = Array.from({ length: y.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= x.length; i++) {
+    let prev = d[0]!;
+    d[0] = i;
+    for (let j = 1; j <= y.length; j++) {
+      const t = d[j]!;
+      d[j] = x[i - 1] === y[j - 1] ? prev : Math.min(prev, d[j - 1]!, d[j]!) + 1;
+      prev = t;
+    }
+  }
+  return 1 - d[y.length]! / Math.max(x.length, y.length);
 }
 
 export function summarize(c: ElementFingerprint): string {

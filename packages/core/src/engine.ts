@@ -105,6 +105,10 @@ export interface EngineOptions {
    * action budget so a safe retry still has time. Default 3000 ms.
    */
   verifyTimeoutMs?: number;
+  /** EXPERIMENTAL (C2). Run budget = max(configured, number of element actions). Per-action caps unchanged. */
+  scaleRunBudget?: boolean;
+  /** EXPERIMENTAL (C3). Skip the second DOM-quiet wait before discovery when a settle wait just ran. */
+  singleSettle?: boolean;
   /** Ablation: skip declared postconditions (implicit fill/select checks still run). */
   verifyPostconditions?: boolean;
   /** Disable all recovery (baseline mode). */
@@ -263,6 +267,7 @@ export async function executeAction(
   let loc: Locator | undefined;
   let failure: Failure | undefined;
   let settleUsed = false;
+  let justSettled = false;
   let recoveriesHere = 0;
   const needsElement = ["click", "fill", "select", "read"].includes(action.type);
 
@@ -385,6 +390,7 @@ export async function executeAction(
     if (failure.cls === "SELECTOR_MISSING" && action.locator && !settleUsed) {
       settleUsed = true;
       const q = await waitForDomQuiet(page, 250, Math.min(1500, remaining()));
+      justSettled = true;
       const n = await page.locator(action.locator).count().catch(() => 0);
       if (n === 1) {
         failure = { cls: "DELAYED_RENDER", message: `element appeared after DOM settled (${q.ms} ms)`, dispatch: "not-dispatched" };
@@ -413,7 +419,8 @@ export async function executeAction(
       // ---- DISCOVERING_CANDIDATES -----------------------------------------
       go("DISCOVERING_CANDIDATES");
       const t0 = performance.now();
-      await waitForDomQuiet(page, 150, Math.min(1000, remaining()));
+      if (!(opts.singleSettle && justSettled)) await waitForDomQuiet(page, 150, Math.min(1000, remaining()));
+      justSettled = false;
       const snap = await snapshotCandidates(page, opts.snapshot ?? DEFAULT_SNAPSHOT).catch((e) => {
         rec.result = "failed";
         return e as Error;
@@ -543,6 +550,11 @@ export async function runWorkflow(page: Page, runId: string, actions: ActionCont
   const t0 = performance.now();
   const startedAt = new Date().toISOString();
   const run: RunState = { recoveriesUsed: 0 };
+  if (opts.scaleRunBudget) {
+    const base = opts.policy ?? DEFAULT_POLICY;
+    const elementActions = actions.filter((a) => a.type !== "navigate" && a.type !== "assert").length;
+    opts = { ...opts, policy: { ...base, runRecoveryBudget: Math.max(base.runRecoveryBudget, elementActions) } };
+  }
   const results: ActionResult[] = [];
   const byId = new Map<string, ActionResult>();
   let stop = false;

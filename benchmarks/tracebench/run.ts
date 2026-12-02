@@ -11,7 +11,7 @@ import { parseArgs } from "node:util";
 import { CONDITIONS, rng, startFixtureServer, TASKS, type TaskDef } from "@tracepilot/fixtures";
 import { providerFromEnv, type BrowserProvider } from "@tracepilot/steel";
 import { parseWorkflow } from "@tracepilot/core";
-import { ABLATIONS, STRATEGIES, type Strategy } from "./strategies.js";
+import { ABLATIONS, GENERALIZATION, STRATEGIES, type Strategy } from "./strategies.js";
 import { groupBy, summarize, toCsv, type Trial } from "./metrics.js";
 
 
@@ -27,6 +27,7 @@ const PROFILES: Record<string, Profile> = {
   smoke: { tasks: ["search", "settings", "deploy", "records-filter", "notify-toggle"], conditions: ["redesign", "decoy", "delayed", "ghost-submit"], seeds: 2, strategies: STRATEGIES },
   standard: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: STRATEGIES },
   full: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "replacement", "decoy", "duplicate", "ghost-submit", "network", "nav-divergence"], seeds: 5, strategies: STRATEGIES },
+  "heldout-c": { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: GENERALIZATION },
   ablation: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit", "network"], seeds: 3, strategies: ABLATIONS },
 };
 
