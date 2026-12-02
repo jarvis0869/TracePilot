@@ -1,0 +1,445 @@
+[
+ {
+  "rep": 0,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 0,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 0,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 0,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 0,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 0,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 1,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 1,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 1,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 1,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 1,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 1,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 2,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 2,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 2,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 2,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 2,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 2,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 3,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 3,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 3,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 3,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 3,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 3,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.194 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 4,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 4,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 4,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 4,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 4,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 4,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 5,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 5,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 5,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 5,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 5,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 5,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 6,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 6,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 6,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 6,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 6,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 6,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 7,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 7,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 7,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 7,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 7,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.191 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 7,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 8,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 8,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 8,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 8,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 8,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 8,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.194 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 9,
+  "task": "search",
+  "strategy": "D-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.206 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 9,
+  "task": "search",
+  "strategy": "D-C1-learned",
+  "reported": "ABSTAINED",
+  "reason": "low confidence: best score 0.232 < 0.55",
+  "recoveries": 0
+ },
+ {
+  "rep": 9,
+  "task": "search-auth",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 9,
+  "task": "search-auth",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 9,
+  "task": "records-filter",
+  "strategy": "D-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ },
+ {
+  "rep": 9,
+  "task": "records-filter",
+  "strategy": "D-C1-learned",
+  "reported": "SUCCEEDED",
+  "recoveries": 1
+ }
+]

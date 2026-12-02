@@ -1,0 +1,103 @@
+{
+  "reddit_clear_notifications": {
+    "similo": {
+      "mark": {
+        "tag": "button",
+        "class": "wab-button wab-button--secondary",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/div[1]/div[1]/div[1]/button[1]",
+        "is_button": "yes",
+        "location": "1089,68",
+        "x": "1089",
+        "y": "68",
+        "w": "167",
+        "h": "41",
+        "area": "6847",
+        "shape": "407",
+        "visible_text": "mark all read (4)",
+        "neighbor_text": "ttechnomad_4244,134 karma technomad_42 44,134 notificationsmark all read (4) reply to your comment"
+      }
+    },
+    "tracepilot": {
+      "mark": {
+        "tag": "button",
+        "role": "button",
+        "name": "Mark all notifications as read",
+        "text": "Mark all read (4)",
+        "type": "button",
+        "nearbyText": "Notifications",
+        "depth": 8,
+        "path": "div/div/div/div/div/div"
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "rh_mark_notifications_read": {
+    "similo": {
+      "mark": {
+        "tag": "button",
+        "class": "wab-button wab-button--secondary",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/main[1]/div[1]/div[1]/div[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/main[1]/div[1]/div[1]/div[1]/button[1]",
+        "is_button": "yes",
+        "location": "1075,80",
+        "x": "1075",
+        "y": "80",
+        "w": "173",
+        "h": "41",
+        "area": "7093",
+        "shape": "421",
+        "visible_text": "mark all read (5)",
+        "neighbor_text": "⌕search search notificationsmanage alertsmark all read (5) manage alerts dividend received: hon"
+      }
+    },
+    "tracepilot": {
+      "mark": {
+        "tag": "button",
+        "role": "button",
+        "name": "Mark all notifications as read",
+        "text": "Mark All Read (5)",
+        "type": "button",
+        "container": "Notifications",
+        "containerRole": "main",
+        "nearbyText": "Manage Alerts",
+        "depth": 9,
+        "path": "div/div/main/div/div/div"
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "reddit_mark_messages_read": {
+    "similo": {
+      "mark": {
+        "tag": "button",
+        "class": "wab-button wab-button--secondary",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/button[1]",
+        "is_button": "yes",
+        "location": "932,68",
+        "x": "932",
+        "y": "68",
+        "w": "166",
+        "h": "41",
+        "area": "6806",
+        "shape": "404",
+        "visible_text": "mark all read (2)",
+        "neighbor_text": "⌕search search ttechnomad_4244,134 karma technomad_42 messagesmark all read (2)new message mark new inbox 2sent sent"
+      }
+    },
+    "tracepilot": {
+      "mark": {
+        "tag": "button",
+        "role": "button",
+        "name": "Mark all messages as read",
+        "text": "Mark all read (2)",
+        "type": "button",
+        "nearbyText": "Mark all read (2)",
+        "depth": 9,
+        "path": "div/div/div/div/div/div"
+      }
+    },
+    "evaluatorSuccess": true
+  }
+}

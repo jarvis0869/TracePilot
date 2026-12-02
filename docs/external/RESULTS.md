@@ -77,7 +77,32 @@ Findings:
 
 ## Follow-up: why Similo won on redesign
 
-See [REDESIGN-ANALYSIS.md](REDESIGN-ANALYSIS.md). In short: both failure types were lexical near-ties and a fixed run cap, and frozen TracePilot stored nearby-text context without scoring it. Context features (C1) resolved the same failure mode on 4 held-out BreakingWeb tasks (redesign 12/12, frozen 3/12) without incorrect actions. The pre-registered bundle C1+C3 was not adopted, because C3 lost delayed-render trials on TraceBench. C1 alone still needs its own pre-registered test.
+See [REDESIGN-ANALYSIS.md](REDESIGN-ANALYSIS.md). In short: both failure types were lexical near-ties and a fixed run cap, and frozen TracePilot stored nearby-text context without scoring it. Context features (C1) resolved the same failure mode on 4 held-out BreakingWeb tasks (redesign 12/12, frozen 3/12) without incorrect actions. The pre-registered bundle C1+C3 was not adopted, because C3 lost delayed-render trials on TraceBench. C1 alone was then tested in its own pre-registered experiment (below) and not adopted.
+
+## C1 confirmatory test (amendment 7, commit `da2358e`): not adopted
+
+C1 (context features) was tested alone, on data that no earlier decision used. The rule was fixed before any trial.
+
+**K1: BreakingWeb, 3 new tasks, 132 trials, modified benchmark.** Verified completion (BreakingWeb's evaluator). "Wrong control" counts clicks on a decoy or on the swapped partner.
+
+| Condition | B | S (Similo) | D | D-C1 |
+|---|---|---|---|---|
+| clean (n=9) | 9/9 | 9/9 | 9/9 | 9/9 |
+| redesign (n=9) | 0/9 | 9/9 | 6/9 | 6/9 |
+| decoy (n=9) | 0/9 | 9/9 | 3/9 | **9/9** |
+| swap (n=6) | 0/6 | 3/6, **3 wrong-control clicks, 2 silent failures** | 6/6 | 6/6 |
+
+- Swap is the adversarial case. On Reddit /messages, the swap puts a "Mark as read" button where "Mark all messages as read" was. Similo picked it in all 3 Reddit trials and reported success in 2 of them. Neither TracePilot variant clicked it.
+- D abstained on all 3 redesign and 6 decoy failures with margins of 0.036 to 0.099 (< 0.10). D-C1 still abstained on Reddit /messages redesign (margin 0.086).
+- No TracePilot trial had an incorrect action or a silent failure.
+
+**K2: TraceBench grid with learned fingerprints, fresh seeds 404/505/606, 228 trials.** Verified completion on faulted trials: D 63/90, D-C1 62/90. Per condition, equal everywhere except delayed render: D 12/15, D-C1 11/15. No incorrect actions, duplicates or silent failures for either.
+
+**Decision under rule 7d:** safety (1) holds; benefit (3) holds (K1 decoy 9/9 against 3/9); non-inferiority (2) **fails** on K2 delayed render. C1 stays off.
+
+Exploratory note, which does not change the decision: the 3 paired trials that differ in K2 all had 0 recovery attempts, and C1 only acts during recovery. A repeat of these 3 configurations, 10 times each (`results/external/diagnostics/k2-delayed-repeat.json`), gave D 19/30 and D-C1 18/30. Every failure in both variants was "low confidence: best score about 0.2 < 0.55", taken before the delayed element existed. The difference is most likely a timing race that affects both variants, not a C1 effect. A pre-registered rule must still be applied as written. C1 could be adopted only through a new test whose rule is fixed in advance, for example one that removes the timing race or uses paired equivalence margins.
+
+The delayed-render race itself is a real weakness of the frozen engine: it ranks a snapshot taken before a late control exists, then abstains. This is the first target of the adaptive-recovery work.
 
 ## Pre-registered predictions: outcome
 
@@ -91,6 +116,11 @@ See [REDESIGN-ANALYSIS.md](REDESIGN-ANALYSIS.md). In short: both failure types w
 | P0-B: redesign, S completes more than D | held |
 | P0-B: redesign, D abstains on targets with no shared words ("Edit" to "Change") | **did not hold** (TracePilot completed the "Edit" to "Change" task in 3/3 trials; the trial records do not store which features decided it. The abstentions came from a lexical tie in another task.) |
 | P0-B: decoy, S may click a decoy | **did not hold** (0 decoy clicks) |
+| K1: clean, D and D-C1 complete all | held |
+| K1: redesign, D-C1 recovers where D fails on no-shared-word renames | **did not hold** (6/9 for both) |
+| K1: swap, D-C1 clicks the target or abstains, never the partner | held (6/6, 0 partner clicks) |
+| K2: no change on reorder, delayed, ghost-submit | **did not hold** on delayed (11/15 against 12/15, see the note above) |
+| K2: redesign and decoy, D-C1 equal or better | held (equal) |
 
 ## Bugs found during this work
 
