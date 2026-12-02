@@ -91,7 +91,11 @@ export async function startFixtureServer(opts: { port?: number; host?: string } 
     return reply.type("text/html").send(resultsPage(c, q, scope));
   });
   app.get<Q>("/settings", async (req, reply) => reply.type("text/html").send(settingsPage(ctx(req.query))));
-  app.get<Q>("/deploy", async (req, reply) => reply.type("text/html").send(deployPage(ctx(req.query))));
+  app.get<Q>("/deploy", async (req, reply) => {
+    const c = ctx(req.query);
+    truthFor(c.run).pageViews.push("/deploy");
+    return reply.type("text/html").send(deployPage(c));
+  });
   app.get<Q>("/records", async (req, reply) => {
     const c = ctx(req.query);
     const r = rng(c.seed);

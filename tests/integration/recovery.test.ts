@@ -27,10 +27,12 @@ async function run(taskId: string, fault: string, opts: EngineOptions = {}, seed
 const last = (r: RunResult) => r.actions.filter((a) => a.outcome !== "SKIPPED").at(-1)!;
 
 describe("clean control", () => {
-  it.each(["search", "settings", "deploy"])("%s succeeds without recovery", async (t) => {
-    const { res } = await run(t, "");
+  // Also validates the ground-truth validators: a clean, successful run must be judged correct.
+  it.each(TASKS.map((t) => t.id))("%s succeeds without recovery and its validator agrees", async (t) => {
+    const { res, truth } = await run(t, "");
     expect(res.outcome).toBe("SUCCEEDED");
     expect(res.recoveriesUsed).toBe(0);
+    expect(TASKS.find((x) => x.id === t)!.validate(truth)).toEqual({ correct: true, incorrect: false, duplicate: false });
   });
 });
 
