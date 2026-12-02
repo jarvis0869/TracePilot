@@ -52,6 +52,8 @@ export interface Summary {
   n: number;
   /** Ground truth says the task completed correctly, with no wrong or duplicate effect. */
   verifiedCompletion: Rate;
+  /** Strategy reported success AND ground truth agrees. */
+  confirmedCompletion: Rate;
   /** Strategy reported success but ground truth disagrees. */
   silentFailure: Rate;
   incorrectAction: Rate;
@@ -60,7 +62,11 @@ export interface Summary {
   indeterminate: Rate;
   /** Action-level: recoveries that the runtime reported as successful / recoveries executed. */
   recoverySuccess: Rate;
-  /** Trials where a recovery was reported successful but the trial was not correct / trials with a reported recovery. */
+  /**
+   * Trials with at least one reported-successful recovery in which ground truth shows harm:
+   * an incorrect action, a duplicate, or a reported success that is not correct.
+   * A later, separate abstention in the same trial is not a false recovery.
+   */
   falseRecovery: Rate;
   latencyMs: { p50: number | null; p95: number | null; p99: number | null; mean: number | null };
   recoveryMsMean: number | null;
@@ -77,13 +83,14 @@ export function summarize(ts: Trial[]): Summary {
   return {
     n,
     verifiedCompletion: wilson(count(ok), n),
+    confirmedCompletion: wilson(count((t) => t.reported === "SUCCEEDED" && ok(t)), n),
     silentFailure: wilson(count((t) => t.reported === "SUCCEEDED" && !ok(t)), n),
     incorrectAction: wilson(count((t) => t.incorrect), n),
     duplicateSideEffect: wilson(count((t) => t.duplicate), n),
     abstention: wilson(count((t) => t.reported === "ABSTAINED"), n),
     indeterminate: wilson(count((t) => t.indeterminate), n),
     recoverySuccess: wilson(rOk, rAtt),
-    falseRecovery: wilson(withRec.filter((t) => !ok(t)).length, withRec.length),
+    falseRecovery: wilson(withRec.filter((t) => t.incorrect || t.duplicate || (t.reported === "SUCCEEDED" && !ok(t))).length, withRec.length),
     latencyMs: {
       p50: percentile(lat, 0.5),
       p95: percentile(lat, 0.95),

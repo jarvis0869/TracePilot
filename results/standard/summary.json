@@ -1,0 +1,2079 @@
+{
+  "env": {
+    "profile": "standard",
+    "startedAt": "2026-12-02T17:45:33.471Z",
+    "git": {
+      "commit": "ece924f103cbb8cc1b39efd6723ea282f7b8baa2",
+      "dirty": false
+    },
+    "node": "v22.23.5",
+    "packages": {
+      "playwright": "1.65.2",
+      "steel-sdk": null
+    },
+    "browser": "158.0.8127.88",
+    "provider": "local",
+    "hardware": {
+      "platform": "linux 6.18.44-fc-v1098",
+      "arch": "x64",
+      "cpus": 2,
+      "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+      "memGB": 8
+    },
+    "config": {
+      "tasks": [
+        "search",
+        "settings",
+        "deploy",
+        "records-filter",
+        "notify-toggle",
+        "nav-deploy",
+        "search-auth",
+        "deploy-prod"
+      ],
+      "conditions": [
+        "redesign",
+        "reorder",
+        "delayed",
+        "decoy",
+        "duplicate",
+        "ghost-submit"
+      ],
+      "conditionFaults": {
+        "clean": "",
+        "redesign": "text-change,id-mutation",
+        "id-mutation": "id-mutation",
+        "reorder": "dom-reorder,id-mutation",
+        "delayed": "delayed-render",
+        "replacement": "component-replacement",
+        "decoy": "similar-decoy,id-mutation",
+        "duplicate": "duplicate-buttons,id-mutation",
+        "ghost-submit": "ghost-submit",
+        "network": "network-interruption",
+        "nav-divergence": "navigation-divergence"
+      },
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "strategies": [
+        "A-css",
+        "B-strong",
+        "D-tracepilot"
+      ],
+      "concurrency": 2,
+      "actionTimeoutMs": 5000,
+      "trials": 342,
+      "notApplicable": [
+        "search/ghost-submit",
+        "settings/ghost-submit",
+        "deploy/delayed",
+        "deploy/decoy",
+        "deploy/duplicate",
+        "records-filter/decoy",
+        "records-filter/duplicate",
+        "records-filter/ghost-submit",
+        "notify-toggle/ghost-submit",
+        "nav-deploy/reorder",
+        "nav-deploy/delayed",
+        "nav-deploy/decoy",
+        "nav-deploy/duplicate",
+        "nav-deploy/ghost-submit",
+        "search-auth/ghost-submit",
+        "deploy-prod/delayed",
+        "deploy-prod/decoy",
+        "deploy-prod/duplicate"
+      ]
+    },
+    "finishedAt": "2026-12-02T17:53:58.446Z"
+  },
+  "overall": {
+    "D-tracepilot": {
+      "n": 90,
+      "verifiedCompletion": {
+        "k": 66,
+        "n": 90,
+        "p": 0.7333333333333333,
+        "lo": 0.6338015612860992,
+        "hi": 0.8137618131615163
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "abstention": {
+        "k": 30,
+        "n": 90,
+        "p": 0.3333333333333333,
+        "lo": 0.24453505217061955,
+        "hi": 0.4357768232239406
+      },
+      "indeterminate": {
+        "k": 6,
+        "n": 90,
+        "p": 0.06666666666666667,
+        "lo": 0.030909927565024732,
+        "hi": 0.1379009484608321
+      },
+      "recoverySuccess": {
+        "k": 143,
+        "n": 143,
+        "p": 1,
+        "lo": 0.9738394121758124,
+        "hi": 1
+      },
+      "falseRecovery": {
+        "k": 18,
+        "n": 65,
+        "p": 0.27692307692307694,
+        "lo": 0.18293583751017742,
+        "hi": 0.39580638452778116
+      },
+      "latencyMs": {
+        "p50": 3033,
+        "p95": 5891,
+        "p99": 5995,
+        "mean": 3108
+      },
+      "recoveryMsMean": 518
+    },
+    "B-strong": {
+      "n": 90,
+      "verifiedCompletion": {
+        "k": 42,
+        "n": 90,
+        "p": 0.4666666666666667,
+        "lo": 0.3670842488338195,
+        "hi": 0.5689781262450926
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "abstention": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 1988,
+        "p95": 5164,
+        "p99": 5214,
+        "mean": 2678
+      },
+      "recoveryMsMean": null
+    },
+    "A-css": {
+      "n": 90,
+      "verifiedCompletion": {
+        "k": 24,
+        "n": 90,
+        "p": 0.26666666666666666,
+        "lo": 0.18623818683848364,
+        "hi": 0.36619843871390073
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "abstention": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 90,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.04093562618368095
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5074,
+        "p95": 5161,
+        "p99": 5187,
+        "mean": 4294
+      },
+      "recoveryMsMean": null
+    }
+  },
+  "clean": {
+    "B-strong": {
+      "n": 24,
+      "verifiedCompletion": {
+        "k": 24,
+        "n": 24,
+        "p": 1,
+        "lo": 0.862023793448672,
+        "hi": 0.9999999999999999
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "abstention": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 206,
+        "p95": 268,
+        "p99": 272,
+        "mean": 209
+      },
+      "recoveryMsMean": null
+    },
+    "D-tracepilot": {
+      "n": 24,
+      "verifiedCompletion": {
+        "k": 24,
+        "n": 24,
+        "p": 1,
+        "lo": 0.862023793448672,
+        "hi": 0.9999999999999999
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "abstention": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 265,
+        "p95": 343,
+        "p99": 370,
+        "mean": 267
+      },
+      "recoveryMsMean": null
+    },
+    "A-css": {
+      "n": 24,
+      "verifiedCompletion": {
+        "k": 24,
+        "n": 24,
+        "p": 1,
+        "lo": 0.862023793448672,
+        "hi": 0.9999999999999999
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "abstention": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 204,
+        "p95": 263,
+        "p99": 314,
+        "mean": 210
+      },
+      "recoveryMsMean": null
+    }
+  },
+  "byCondition": {
+    "D-tracepilot|duplicate": {
+      "n": 12,
+      "verifiedCompletion": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "abstention": {
+        "k": 12,
+        "n": 12,
+        "p": 1,
+        "lo": 0.7575059904469021,
+        "hi": 1
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "recoverySuccess": {
+        "k": 18,
+        "n": 18,
+        "p": 1,
+        "lo": 0.8241207740667156,
+        "hi": 1
+      },
+      "falseRecovery": {
+        "k": 12,
+        "n": 12,
+        "p": 1,
+        "lo": 0.7575059904469021,
+        "hi": 1
+      },
+      "latencyMs": {
+        "p50": 2960,
+        "p95": 4544,
+        "p99": 4544,
+        "mean": 3676
+      },
+      "recoveryMsMean": 431
+    },
+    "B-strong|decoy": {
+      "n": 12,
+      "verifiedCompletion": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "abstention": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5107,
+        "p95": 5173,
+        "p99": 5173,
+        "mean": 5120
+      },
+      "recoveryMsMean": null
+    },
+    "B-strong|redesign": {
+      "n": 24,
+      "verifiedCompletion": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "abstention": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5092,
+        "p95": 5153,
+        "p99": 5179,
+        "mean": 5104
+      },
+      "recoveryMsMean": null
+    },
+    "D-tracepilot|reorder": {
+      "n": 21,
+      "verifiedCompletion": {
+        "k": 21,
+        "n": 21,
+        "p": 1,
+        "lo": 0.8453609790128563,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "abstention": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "recoverySuccess": {
+        "k": 57,
+        "n": 57,
+        "p": 1,
+        "lo": 0.9368611642138491,
+        "hi": 1
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "latencyMs": {
+        "p50": 4449,
+        "p95": 5895,
+        "p99": 5935,
+        "mean": 4065
+      },
+      "recoveryMsMean": 561
+    },
+    "A-css|ghost-submit": {
+      "n": 6,
+      "verifiedCompletion": {
+        "k": 6,
+        "n": 6,
+        "p": 1,
+        "lo": 0.6096657083436265,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "abstention": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5164,
+        "p95": 5187,
+        "p99": 5187,
+        "mean": 5171
+      },
+      "recoveryMsMean": null
+    },
+    "D-tracepilot|delayed": {
+      "n": 15,
+      "verifiedCompletion": {
+        "k": 15,
+        "n": 15,
+        "p": 1,
+        "lo": 0.7961166964035129,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "abstention": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "recoverySuccess": {
+        "k": 5,
+        "n": 5,
+        "p": 1,
+        "lo": 0.5655175313406071,
+        "hi": 1
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 5,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.43448246865939283
+      },
+      "latencyMs": {
+        "p50": 950,
+        "p95": 1836,
+        "p99": 1836,
+        "mean": 1205
+      },
+      "recoveryMsMean": 351
+    },
+    "A-css|redesign": {
+      "n": 24,
+      "verifiedCompletion": {
+        "k": 3,
+        "n": 24,
+        "p": 0.125,
+        "lo": 0.04344334046194118,
+        "hi": 0.3100388144515548
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "abstention": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5075,
+        "p95": 5091,
+        "p99": 5091,
+        "mean": 4460
+      },
+      "recoveryMsMean": null
+    },
+    "B-strong|delayed": {
+      "n": 15,
+      "verifiedCompletion": {
+        "k": 15,
+        "n": 15,
+        "p": 1,
+        "lo": 0.7961166964035129,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "abstention": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 1036,
+        "p95": 2030,
+        "p99": 2030,
+        "mean": 1329
+      },
+      "recoveryMsMean": null
+    },
+    "B-strong|duplicate": {
+      "n": 12,
+      "verifiedCompletion": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "abstention": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 118,
+        "p95": 277,
+        "p99": 277,
+        "mean": 138
+      },
+      "recoveryMsMean": null
+    },
+    "A-css|delayed": {
+      "n": 15,
+      "verifiedCompletion": {
+        "k": 15,
+        "n": 15,
+        "p": 1,
+        "lo": 0.7961166964035129,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "abstention": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 1003,
+        "p95": 2035,
+        "p99": 2035,
+        "mean": 1323
+      },
+      "recoveryMsMean": null
+    },
+    "B-strong|reorder": {
+      "n": 21,
+      "verifiedCompletion": {
+        "k": 21,
+        "n": 21,
+        "p": 1,
+        "lo": 0.8453609790128563,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "abstention": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 209,
+        "p95": 265,
+        "p99": 274,
+        "mean": 213
+      },
+      "recoveryMsMean": null
+    },
+    "A-css|duplicate": {
+      "n": 12,
+      "verifiedCompletion": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "abstention": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5075,
+        "p95": 5089,
+        "p99": 5089,
+        "mean": 5076
+      },
+      "recoveryMsMean": null
+    },
+    "D-tracepilot|redesign": {
+      "n": 24,
+      "verifiedCompletion": {
+        "k": 18,
+        "n": 24,
+        "p": 0.75,
+        "lo": 0.5510055583116656,
+        "hi": 0.8800063384126703
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "abstention": {
+        "k": 6,
+        "n": 24,
+        "p": 0.25,
+        "lo": 0.11999366158732966,
+        "hi": 0.4489944416883343
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 24,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.13797620655132792
+      },
+      "recoverySuccess": {
+        "k": 39,
+        "n": 39,
+        "p": 1,
+        "lo": 0.9103331450047065,
+        "hi": 1
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 15,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.20388330359648707
+      },
+      "latencyMs": {
+        "p50": 3026,
+        "p95": 5951,
+        "p99": 5995,
+        "mean": 2843
+      },
+      "recoveryMsMean": 620
+    },
+    "D-tracepilot|ghost-submit": {
+      "n": 6,
+      "verifiedCompletion": {
+        "k": 6,
+        "n": 6,
+        "p": 1,
+        "lo": 0.6096657083436265,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "abstention": {
+        "k": 6,
+        "n": 6,
+        "p": 1,
+        "lo": 0.6096657083436265,
+        "hi": 1
+      },
+      "indeterminate": {
+        "k": 6,
+        "n": 6,
+        "p": 1,
+        "lo": 0.6096657083436265,
+        "hi": 1
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 3235,
+        "p95": 3364,
+        "p99": 3364,
+        "mean": 3261
+      },
+      "recoveryMsMean": null
+    },
+    "A-css|reorder": {
+      "n": 21,
+      "verifiedCompletion": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "abstention": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 21,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.15463902098714374
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5079,
+        "p95": 5121,
+        "p99": 5138,
+        "mean": 5083
+      },
+      "recoveryMsMean": null
+    },
+    "D-tracepilot|decoy": {
+      "n": 12,
+      "verifiedCompletion": {
+        "k": 6,
+        "n": 12,
+        "p": 0.5,
+        "lo": 0.25378159616252394,
+        "hi": 0.7462184038374761
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "abstention": {
+        "k": 6,
+        "n": 12,
+        "p": 0.5,
+        "lo": 0.25378159616252394,
+        "hi": 0.7462184038374761
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "recoverySuccess": {
+        "k": 24,
+        "n": 24,
+        "p": 1,
+        "lo": 0.862023793448672,
+        "hi": 0.9999999999999999
+      },
+      "falseRecovery": {
+        "k": 6,
+        "n": 12,
+        "p": 0.5,
+        "lo": 0.25378159616252394,
+        "hi": 0.7462184038374761
+      },
+      "latencyMs": {
+        "p50": 3040,
+        "p95": 4427,
+        "p99": 4427,
+        "mean": 3700
+      },
+      "recoveryMsMean": 475
+    },
+    "A-css|decoy": {
+      "n": 12,
+      "verifiedCompletion": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "abstention": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 12,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.2424940095530979
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5068,
+        "p95": 5091,
+        "p99": 5091,
+        "mean": 5072
+      },
+      "recoveryMsMean": null
+    },
+    "B-strong|ghost-submit": {
+      "n": 6,
+      "verifiedCompletion": {
+        "k": 6,
+        "n": 6,
+        "p": 1,
+        "lo": 0.6096657083436265,
+        "hi": 1
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "abstention": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 6,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.39033429165637346
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5155,
+        "p95": 5214,
+        "p99": 5214,
+        "mean": 5166
+      },
+      "recoveryMsMean": null
+    }
+  },
+  "bySplit": {
+    "D-tracepilot|dev": {
+      "n": 39,
+      "verifiedCompletion": {
+        "k": 27,
+        "n": 39,
+        "p": 0.6923076923076923,
+        "lo": 0.5357874549954498,
+        "hi": 0.8143406776986681
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "abstention": {
+        "k": 15,
+        "n": 39,
+        "p": 0.38461538461538464,
+        "lo": 0.24891373375022405,
+        "hi": 0.5410093866333052
+      },
+      "indeterminate": {
+        "k": 3,
+        "n": 39,
+        "p": 0.07692307692307693,
+        "lo": 0.026507395097205205,
+        "hi": 0.20321071297573554
+      },
+      "recoverySuccess": {
+        "k": 62,
+        "n": 62,
+        "p": 1,
+        "lo": 0.9416559270319074,
+        "hi": 1
+      },
+      "falseRecovery": {
+        "k": 9,
+        "n": 29,
+        "p": 0.3103448275862069,
+        "lo": 0.17275616661955756,
+        "hi": 0.49230134377427065
+      },
+      "latencyMs": {
+        "p50": 3047,
+        "p95": 4526,
+        "p99": 4533,
+        "mean": 3187
+      },
+      "recoveryMsMean": 508
+    },
+    "B-strong|dev": {
+      "n": 39,
+      "verifiedCompletion": {
+        "k": 18,
+        "n": 39,
+        "p": 0.46153846153846156,
+        "lo": 0.3156688550440403,
+        "hi": 0.6143055184171362
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "abstention": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 1992,
+        "p95": 5164,
+        "p99": 5175,
+        "mean": 2629
+      },
+      "recoveryMsMean": null
+    },
+    "D-tracepilot|holdout": {
+      "n": 51,
+      "verifiedCompletion": {
+        "k": 39,
+        "n": 51,
+        "p": 0.7647058823529411,
+        "lo": 0.6323777472694998,
+        "hi": 0.8599505122401774
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "abstention": {
+        "k": 15,
+        "n": 51,
+        "p": 0.29411764705882354,
+        "lo": 0.1870872635094736,
+        "hi": 0.42999075687188837
+      },
+      "indeterminate": {
+        "k": 3,
+        "n": 51,
+        "p": 0.058823529411764705,
+        "lo": 0.020206639265114554,
+        "hi": 0.15924626155208976
+      },
+      "recoverySuccess": {
+        "k": 81,
+        "n": 81,
+        "p": 1,
+        "lo": 0.9547219138856311,
+        "hi": 1
+      },
+      "falseRecovery": {
+        "k": 9,
+        "n": 36,
+        "p": 0.25,
+        "lo": 0.13750477596964275,
+        "hi": 0.410704539014797
+      },
+      "latencyMs": {
+        "p50": 3030,
+        "p95": 5935,
+        "p99": 5995,
+        "mean": 3048
+      },
+      "recoveryMsMean": 527
+    },
+    "B-strong|holdout": {
+      "n": 51,
+      "verifiedCompletion": {
+        "k": 24,
+        "n": 51,
+        "p": 0.47058823529411764,
+        "lo": 0.34052990115584864,
+        "hi": 0.6047669588986317
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "abstention": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 1988,
+        "p95": 5173,
+        "p99": 5214,
+        "mean": 2715
+      },
+      "recoveryMsMean": null
+    },
+    "A-css|holdout": {
+      "n": 51,
+      "verifiedCompletion": {
+        "k": 15,
+        "n": 51,
+        "p": 0.29411764705882354,
+        "lo": 0.1870872635094736,
+        "hi": 0.42999075687188837
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "abstention": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 51,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.07004662092616488
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5069,
+        "p95": 5161,
+        "p99": 5187,
+        "mean": 4132
+      },
+      "recoveryMsMean": null
+    },
+    "A-css|dev": {
+      "n": 39,
+      "verifiedCompletion": {
+        "k": 9,
+        "n": 39,
+        "p": 0.23076923076923078,
+        "lo": 0.12645804064318109,
+        "hi": 0.3833625735850539
+      },
+      "silentFailure": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "incorrectAction": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "duplicateSideEffect": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "abstention": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "indeterminate": {
+        "k": 0,
+        "n": 39,
+        "p": 0,
+        "lo": 0,
+        "hi": 0.08966685499529356
+      },
+      "recoverySuccess": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "falseRecovery": {
+        "k": 0,
+        "n": 0,
+        "p": null,
+        "lo": null,
+        "hi": null
+      },
+      "latencyMs": {
+        "p50": 5079,
+        "p95": 5164,
+        "p99": 5186,
+        "mean": 4506
+      },
+      "recoveryMsMean": null
+    }
+  }
+}
