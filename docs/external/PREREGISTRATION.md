@@ -129,3 +129,15 @@ Same tasks, same evaluator. The fault set is defined in amendment 2. Results are
       2. Non-inferiority: verified completion of D-C1 is at least that of D in every condition of each experiment.
       3. Benefit: verified completion of D-C1 is strictly higher than D's in at least one fault condition.
       If any rule fails, C1 stays off and the reason is reported. No threshold or weight is changed after these runs.
+
+8. 2026-12-02, before any API call: the LLM-agent comparison (owner's hard cap: $5 USD).
+
+   a. Design. One Claude agent (`claude-sonnet-5-5`, temperature 0, at most 300 output tokens and 10 steps per episode) gets the TraceBench task title, the page text and a numbered list of visible interactive elements. Each turn it returns one JSON action with a declared risk and the text it expects afterwards. Two arms differ only in how the action is executed:
+      - `raw`: Playwright executes it directly, and the agent sees the result next turn.
+      - `tracepilot`: the action becomes a contract. The declared risk sets the side-effect policy, and the expected text becomes a postcondition. Recovery is off, because the agent chooses a fresh element every turn. If a side-effecting action is not verified, the episode stops (abstains) instead of letting the agent retry.
+      Code: `benchmarks/llm-agent/run.ts`. Ground truth comes from the fixture server's validators, which the agent never sees.
+   b. Plan. All 8 TraceBench tasks; conditions clean, decoy, delayed, duplicate and ghost-submit where the task can express them (15 task-condition pairs); both arms; seeds 707 and 808, which were never used before. That makes 60 episodes. Seed 707 runs first.
+   c. Budget. A ledger (`results/llm-agent/ledger.jsonl`) records every call's tokens and cost at $2 / $10 per million input / output tokens (pricing page checked 2026-12-02). Before each call, the worst case (prompt estimate + 300 output tokens) is added to everything spent in all runs. If that would exceed $5.00, the run stops. Episodes not run are reported as not run. There is no pilot. The first call is part of the experiment.
+   d. Metrics, per arm: verified completion; silent failure (the agent declared the task done but ground truth disagrees); incorrect action; duplicate side effect; abstention; steps; latency; cost.
+   e. Predictions. Clean: both arms complete about equally. Duplicate and ghost-submit: `raw` produces duplicates or silent failures (the agent retries or trusts the screen), while `tracepilot` produces none and abstains more. Decoy and delayed: no difference expected, because the agent chooses each element itself. The expected-text postcondition can stop correct episodes when the agent guesses the wrong text. That is a real cost of this design and is reported.
+   f. This is a small study. With about 30 episodes per arm, only large differences are meaningful. All results are reported with Wilson intervals.
