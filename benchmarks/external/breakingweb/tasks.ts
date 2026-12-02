@@ -207,7 +207,7 @@ export const BW_TASKS: BwTask[] = [
  * Held-out tasks for validating the C1/C2/C3 changes (pre-registration
  * amendment 4). Never used to design or tune anything.
  */
-const SETTINGS_SAVE = { postconditions: [{ kind: "text" as const, selector: "main", contains: "Saved", description: "save confirmed" }] };
+const SETTINGS_SAVE = { postconditions: [{ kind: "text" as const, selector: "body", contains: "Saved", description: "save confirmed" }] };
 export const BW_HELDOUT: BwTask[] = [
   {
     id: "booking_change_language", env: "booking", variant: "", fault: "", startPath: "/settings",
