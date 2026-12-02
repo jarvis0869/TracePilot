@@ -13,6 +13,11 @@ import { startFixtureServer, TASKS } from "@tracepilot/fixtures";
 import { providerFromEnv, withSession } from "@tracepilot/steel";
 import { parseWorkflow, runWorkflow } from "@tracepilot/core";
 
+// Credentials come from the environment or a git-ignored .env file, never from arguments.
+try {
+  process.loadEnvFile(".env");
+} catch {}
+
 const kind = process.env.TP_PROVIDER ?? "";
 if (!kind.startsWith("steel")) {
   console.error("Set TP_PROVIDER=steel-cloud or steel-self-hosted. See the header of scripts/demo-steel.ts.");
@@ -25,6 +30,16 @@ if (!publicUrl) {
 }
 
 const server = await startFixtureServer({ host: "0.0.0.0", port: Number(process.env.FIXTURES_PORT ?? 4173) });
+// Preflight: the remote browser must reach the fixture server through the public URL.
+const health = await fetch(`${publicUrl.replace(/\/$/, "")}/healthz`).then((r) => r.ok).catch(() => false);
+if (!health && kind === "steel-cloud") {
+  await server.close();
+  console.error(`Cannot reach ${publicUrl}/healthz from this machine. Start the tunnel first.`);
+  process.exit(2);
+}
+// host.docker.internal often resolves only inside the container, so this is a warning for self-hosted.
+if (!health) console.warn(`Warning: ${publicUrl} is not reachable from this machine. It may still be reachable from the Steel container.`);
+console.log(`Fixture URL ${publicUrl}. Provider ${kind}. API key ${process.env.STEEL_API_KEY ? "set (not shown)" : "not set"}.`);
 const provider = await providerFromEnv();
 mkdirSync(".tracepilot/runs", { recursive: true });
 let failed = 0;

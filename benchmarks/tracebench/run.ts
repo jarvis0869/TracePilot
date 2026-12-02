@@ -44,6 +44,10 @@ const PROFILES: Record<string, Profile> = {
   ablation: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit", "network"], seeds: 3, strategies: ABLATIONS },
 };
 
+try {
+  process.loadEnvFile(".env");
+} catch {}
+
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: { concurrency: { type: "string" }, seeds: { type: "string" }, out: { type: "string" }, "action-timeout": { type: "string" } },
