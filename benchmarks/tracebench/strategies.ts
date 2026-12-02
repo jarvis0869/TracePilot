@@ -1,6 +1,6 @@
 import type { Locator, Page } from "playwright";
 import { DEFAULT_RANKING } from "@tracepilot/recovery";
-import { checkConditions, runWorkflow, type ActionContract, type EngineOptions } from "@tracepilot/core";
+import { checkConditions, MemoryFingerprintStore, runWorkflow, type ActionContract, type EngineOptions } from "@tracepilot/core";
 
 /**
  * Execution strategies under test. Every strategy receives the same action
@@ -19,7 +19,7 @@ export interface StrategyResult {
   reason?: string;
 }
 
-export type Strategy = (page: Page, actions: ActionContract[]) => Promise<StrategyResult>;
+export type Strategy = (page: Page, actions: ActionContract[], taskId?: string) => Promise<StrategyResult>;
 
 /** Shared one-shot executor for the Playwright baselines. */
 async function playwrightScript(page: Page, actions: ActionContract[], locate: (page: Page, a: ActionContract) => Locator): Promise<StrategyResult> {
@@ -72,9 +72,15 @@ export function strongLocator(page: Page, a: ActionContract): Locator {
 export const strongPlaywright: Strategy = (page, actions) => playwrightScript(page, actions, strongLocator);
 
 /** D. TracePilot with options (full system or an ablation). */
-export function tracepilot(opts: EngineOptions = {}, mapActions: (a: ActionContract) => ActionContract = (a) => a): Strategy {
-  return async (page, actions) => {
-    const res = await runWorkflow(page, "bench", actions.map(mapActions), opts);
+export function tracepilot(opts: EngineOptions = {}, mapActions: (a: ActionContract) => ActionContract = (a) => a, learned?: Map<string, MemoryFingerprintStore>): Strategy {
+  return async (page, actions, taskId) => {
+    // Learned fingerprints: a fresh copy of the store learned on one clean run per task.
+    let store: MemoryFingerprintStore | undefined;
+    if (learned && taskId) {
+      store = new MemoryFingerprintStore();
+      for (const [k, v] of learned.get(taskId)?.entries() ?? []) store.set(k, v);
+    }
+    const res = await runWorkflow(page, "bench", actions.map(mapActions), { ...opts, ...(store ? { store } : {}) });
     const recs = res.actions.flatMap((a) => a.recovery).filter((r) => r.strategy !== "none");
     const bad = res.actions.find((a) => a.outcome !== "SUCCEEDED" && a.outcome !== "SKIPPED");
     return {
@@ -111,4 +117,11 @@ export const GENERALIZATION: Record<string, Strategy> = {
   "D-tracepilot": tracepilot(),
   "D-C1C3": tracepilot({ ranking: { ...DEFAULT_RANKING, useContextFeatures: true }, singleSettle: true }),
   "D-C2": tracepilot({ scaleRunBudget: true }),
+};
+
+/** C1 confirmatory (amendment 7): learned fingerprints so C1 is active. Filled by run.ts before trials. */
+export const LEARNED = new Map<string, MemoryFingerprintStore>();
+export const CONFIRM_C1: Record<string, Strategy> = {
+  "D-learned": tracepilot({}, undefined, LEARNED),
+  "D-C1-learned": tracepilot({ ranking: { ...DEFAULT_RANKING, useContextFeatures: true } }, undefined, LEARNED),
 };

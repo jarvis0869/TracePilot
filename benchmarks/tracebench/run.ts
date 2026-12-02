@@ -9,9 +9,10 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import os from "node:os";
 import { parseArgs } from "node:util";
 import { CONDITIONS, rng, startFixtureServer, TASKS, type TaskDef } from "@tracepilot/fixtures";
-import { providerFromEnv, type BrowserProvider } from "@tracepilot/steel";
 import { parseWorkflow } from "@tracepilot/core";
-import { ABLATIONS, GENERALIZATION, STRATEGIES, type Strategy } from "./strategies.js";
+import { providerFromEnv, type BrowserProvider } from "@tracepilot/steel";
+import { ABLATIONS, CONFIRM_C1, GENERALIZATION, LEARNED, STRATEGIES, type Strategy } from "./strategies.js";
+import { MemoryFingerprintStore, runWorkflow } from "@tracepilot/core";
 import { groupBy, summarize, toCsv, type Trial } from "./metrics.js";
 
 
@@ -20,6 +21,10 @@ interface Profile {
   conditions: string[];
   seeds: number;
   strategies: Record<string, Strategy>;
+  /** Learn fingerprints on one clean run per task before the trials. */
+  learn?: boolean;
+  /** Seeds start at (seedOffset + 1) * 101, so a confirmatory run uses seeds never run before. */
+  seedOffset?: number;
 }
 
 const ALL = TASKS.map((t) => t.id);
@@ -27,6 +32,7 @@ const PROFILES: Record<string, Profile> = {
   smoke: { tasks: ["search", "settings", "deploy", "records-filter", "notify-toggle"], conditions: ["redesign", "decoy", "delayed", "ghost-submit"], seeds: 2, strategies: STRATEGIES },
   standard: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: STRATEGIES },
   full: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "replacement", "decoy", "duplicate", "ghost-submit", "network", "nav-divergence"], seeds: 5, strategies: STRATEGIES },
+  "confirm-c1": { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: CONFIRM_C1, learn: true, seedOffset: 3 },
   "heldout-c": { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit"], seeds: 3, strategies: GENERALIZATION },
   ablation: { tasks: ALL, conditions: ["redesign", "reorder", "delayed", "decoy", "duplicate", "ghost-submit", "network"], seeds: 3, strategies: ABLATIONS },
 };
@@ -65,7 +71,7 @@ for (const taskId of profile.tasks) {
       notApplicable.push(`${taskId}/${condition}`);
       continue;
     }
-    for (let s = 1; s <= seeds; s++) for (const strategy of Object.keys(profile.strategies)) plan.push({ strategy, task, condition, seed: s * 101 });
+    for (let s = 1; s <= seeds; s++) for (const strategy of Object.keys(profile.strategies)) plan.push({ strategy, task, condition, seed: (s + (profile.seedOffset ?? 0)) * 101 });
   }
 }
 // Shuffle with a fixed seed so no strategy systematically runs while the machine is busier.
@@ -110,6 +116,18 @@ const server = await startFixtureServer({ host: process.env.TP_FIXTURE_PUBLIC_UR
 const base = (process.env.TP_FIXTURE_PUBLIC_URL ?? server.url).replace(/\/$/, "");
 const providers: BrowserProvider[] = await Promise.all(Array.from({ length: concurrency }, () => providerFromEnv()));
 
+if (profile.learn) {
+  for (const taskId of profile.tasks) {
+    const task = TASKS.find((t) => t.id === taskId)!;
+    const store = new MemoryFingerprintStore();
+    const s = await providers[0]!.acquire();
+    const res = await runWorkflow(s.page, `learn-${taskId}`, parseWorkflow(task.actions(`${base}${task.startPath}?run=learn-${taskId}&fault=&seed=1`)), { store });
+    await s.release();
+    if (res.outcome !== "SUCCEEDED") throw new Error(`learning run failed for ${taskId}`);
+    LEARNED.set(taskId, store);
+  }
+  console.log(`learned fingerprints for ${LEARNED.size} tasks on the clean condition`);
+}
 const probe = await providers[0]!.acquire();
 const browserVersion = probe.context.browser()?.version() ?? null;
 await probe.release();
@@ -126,7 +144,7 @@ const env = {
   browser: browserVersion,
   provider: providers[0]!.kind,
   hardware: { platform: `${os.platform()} ${os.release()}`, arch: os.arch(), cpus: os.cpus().length, cpuModel: os.cpus()[0]?.model ?? null, memGB: Math.round(os.totalmem() / 2 ** 30) },
-  config: { tasks: profile.tasks, conditions: profile.conditions, conditionFaults: CONDITIONS, seeds: Array.from({ length: seeds }, (_, i) => (i + 1) * 101), strategies: Object.keys(profile.strategies), concurrency, actionTimeoutMs, trials: plan.length, notApplicable },
+  config: { tasks: profile.tasks, conditions: profile.conditions, conditionFaults: CONDITIONS, seeds: Array.from({ length: seeds }, (_, i) => (i + 1 + (profile.seedOffset ?? 0)) * 101), strategies: Object.keys(profile.strategies), concurrency, actionTimeoutMs, trials: plan.length, notApplicable },
 };
 console.log(`TraceBench ${profileName}: ${plan.length} trials, ${Object.keys(profile.strategies).length} strategies, concurrency ${concurrency}, provider ${env.provider}, ${browserVersion}`);
 
@@ -149,7 +167,7 @@ async function worker(w: number) {
     const t1 = performance.now();
     let res;
     try {
-      res = await profile.strategies[p.strategy]!(session.page, actions);
+      res = await profile.strategies[p.strategy]!(session.page, actions, p.task.id);
     } catch (e) {
       res = { reported: "FAILED" as const, indeterminate: false, recoveriesAttempted: 0, recoveriesSucceeded: 0, recoveryMs: 0, reason: `harness: ${String((e as Error).message).split("\n")[0]}` };
     } finally {

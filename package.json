@@ -24,7 +24,8 @@
     "external:p0a": "tsx benchmarks/external/breakingweb/run.ts",
     "external:validate-faults": "tsx benchmarks/external/breakingweb/validate-faults.ts",
     "external:p0b": "tsx benchmarks/external/breakingweb/p0b.ts",
-    "benchmark:heldout-c": "tsx benchmarks/tracebench/run.ts heldout-c"
+    "benchmark:heldout-c": "tsx benchmarks/tracebench/run.ts heldout-c",
+    "benchmark:confirm-c1": "tsx benchmarks/tracebench/run.ts confirm-c1"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

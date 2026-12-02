@@ -15,19 +15,19 @@ import { LocalProvider } from "@tracepilot/steel";
 import { strongLocator } from "../../tracebench/strategies.js";
 import { wilson } from "../../tracebench/metrics.js";
 import { captureSimilo, similoLocate, type SimiloAttrs } from "../similo.js";
-import { installDomFaults } from "./faults.js";
-import { BW_HELDOUT, BW_TASKS, type BwTask } from "./tasks.js";
+import { installDomFaults, P0B_FAULTS } from "./faults.js";
+import { BW_CONFIRM, BW_HELDOUT, BW_TASKS, type BwTask } from "./tasks.js";
 import { DEFAULT_RANKING } from "@tracepilot/recovery";
 
-const { values } = parseArgs({ options: { reps: { type: "string" }, out: { type: "string" }, set: { type: "string" }, strategies: { type: "string" } } });
+const { values } = parseArgs({ options: { reps: { type: "string" }, out: { type: "string" }, set: { type: "string" }, strategies: { type: "string" }, swap: { type: "boolean" } } });
 const SET = values.set ?? "p0b";
-const TASKS = SET === "heldout" ? BW_HELDOUT : BW_TASKS;
+const TASKS = SET === "heldout" ? BW_HELDOUT : SET === "confirm" ? BW_CONFIRM : BW_TASKS;
 const BW = (process.env.BREAKINGWEB_URL ?? "http://127.0.0.1:8080").replace(/\/$/, "");
 const REPS = Number(values.reps ?? 3);
-const OUT = values.out ?? (SET === "heldout" ? "results/external/breakingweb-heldout" : "results/external/breakingweb-p0b");
+const OUT = values.out ?? `results/external/breakingweb-${SET === "p0b" ? "p0b" : SET}`;
 const BUDGET = 8000;
-const CONDITIONS = ["clean", "redesign", "decoy"] as const;
-type Condition = (typeof CONDITIONS)[number];
+const CONDITIONS = (process.argv.includes("--swap") ? ["clean", "redesign", "decoy", "swap"] : ["clean", "redesign", "decoy"]) as ("clean" | "redesign" | "decoy" | "swap")[];
+type Condition = "clean" | "redesign" | "decoy" | "swap";
 
 const api = async (path: string, body: unknown) => (await (await fetch(`${BW}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json()) as Record<string, unknown>;
 const provider = new LocalProvider();
@@ -133,14 +133,14 @@ async function tracepilot(c: Ctx, opts: EngineOptions): Promise<Out> {
 
 // ---- trials ------------------------------------------------------------
 const STRATS = values.strategies ? values.strategies.split(",") : ["B", "S", "D"];
-const plan = TASKS.flatMap((task) => CONDITIONS.flatMap((condition) => STRATS.flatMap((strategy) => Array.from({ length: REPS }, (_, rep) => ({ task, condition, strategy, rep })))));
+const plan = TASKS.flatMap((task) => CONDITIONS.filter((c) => c !== "swap" || P0B_FAULTS[task.id]?.swap).flatMap((condition) => STRATS.flatMap((strategy) => Array.from({ length: REPS }, (_, rep) => ({ task, condition, strategy, rep })))));
 let seed = 7;
 const rand = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
 for (let i = plan.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [plan[i], plan[j]] = [plan[j]!, plan[i]!]; }
 
 const sh = (c: string) => { try { return execSync(c, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { return null; } };
 const env = {
-  experiment: SET === "heldout" ? "Held-out validation of C1/C2/C3 (amendment 4), BreakingWeb tasks with DOM faults (modified benchmark)" : "P0-B BreakingWeb tasks with TraceBench DOM faults (modified benchmark)",
+  experiment: SET === "confirm" ? "C1 confirmatory test (amendment 7), BreakingWeb tasks with DOM faults incl. swap (modified benchmark)" : SET === "heldout" ? "Held-out validation of C1/C2/C3 (amendment 4), BreakingWeb tasks with DOM faults (modified benchmark)" : "P0-B BreakingWeb tasks with TraceBench DOM faults (modified benchmark)",
   startedAt: new Date().toISOString(),
   tracepilot: { commit: sh("git rev-parse HEAD"), dirty: (sh("git status --porcelain -- . ':!results'") ?? "") !== "" },
   breakingweb: { url: BW, commit: process.env.BREAKINGWEB_COMMIT ?? null },

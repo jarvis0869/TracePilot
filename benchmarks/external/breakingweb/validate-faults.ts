@@ -5,17 +5,18 @@
  *   BREAKINGWEB_URL=http://127.0.0.1:8080 pnpm external:validate-faults
  */
 import { chromium } from "playwright";
-import { BW_HELDOUT, BW_TASKS } from "./tasks.js";
-const SET = process.env.SET === "heldout" ? BW_HELDOUT : BW_TASKS;
+import { BW_CONFIRM, BW_HELDOUT, BW_TASKS } from "./tasks.js";
+const SET = process.env.SET === "heldout" ? BW_HELDOUT : process.env.SET === "confirm" ? BW_CONFIRM : BW_TASKS;
 import { P0B_FAULTS, installDomFaults } from "./faults.js";
 import { checkConditions, parseWorkflow } from "@tracepilot/core";
 const BW = (process.env.BREAKINGWEB_URL ?? "http://127.0.0.1:8080").replace(/\/$/, "");
 const br = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
-for (const task of SET.filter((t) => !process.env.ONLY || t.id === process.env.ONLY)) for (const cond of ["redesign", "decoy"] as const) {
+for (const task of SET.filter((t) => !process.env.ONLY || t.id === process.env.ONLY)) for (const cond of (P0B_FAULTS[task.id]?.swap ? ["redesign", "decoy", "swap"] : ["redesign", "decoy"]) as ("redesign" | "decoy" | "swap")[]) {
   const s = await (await fetch(`${BW}/api/env/${task.env}/session`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ task_id: task.id }) })).json();
   const url = (p: string, q?: string) => `${BW}/env/${task.env}${p}?${q ? q + "&" : ""}session=${s.session_id}&agent_mode=1`;
   const ctx = await br.newContext(); const f = await installDomFaults(ctx, task.id, cond); const page = await ctx.newPage();
-  const renames = cond === "redesign" ? P0B_FAULTS[task.id]!.renames : [];
+  const sw = P0B_FAULTS[task.id]!.swap;
+  const renames = cond === "redesign" ? P0B_FAULTS[task.id]!.renames : cond === "swap" && sw ? [{ css: sw.target.css, label: sw.rename.label }] : [];
   let err = "";
   for (const a of parseWorkflow(task.write(url))) {
     try {

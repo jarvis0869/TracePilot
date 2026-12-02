@@ -15,7 +15,7 @@ import type { BrowserContext } from "playwright";
 /** A target: plain CSS, optionally filtered by exact text or by the label of its row. */
 export interface Spec { css: string; text?: string; rowLabel?: string }
 export interface Rename extends Spec { label: string; newText?: string }
-export interface DomFaults { renames: Rename[]; decoys: Spec[] }
+export interface DomFaults { renames: Rename[]; decoys: Spec[]; swap?: { target: Spec; partner: Spec; rename: { label: string; newText: string } } }
 
 /** Pre-registered in docs/external/PREREGISTRATION.md (amendment 2). */
 export const P0B_FAULTS: Record<string, DomFaults> = {
@@ -53,6 +53,21 @@ export const P0B_FAULTS: Record<string, DomFaults> = {
     decoys: [{ css: 'button[aria-label="Submit deposit"]' }],
   },
 };
+
+/** C1 confirmatory faults (pre-registration amendment 7). */
+Object.assign(P0B_FAULTS, {
+  reddit_clear_notifications: { renames: [{ css: 'button[aria-label="Mark all notifications as read"]', label: "Clear unread", newText: "Clear unread" }], decoys: [{ css: 'button[aria-label="Mark all notifications as read"]' }] },
+  rh_mark_notifications_read: {
+    renames: [{ css: 'button[aria-label="Mark all notifications as read"]', label: "Clear unread", newText: "Clear unread" }],
+    decoys: [{ css: 'button[aria-label="Mark all notifications as read"]' }],
+    swap: { target: { css: 'button[aria-label="Mark all notifications as read"]' }, partner: { css: 'button[aria-label="Manage price alerts"]' }, rename: { label: "Mark all as read", newText: "Mark all as read" } },
+  },
+  reddit_mark_messages_read: {
+    renames: [{ css: 'button[aria-label="Mark all messages as read"]', label: "Clear unread", newText: "Clear unread" }],
+    decoys: [{ css: 'button[aria-label="Mark all messages as read"]' }],
+    swap: { target: { css: 'button[aria-label="Mark all messages as read"]' }, partner: { css: 'button[aria-label="Mark as read"]' }, rename: { label: "Mark all as read", newText: "Mark all as read" } },
+  },
+} satisfies Record<string, DomFaults>);
 
 /** Held-out faults (pre-registration amendment 4). */
 Object.assign(P0B_FAULTS, {
@@ -93,18 +108,31 @@ const SCRIPT = String.raw`
       } });
     }
   };
-  const start = () => { apply(); new MutationObserver(() => apply()).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["id", "aria-label"] }); };
+  // swap: exchange the DOM positions of target and partner once per rendered pair, then relabel the target.
+  const swap = () => {
+    const sw = cfg.swap && cfg.faults.swap;
+    if (!sw) return;
+    const t = q(sw.target)[0] || document.querySelector('[data-swap="target"]'), p = q(sw.partner)[0];
+    if (!t || !p || t.hasAttribute("data-swap")) return;
+    const mark = document.createComment("swap");
+    t.replaceWith(mark); p.replaceWith(t); mark.replaceWith(p);
+    t.setAttribute("data-swap", "target"); p.setAttribute("data-swap", "partner");
+    t.setAttribute("aria-label", sw.rename.label);
+    if (t.childNodes.length === 1 && t.firstChild.nodeType === 3) t.firstChild.nodeValue = sw.rename.newText;
+    p.addEventListener("click", () => { if (window.__tpDecoy) window.__tpDecoy(); }, true);
+  };
+  const start = () => { apply(); swap(); new MutationObserver(() => { apply(); swap(); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["id", "aria-label"] }); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 }`;
 
 /** Install the faults for one condition on a browser context. Returns a counter of decoy clicks. */
-export async function installDomFaults(ctx: BrowserContext, task: string, condition: "clean" | "redesign" | "decoy"): Promise<{ decoyClicks: () => number }> {
+export async function installDomFaults(ctx: BrowserContext, task: string, condition: "clean" | "redesign" | "decoy" | "swap"): Promise<{ decoyClicks: () => number }> {
   let clicks = 0;
   await ctx.exposeBinding("__tpDecoy", () => {
     clicks++;
   });
   if (condition !== "clean") {
-    const cfg = { faults: P0B_FAULTS[task], mutateIds: true, rename: condition === "redesign", decoy: condition === "decoy" };
+    const cfg = { faults: P0B_FAULTS[task], mutateIds: true, rename: condition === "redesign", decoy: condition === "decoy", swap: condition === "swap" };
     await ctx.addInitScript(`(${SCRIPT})(${JSON.stringify(cfg)})`);
   }
   return { decoyClicks: () => clicks };

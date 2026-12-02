@@ -245,3 +245,23 @@ export const BW_HELDOUT: BwTask[] = [
     check: { path: "/inbox", present: [{ kind: "count", selector: 'article[aria-label^="Read thread"]', min: 1 }, { kind: "count", selector: 'article[aria-label^="Unread thread"]', max: 0 }], absent: [{ kind: "count", selector: 'article[aria-label^="Unread thread"]', min: 1 }] },
   },
 ];
+
+/**
+ * C1 confirmatory tasks (pre-registration amendment 7). Never used before.
+ * Checks count unread-marked items, which the DOM faults do not change.
+ */
+const UNREAD = '[aria-label*="unread" i], [class*="unread" i]';
+const LOADED = 'role=button[name="Run search"]';
+const markAll = (id: string, env: string, path: string, label: string): BwTask => ({
+  id, env, variant: "", fault: "", startPath: path,
+  write: (u) => [
+    open(u(path), LOADED),
+    { id: "mark", type: "click", description: "Mark everything as read", locator: `button[aria-label="${label}"]`, target: { role: "button", name: label }, risk: "side-effecting", postconditions: [{ kind: "count", selector: UNREAD, max: 0, description: "no unread items" }] },
+  ],
+  check: { path, present: [{ kind: "visible", selector: LOADED }, { kind: "count", selector: UNREAD, max: 0 }], absent: [{ kind: "visible", selector: LOADED }, { kind: "count", selector: UNREAD, min: 1 }] },
+});
+export const BW_CONFIRM: BwTask[] = [
+  markAll("reddit_clear_notifications", "reddit", "/notifications", "Mark all notifications as read"),
+  markAll("rh_mark_notifications_read", "robinhood", "/notifications", "Mark all notifications as read"),
+  markAll("reddit_mark_messages_read", "reddit", "/messages", "Mark all messages as read"),
+];
