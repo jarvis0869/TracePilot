@@ -75,6 +75,10 @@ Findings:
 - B's 6 decoy completions are the two tasks where its locator is scoped to a row (Gmail article, Booking phone row).
 - Three Reddit decoy trials of B *reported* failure (strict-mode violation) but passed BreakingWeb's evaluator, because Reddit saves the theme when the dropdown changes. They count as verified, not confirmed.
 
+## Follow-up: why Similo won on redesign
+
+See [REDESIGN-ANALYSIS.md](REDESIGN-ANALYSIS.md). In short: both failure types were lexical near-ties and a fixed run cap, and frozen TracePilot stored nearby-text context without scoring it. Context features (C1) resolved the same failure mode on 4 held-out BreakingWeb tasks (redesign 12/12, frozen 3/12) without incorrect actions. The pre-registered bundle C1+C3 was not adopted, because C3 lost delayed-render trials on TraceBench. C1 alone still needs its own pre-registered test.
+
 ## Pre-registered predictions: outcome
 
 | Prediction | Result |

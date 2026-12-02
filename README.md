@@ -253,6 +253,7 @@ TracePilot was also tested on BreakingWeb, a third-party benchmark, with scripte
 
 - BreakingWeb's own write faults (240 trials): frozen TracePilot completes 0/30 faulted trials (25 abstentions). A blind retry completes 30/30, because every BreakingWeb write fault leaves the write uncommitted. TracePilot with the experimental verified-absence retry also completes 30/30, with no duplicates.
 - TraceBench DOM faults on BreakingWeb tasks (162 trials, modified benchmark): under redesign, Similo completes 18/18, TracePilot 12/18 and strong Playwright 0/18. Under decoys, Similo and TracePilot complete 18/18. No strategy clicked a decoy.
+- Held-out follow-up: experimental context features let TracePilot match Similo on 4 new BreakingWeb redesign tasks (12/12; frozen TracePilot 3/12), with no incorrect actions. They are not yet the default. See [docs/external/REDESIGN-ANALYSIS.md](docs/external/REDESIGN-ANALYSIS.md).
 - These are negative or neutral results for TracePilot. They are reported as measured.
 
 ## Installation
