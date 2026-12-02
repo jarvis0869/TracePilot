@@ -1,0 +1,224 @@
+{
+  "booking_change_language": {
+    "similo": {
+      "language": {
+        "tag": "select",
+        "class": "bk-select",
+        "id": "settings-language",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[3]/div[1]/div[1]/div[1]/select[1]",
+        "idxpath": "//*[@id='settings-language']",
+        "is_button": "no",
+        "location": "286,718",
+        "x": "286",
+        "y": "718",
+        "w": "346",
+        "h": "41",
+        "area": "14186",
+        "shape": "843",
+        "visible_text": "english",
+        "neighbor_text": "language & currency usd"
+      },
+      "save": {
+        "tag": "button",
+        "class": "bk-btn bk-btn--primary",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[4]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[4]/button[1]",
+        "is_button": "yes",
+        "location": "261,828",
+        "x": "261",
+        "y": "828",
+        "w": "132",
+        "h": "41",
+        "area": "5412",
+        "shape": "321",
+        "visible_text": "save settings",
+        "neighbor_text": "save settings"
+      }
+    },
+    "tracepilot": {
+      "language": {
+        "tag": "select",
+        "role": "combobox",
+        "name": "Language",
+        "text": "English Spanish French German Italian Portuguese Dutch Japanese Chinese Korean A",
+        "label": "Language",
+        "id": "settings-language",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Language",
+        "depth": 10,
+        "path": "main/div/div/div/div/div"
+      },
+      "save": {
+        "tag": "button",
+        "role": "button",
+        "name": "Save Settings",
+        "text": "Save Settings",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Save Settings",
+        "depth": 7,
+        "path": "body/div/div/main/div/div"
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "booking_enable_2fa": {
+    "similo": {
+      "toggle": {
+        "tag": "input",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[2]/div[1]/label[1]/input[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[2]/div[1]/label[1]/input[1]",
+        "is_button": "no",
+        "location": "286,554",
+        "x": "286",
+        "y": "554",
+        "w": "18",
+        "h": "18",
+        "area": "324",
+        "shape": "100",
+        "visible_text": "on",
+        "neighbor_text": "security two-factor authentication"
+      },
+      "save": {
+        "tag": "button",
+        "class": "bk-btn bk-btn--primary",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[4]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[4]/button[1]",
+        "is_button": "yes",
+        "location": "261,828",
+        "x": "261",
+        "y": "828",
+        "w": "132",
+        "h": "41",
+        "area": "5412",
+        "shape": "321",
+        "visible_text": "save settings",
+        "neighbor_text": "save settings"
+      }
+    },
+    "tracepilot": {
+      "toggle": {
+        "tag": "input",
+        "role": "checkbox",
+        "name": "Two-Factor Authentication",
+        "label": "Two-Factor Authentication",
+        "type": "checkbox",
+        "container": "Settings",
+        "containerRole": "main",
+        "depth": 9,
+        "path": "div/main/div/div/div/label"
+      },
+      "save": {
+        "tag": "button",
+        "role": "button",
+        "name": "Save Settings",
+        "text": "Save Settings",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Save Settings",
+        "depth": 7,
+        "path": "body/div/div/main/div/div"
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "booking_change_bed_preference": {
+    "similo": {
+      "bed": {
+        "tag": "select",
+        "class": "bk-select",
+        "id": "pref-bed-type",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[6]/div[1]/div[1]/div[1]/select[1]",
+        "idxpath": "//*[@id='pref-bed-type']",
+        "is_button": "no",
+        "location": "286,1391",
+        "x": "286",
+        "y": "1391",
+        "w": "709",
+        "h": "41",
+        "area": "29069",
+        "shape": "1729",
+        "visible_text": "no preferencesingledoublequeenkingtwin"
+      },
+      "save": {
+        "tag": "button",
+        "class": "bk-btn bk-btn--primary",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[6]/div[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[6]/div[1]/button[1]",
+        "is_button": "yes",
+        "location": "286,1801",
+        "x": "286",
+        "y": "1801",
+        "w": "159",
+        "h": "41",
+        "area": "6519",
+        "shape": "387",
+        "visible_text": "save preferences",
+        "neighbor_text": "vegetarian on vegan gluten-free"
+      }
+    },
+    "tracepilot": {
+      "bed": {
+        "tag": "select",
+        "role": "combobox",
+        "name": "Preferred Bed Type",
+        "text": "No preference Single Double Queen King Twin",
+        "label": "Preferred Bed Type",
+        "id": "pref-bed-type",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Preferred Bed Type",
+        "depth": 10,
+        "path": "main/div/div/div/div/div"
+      },
+      "save": {
+        "tag": "button",
+        "role": "button",
+        "name": "Save Preferences",
+        "text": "Save Preferences",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Smoking RoomPreferred Bed TypeNo preferenceSingleDoubleQueen",
+        "depth": 8,
+        "path": "div/div/main/div/div/div"
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "gmail_mark_all_read": {
+    "similo": {
+      "mark": {
+        "tag": "button",
+        "class": "gmail-toolbar__action-btn",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/main[1]/div[1]/div[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/div[1]/main[1]/div[1]/div[1]/button[1]",
+        "is_button": "yes",
+        "location": "626,73",
+        "x": "626",
+        "y": "73",
+        "w": "100",
+        "h": "32",
+        "area": "3200",
+        "shape": "312",
+        "visible_text": "mark all read",
+        "neighbor_text": "⌕search search mail primarypromotionsupdatesall mailmark all read fyi: update on item 1"
+      }
+    },
+    "tracepilot": {
+      "mark": {
+        "tag": "button",
+        "role": "button",
+        "name": "Mark all as read",
+        "text": "Mark all read",
+        "type": "button",
+        "container": "Inbox",
+        "containerRole": "main",
+        "nearbyText": "PrimaryPromotionsUpdatesAll Mail",
+        "depth": 9,
+        "path": "div/div/div/main/div/div"
+      }
+    },
+    "evaluatorSuccess": true
+  }
+}
