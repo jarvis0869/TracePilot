@@ -1,0 +1,346 @@
+trial,strategy,task,split,condition,faults,seed,reported,indeterminate,correct,incorrect,duplicate,recoveriesAttempted,recoveriesSucceeded,recoveryMs,sessionMs,totalMs,failedAction,reason,provider,sessionId,worker
+0,D-A1,records-filter,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,104,358,,,local,local-19252-2,0
+1,D-A1F,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,1,1,330,453,1469,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-1,1
+2,D-A1,deploy-prod,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,782,90,2914,,,local,local-19252-3,0
+3,D-A1A2,search-auth,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,418,95,1499,,,local,local-19252-2,1
+4,D-A1F,notify-toggle,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,0,0,849,105,1646,,,local,local-19252-4,0
+5,D-A1F,notify-toggle,holdout,redesign,"text-change,id-mutation",2121,ABSTAINED,false,false,false,false,0,0,161,153,773,open-dialog,"best candidate <button#open-svgey> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-3,1
+6,D-A1F,records-filter,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,481,71,1577,,,local,local-19252-4,1
+7,D-A1F,search-auth,holdout,replacement,component-replacement,2020,SUCCEEDED,false,true,false,false,0,0,0,100,222,,,local,local-19252-5,0
+8,D-A2,deploy-prod,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,860,77,5956,,,local,local-19252-6,0
+9,D-A1,search-auth,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,82,211,,,local,local-19252-5,1
+10,D-A2,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,3,3,601,79,4431,,,local,local-19252-6,1
+11,D-A1,records-filter,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,79,204,,,local,local-19252-7,1
+12,D-A1A2,records-filter,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,70,254,,,local,local-19252-8,1
+13,D,records-filter,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,438,125,3060,,,local,local-19252-7,0
+14,D-A1A2,search-auth,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,689,74,1398,,,local,local-19252-9,1
+15,D-A1F,deploy-prod,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,792,76,2890,,,local,local-19252-10,1
+16,D-A1A2,search-auth,holdout,replacement,component-replacement,2222,SUCCEEDED,false,true,false,false,0,0,0,75,190,,,local,local-19252-8,0
+17,D-A1F,records-filter,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,546,80,1276,,,local,local-19252-9,0
+18,D-A1,search-auth,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,419,72,1517,,,local,local-19252-11,1
+19,D-A2,search-auth,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,402,85,2975,,,local,local-19252-10,0
+20,D-A1,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,506,78,2117,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-12,1
+21,D,search-auth,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,441,73,3021,,,local,local-19252-11,0
+22,D-A1F,search-auth,holdout,decoy,"similar-decoy,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,426,84,1503,,,local,local-19252-13,1
+23,D-A2,search-auth,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,98,214,,,local,local-19252-14,1
+24,D-A1,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,560,118,2178,save,low confidence: best score 0.569 < 0.65,local,local-19252-15,1
+25,D-A1A2,nav-deploy,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,81,168,,,local,local-19252-12,0
+26,D-A1A2,notify-toggle,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,611,77,1381,,,local,local-19252-13,0
+27,D-A1,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,3,3,557,78,2149,,,local,local-19252-14,0
+28,D,deploy-prod,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,79,275,,,local,local-19252-16,1
+29,D-A1A2,records-filter,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,448,77,1560,,,local,local-19252-17,1
+30,D,deploy-prod,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,112,347,,,local,local-19252-15,0
+31,D-A1F,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,781,98,2927,,,local,local-19252-18,1
+32,D-A1F,records-filter,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,458,83,1547,,,local,local-19252-16,0
+33,D-A2,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,534,80,4367,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-17,0
+34,D-A1F,search-auth,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,0,0,846,83,1574,,,local,local-19252-19,1
+35,D-A1A2,notify-toggle,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,89,293,,,local,local-19252-20,1
+36,D-A1A2,nav-deploy,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,80,147,,,local,local-19252-21,1
+37,D-A1F,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,515,76,2115,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-22,1
+38,D,search-auth,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,0,84,1492,,,local,local-19252-18,0
+39,D-A1,nav-deploy,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,0,0,0,74,143,,,local,local-19252-23,1
+40,D-A1F,nav-deploy,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,0,0,0,83,221,,,local,local-19252-24,1
+41,D-A1A2,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,776,83,2909,,,local,local-19252-19,0
+42,D,records-filter,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,442,86,3012,,,local,local-19252-25,1
+43,D-A1A2,search-auth,holdout,replacement,component-replacement,2020,SUCCEEDED,false,true,false,false,0,0,0,70,208,,,local,local-19252-20,0
+44,D-A1A2,deploy-prod,holdout,ghost-submit,ghost-submit,2222,ABSTAINED,true,true,false,false,0,0,0,75,3296,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-21,0
+45,D-A2,notify-toggle,holdout,redesign,"text-change,id-mutation",2121,ABSTAINED,false,false,false,false,0,0,159,126,1513,open-dialog,"best candidate <button#open-svgey> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-26,1
+46,D-A1,records-filter,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,432,72,1511,,,local,local-19252-27,1
+47,D,notify-toggle,holdout,redesign,"text-change,id-mutation",2020,ABSTAINED,false,false,false,false,0,0,162,78,1531,open-dialog,"best candidate <button#open-e4myt> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-22,0
+48,D,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,3,3,595,94,4442,,,local,local-19252-28,1
+49,D,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,561,76,4395,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-23,0
+50,D-A1A2,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,518,80,2120,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-29,1
+51,D-A1,deploy-prod,holdout,ghost-submit,ghost-submit,2020,ABSTAINED,true,true,false,false,0,0,0,77,3222,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-24,0
+52,D-A1F,search-auth,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,425,75,1506,,,local,local-19252-30,1
+53,D-A1F,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,777,74,2875,,,local,local-19252-31,1
+54,D-A1F,notify-toggle,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,92,304,,,local,local-19252-25,0
+55,D-A2,search-auth,holdout,decoy,"similar-decoy,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,430,77,3006,,,local,local-19252-26,0
+56,D-A1,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,1,1,331,78,1421,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-32,1
+57,D-A1,notify-toggle,holdout,delayed,delayed-render,2222,ABSTAINED,false,false,false,false,0,0,158,121,868,save,low confidence: best score 0.34 < 0.65,local,local-19252-33,1
+58,D-A1A2,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,536,149,2147,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-27,0
+59,D-A1A2,search-auth,holdout,decoy,"similar-decoy,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,406,87,1489,,,local,local-19252-34,1
+60,D-A1F,deploy-prod,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,770,77,2862,,,local,local-19252-28,0
+61,D,search-auth,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,413,74,3000,,,local,local-19252-35,1
+62,D-A1F,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,3,3,586,74,2180,,,local,local-19252-29,0
+63,D-A1,nav-deploy,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,76,151,,,local,local-19252-36,1
+64,D-A1A2,nav-deploy,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,83,141,,,local,local-19252-37,1
+65,D,search-auth,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,0,74,1232,,,local,local-19252-38,1
+66,D-A1A2,search-auth,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,90,301,,,local,local-19252-30,0
+67,D-A1,deploy-prod,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,782,100,2880,,,local,local-19252-39,1
+68,D,search-auth,holdout,decoy,"similar-decoy,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,440,75,3036,,,local,local-19252-31,0
+69,D-A1A2,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,3,3,594,76,2242,,,local,local-19252-40,1
+70,D-A1,search-auth,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,407,85,1497,,,local,local-19252-32,0
+71,D-A2,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,799,77,5884,,,local,local-19252-33,0
+72,D-A1A2,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,3,3,591,78,2174,,,local,local-19252-41,1
+73,D-A2,nav-deploy,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,79,170,,,local,local-19252-42,1
+74,D-A1,records-filter,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,437,97,1528,,,local,local-19252-43,1
+75,D-A1,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,1,1,337,71,1432,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-44,1
+76,D-A2,notify-toggle,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,1,1,247,92,1684,,,local,local-19252-34,0
+77,D,nav-deploy,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,0,0,0,80,159,,,local,local-19252-45,1
+78,D-A1,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,538,87,2132,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-46,1
+79,D-A1,search-auth,holdout,decoy,"similar-decoy,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,417,74,1506,,,local,local-19252-35,0
+80,D-A2,notify-toggle,holdout,redesign,"text-change,id-mutation",2020,ABSTAINED,false,false,false,false,0,0,161,83,1491,open-dialog,"best candidate <button#open-e4myt> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-47,1
+81,D-A1F,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,1,1,332,88,1411,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-36,0
+82,D-A1A2,records-filter,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,479,76,1556,,,local,local-19252-48,1
+83,D,records-filter,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,89,198,,,local,local-19252-37,0
+84,D,search-auth,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,91,209,,,local,local-19252-38,0
+85,D-A2,search-auth,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,0,85,1499,,,local,local-19252-39,0
+86,D-A1,notify-toggle,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,74,279,,,local,local-19252-49,1
+87,D-A1,records-filter,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,436,89,1534,,,local,local-19252-50,1
+88,D-A1A2,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,2030,79,3619,save,low confidence: best score 0.569 < 0.65,local,local-19252-40,0
+89,D-A1A2,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,1,1,329,81,1413,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-51,1
+90,D-A2,deploy-prod,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,76,269,,,local,local-19252-52,1
+91,D-A1,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,526,72,2125,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-53,1
+92,D-A1A2,notify-toggle,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,89,266,,,local,local-19252-41,0
+93,D-A1A2,search-auth,holdout,decoy,"similar-decoy,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,411,86,1500,,,local,local-19252-42,0
+94,D-A2,search-auth,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,407,96,2978,,,local,local-19252-54,1
+95,D-A1,deploy-prod,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,74,276,,,local,local-19252-43,0
+96,D-A2,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,2023,80,5867,save,low confidence: best score 0.569 < 0.65,local,local-19252-44,0
+97,D-A2,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,3,3,609,68,4446,,,local,local-19252-55,1
+98,D-A2,search-auth,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,80,207,,,local,local-19252-45,0
+99,D-A2,records-filter,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,1,1,269,78,1651,,,local,local-19252-46,0
+100,D-A2,search-auth,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,1,1,287,72,1652,,,local,local-19252-56,1
+101,D-A1,search-auth,holdout,replacement,component-replacement,2222,SUCCEEDED,false,true,false,false,0,0,0,85,277,,,local,local-19252-47,0
+102,D,notify-toggle,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,82,308,,,local,local-19252-57,1
+103,D-A2,nav-deploy,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,93,186,,,local,local-19252-48,0
+104,D-A1F,notify-toggle,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,135,316,,,local,local-19252-58,1
+105,D-A1F,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,3,3,602,73,2231,,,local,local-19252-49,0
+106,D,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,3,3,599,85,4435,,,local,local-19252-59,1
+107,D-A1,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,517,70,2110,save,low confidence: best score 0.569 < 0.65,local,local-19252-50,0
+108,D,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,513,101,4352,save,low confidence: best score 0.569 < 0.65,local,local-19252-51,0
+109,D-A1A2,deploy-prod,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,785,91,2890,,,local,local-19252-60,1
+110,D-A2,deploy-prod,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,804,85,5913,,,local,local-19252-61,1
+111,D-A1A2,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,532,105,2153,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-52,0
+112,D-A1F,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,518,72,2106,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-53,0
+113,D,records-filter,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,0,83,1286,,,local,local-19252-54,0
+114,D-A1,nav-deploy,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,79,159,,,local,local-19252-62,1
+115,D-A1,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,3,3,609,75,2202,,,local,local-19252-63,1
+116,D-A1A2,records-filter,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,0,0,920,90,1657,,,local,local-19252-55,0
+117,D-A2,records-filter,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,430,104,3002,,,local,local-19252-64,1
+118,D-A1,search-auth,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,78,211,,,local,local-19252-56,0
+119,D-A2,notify-toggle,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,0,75,1601,,,local,local-19252-57,0
+120,D,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,812,76,5900,,,local,local-19252-58,0
+121,D-A1A2,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,785,74,2889,,,local,local-19252-65,1
+122,D-A2,nav-deploy,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,0,0,0,97,158,,,local,local-19252-66,1
+123,D-A1A2,search-auth,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,83,285,,,local,local-19252-67,1
+124,D-A1F,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,2531,70,4157,save,low confidence: best score 0.569 < 0.65,local,local-19252-68,1
+125,D,notify-toggle,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,100,306,,,local,local-19252-59,0
+126,D-A2,records-filter,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,94,252,,,local,local-19252-60,0
+127,D-A1F,deploy-prod,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,124,292,,,local,local-19252-61,0
+128,D,records-filter,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,473,102,3064,,,local,local-19252-62,0
+129,D-A1,search-auth,holdout,delayed,delayed-render,2121,ABSTAINED,false,false,false,false,0,0,158,89,805,submit-search,low confidence: best score 0.194 < 0.55,local,local-19252-69,1
+130,D-A1A2,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,811,83,2940,,,local,local-19252-70,1
+131,D-A2,search-auth,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,0,96,1209,,,local,local-19252-63,0
+132,D-A1A2,deploy-prod,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,102,271,,,local,local-19252-64,0
+133,D-A2,search-auth,holdout,decoy,"similar-decoy,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,421,81,3005,,,local,local-19252-65,0
+134,D,deploy-prod,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,759,90,5885,,,local,local-19252-71,1
+135,D-A1F,nav-deploy,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,89,163,,,local,local-19252-66,0
+136,D-A1A2,notify-toggle,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,714,79,1497,,,local,local-19252-67,0
+137,D-A1,search-auth,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,86,212,,,local,local-19252-68,0
+138,D-A1,records-filter,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,79,219,,,local,local-19252-69,0
+139,D-A2,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,1,1,330,103,2908,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-70,0
+140,D-A2,deploy-prod,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,813,91,5908,,,local,local-19252-72,1
+141,D-A1A2,notify-toggle,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,0,0,950,87,1761,,,local,local-19252-71,0
+142,D-A1,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,1,1,325,96,1423,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-72,0
+143,D-A2,notify-toggle,holdout,redesign,"text-change,id-mutation",2222,ABSTAINED,false,false,false,false,0,0,160,77,1483,open-dialog,"best candidate <button#open-56g2c> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-73,1
+144,D,deploy-prod,holdout,ghost-submit,ghost-submit,2020,ABSTAINED,true,true,false,false,0,0,0,87,3215,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-73,0
+145,D-A1A2,records-filter,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,443,77,1539,,,local,local-19252-74,1
+146,D-A1A2,notify-toggle,holdout,redesign,"text-change,id-mutation",2020,ABSTAINED,false,false,false,false,0,0,159,76,735,open-dialog,"best candidate <button#open-e4myt> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-75,1
+147,D,search-auth,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,1,1,274,83,1630,,,local,local-19252-74,0
+148,D-A1,nav-deploy,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,0,0,0,85,166,,,local,local-19252-76,1
+149,D-A1,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,787,73,2888,,,local,local-19252-77,1
+150,D,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,3,3,599,92,4436,,,local,local-19252-75,0
+151,D-A1F,deploy-prod,holdout,ghost-submit,ghost-submit,2121,ABSTAINED,true,true,false,false,0,0,0,92,3228,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-78,1
+152,D-A1F,records-filter,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,451,88,1552,,,local,local-19252-76,0
+153,D-A2,deploy-prod,holdout,ghost-submit,ghost-submit,2121,ABSTAINED,true,true,false,false,0,0,0,78,3298,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-79,1
+154,D-A1,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,522,82,2115,save,low confidence: best score 0.569 < 0.65,local,local-19252-77,0
+155,D,deploy-prod,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,75,343,,,local,local-19252-78,0
+156,D-A1A2,search-auth,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,88,239,,,local,local-19252-80,1
+157,D,notify-toggle,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,0,124,1316,,,local,local-19252-79,0
+158,D-A1,notify-toggle,holdout,redesign,"text-change,id-mutation",2222,ABSTAINED,false,false,false,false,0,0,159,89,749,open-dialog,"best candidate <button#open-56g2c> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-81,1
+159,D-A1F,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,1,1,334,99,1457,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-82,1
+160,D-A2,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,3,3,601,87,4439,,,local,local-19252-80,0
+161,D-A1,search-auth,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,424,93,1535,,,local,local-19252-83,1
+162,D-A1,records-filter,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,450,77,1531,,,local,local-19252-84,1
+163,D-A1,search-auth,holdout,delayed,delayed-render,2222,ABSTAINED,false,false,false,false,0,0,160,140,787,submit-search,low confidence: best score 0.194 < 0.55,local,local-19252-81,0
+164,D-A2,records-filter,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,0,95,1225,,,local,local-19252-85,1
+165,D-A2,nav-deploy,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,0,0,0,100,190,,,local,local-19252-82,0
+166,D-A1F,search-auth,holdout,decoy,"similar-decoy,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,428,103,1526,,,local,local-19252-83,0
+167,D-A1A2,notify-toggle,holdout,redesign,"text-change,id-mutation",2121,ABSTAINED,false,false,false,false,0,0,161,86,765,open-dialog,"best candidate <button#open-svgey> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-86,1
+168,D-A2,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,2021,83,5854,save,low confidence: best score 0.569 < 0.65,local,local-19252-87,1
+169,D-A1,nav-deploy,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,80,164,,,local,local-19252-84,0
+170,D-A1A2,search-auth,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,410,77,1489,,,local,local-19252-85,0
+171,D-A1F,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,515,88,2114,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-86,0
+172,D,deploy-prod,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,790,81,5884,,,local,local-19252-87,0
+173,D-A2,records-filter,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,424,73,3017,,,local,local-19252-88,1
+174,D,nav-deploy,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,73,154,,,local,local-19252-89,1
+175,D-A1F,search-auth,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,78,220,,,local,local-19252-90,1
+176,D-A1A2,deploy-prod,holdout,ghost-submit,ghost-submit,2020,ABSTAINED,true,true,false,false,0,0,0,70,3256,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-91,1
+177,D-A1A2,search-auth,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,570,78,1286,,,local,local-19252-88,0
+178,D-A1F,notify-toggle,holdout,redesign,"text-change,id-mutation",2222,ABSTAINED,false,false,false,false,0,0,161,90,756,open-dialog,"best candidate <button#open-56g2c> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-89,0
+179,D-A1,notify-toggle,holdout,redesign,"text-change,id-mutation",2121,ABSTAINED,false,false,false,false,0,0,158,85,757,open-dialog,"best candidate <button#open-svgey> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-92,1
+180,D-A1F,search-auth,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,174,203,,,local,local-19252-90,0
+181,D-A2,records-filter,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,435,77,3016,,,local,local-19252-91,0
+182,D,notify-toggle,holdout,redesign,"text-change,id-mutation",2121,ABSTAINED,false,false,false,false,0,0,159,79,1482,open-dialog,"best candidate <button#open-svgey> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-93,1
+183,D-A2,records-filter,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,0,77,1497,,,local,local-19252-94,1
+184,D-A2,search-auth,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,403,83,2983,,,local,local-19252-92,0
+185,D,search-auth,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,422,70,2995,,,local,local-19252-95,1
+186,D,records-filter,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,456,87,3032,,,local,local-19252-93,0
+187,D-A1A2,records-filter,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,423,78,1515,,,local,local-19252-96,1
+188,D-A1F,search-auth,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,71,201,,,local,local-19252-97,1
+189,D,search-auth,holdout,replacement,component-replacement,2222,SUCCEEDED,false,true,false,false,0,0,0,75,234,,,local,local-19252-98,1
+190,D-A1,records-filter,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,467,114,1624,,,local,local-19252-99,1
+191,D-A1F,records-filter,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,440,131,1236,,,local,local-19252-94,0
+192,D-A1A2,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,1,1,336,78,1474,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-95,0
+193,D-A1A2,search-auth,holdout,replacement,component-replacement,2121,SUCCEEDED,false,true,false,false,0,0,0,78,206,,,local,local-19252-100,1
+194,D-A1F,search-auth,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,437,89,1167,,,local,local-19252-101,1
+195,D-A1A2,search-auth,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,409,82,1489,,,local,local-19252-96,0
+196,D,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,517,75,4355,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-102,1
+197,D,deploy-prod,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,775,74,5860,,,local,local-19252-97,0
+198,D-A1A2,records-filter,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,436,76,1513,,,local,local-19252-103,1
+199,D-A1A2,search-auth,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,398,75,1483,,,local,local-19252-104,1
+200,D-A1F,deploy-prod,holdout,ghost-submit,ghost-submit,2020,ABSTAINED,true,true,false,false,0,0,0,74,3224,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-98,0
+201,D-A1,deploy-prod,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,83,286,,,local,local-19252-105,1
+202,D,nav-deploy,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,95,152,,,local,local-19252-106,1
+203,D-A1A2,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,2014,87,3622,save,low confidence: best score 0.569 < 0.65,local,local-19252-107,1
+204,D-A1A2,nav-deploy,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,0,0,0,76,162,,,local,local-19252-99,0
+205,D,nav-deploy,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,0,0,0,80,151,,,local,local-19252-100,0
+206,D-A2,records-filter,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,77,211,,,local,local-19252-101,0
+207,D-A1A2,search-auth,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,410,78,1484,,,local,local-19252-102,0
+208,D-A2,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,2028,105,5859,save,low confidence: best score 0.569 < 0.65,local,local-19252-108,1
+209,D-A1F,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,2516,83,4098,save,low confidence: best score 0.569 < 0.65,local,local-19252-103,0
+210,D-A1A2,search-auth,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,0,0,933,86,1663,,,local,local-19252-104,0
+211,D-A1A2,nav-deploy,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,0,0,0,79,155,,,local,local-19252-109,1
+212,D-A2,notify-toggle,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,98,331,,,local,local-19252-110,1
+213,D-A1A2,notify-toggle,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,192,305,,,local,local-19252-111,1
+214,D-A2,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,1,1,328,114,2952,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-105,0
+215,D,records-filter,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,1,1,241,87,1627,,,local,local-19252-112,1
+216,D-A1F,notify-toggle,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,82,282,,,local,local-19252-113,1
+217,D-A2,search-auth,holdout,replacement,component-replacement,2121,SUCCEEDED,false,true,false,false,0,0,0,96,227,,,local,local-19252-114,1
+218,D-A1A2,search-auth,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,435,133,1516,,,local,local-19252-106,0
+219,D-A1,notify-toggle,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,76,285,,,local,local-19252-115,1
+220,D-A1F,nav-deploy,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,99,133,,,local,local-19252-116,1
+221,D-A1,deploy-prod,holdout,ghost-submit,ghost-submit,2121,ABSTAINED,true,true,false,false,0,0,0,82,3211,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-117,1
+222,D-A1,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,775,105,2879,,,local,local-19252-107,0
+223,D-A1F,notify-toggle,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,539,74,1346,,,local,local-19252-118,1
+224,D,records-filter,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,73,194,,,local,local-19252-108,0
+225,D-A2,search-auth,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,411,74,2990,,,local,local-19252-109,0
+226,D-A1A2,records-filter,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,82,198,,,local,local-19252-119,1
+227,D,deploy-prod,holdout,ghost-submit,ghost-submit,2121,ABSTAINED,true,true,false,false,0,0,0,76,3205,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-120,1
+228,D-A1A2,nav-deploy,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,0,0,0,81,134,,,local,local-19252-110,0
+229,D-A1A2,deploy-prod,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,773,85,2879,,,local,local-19252-111,0
+230,D-A1F,notify-toggle,holdout,redesign,"text-change,id-mutation",2020,ABSTAINED,false,false,false,false,0,0,159,86,749,open-dialog,"best candidate <button#open-e4myt> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-121,1
+231,D-A1F,records-filter,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,72,222,,,local,local-19252-122,1
+232,D-A1F,notify-toggle,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,642,81,1417,,,local,local-19252-123,1
+233,D-A1A2,deploy-prod,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,76,277,,,local,local-19252-112,0
+234,D-A1F,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,772,74,2891,,,local,local-19252-113,0
+235,D-A1,nav-deploy,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,0,0,0,79,150,,,local,local-19252-124,1
+236,D-A1A2,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,3,3,598,81,2202,,,local,local-19252-125,1
+237,D-A2,search-auth,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,128,215,,,local,local-19252-114,0
+238,D,records-filter,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,0,143,1199,,,local,local-19252-126,1
+239,D,search-auth,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,401,92,2978,,,local,local-19252-115,0
+240,D,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2222,ABSTAINED,false,false,false,false,1,1,339,80,2923,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-127,1
+241,D-A2,search-auth,holdout,replacement,component-replacement,2222,SUCCEEDED,false,true,false,false,0,0,0,100,225,,,local,local-19252-116,0
+242,D,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,1,1,329,90,2933,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-117,0
+243,D-A1,search-auth,holdout,replacement,component-replacement,2121,SUCCEEDED,false,true,false,false,0,0,0,83,213,,,local,local-19252-128,1
+244,D-A1F,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,3,3,580,79,2173,,,local,local-19252-129,1
+245,D-A1F,search-auth,holdout,replacement,component-replacement,2121,SUCCEEDED,false,true,false,false,0,0,0,81,271,,,local,local-19252-118,0
+246,D-A2,records-filter,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,439,88,3125,,,local,local-19252-130,1
+247,D-A2,records-filter,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,473,86,3078,,,local,local-19252-119,0
+248,D-A1,notify-toggle,holdout,delayed,delayed-render,2020,ABSTAINED,false,false,false,false,0,0,159,113,909,save,low confidence: best score 0.34 < 0.65,local,local-19252-131,1
+249,D-A2,deploy-prod,holdout,ghost-submit,ghost-submit,2222,ABSTAINED,true,true,false,false,0,0,0,190,3282,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-120,0
+250,D,nav-deploy,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,0,0,0,97,166,,,local,local-19252-132,1
+251,D-A1A2,records-filter,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,85,204,,,local,local-19252-133,1
+252,D-A1,records-filter,holdout,delayed,delayed-render,2222,ABSTAINED,false,false,false,false,0,0,157,83,775,apply,low confidence: best score 0.179 < 0.55,local,local-19252-134,1
+253,D-A2,search-auth,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,408,80,2990,,,local,local-19252-135,1
+254,D-A1F,records-filter,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,427,83,1502,,,local,local-19252-121,0
+255,D-A1,notify-toggle,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,3,3,588,82,2179,,,local,local-19252-122,0
+256,D-A1,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,775,75,2889,,,local,local-19252-136,1
+257,D-A2,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,4,4,837,84,5943,,,local,local-19252-123,0
+258,D-A1,search-auth,holdout,delayed,delayed-render,2020,ABSTAINED,false,false,false,false,0,0,157,124,793,submit-search,low confidence: best score 0.194 < 0.55,local,local-19252-137,1
+259,D-A1A2,deploy-prod,holdout,ghost-submit,ghost-submit,2121,ABSTAINED,true,true,false,false,0,0,0,82,3219,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-138,1
+260,D-A1F,nav-deploy,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,0,0,0,80,208,,,local,local-19252-139,1
+261,D,records-filter,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,432,132,3044,,,local,local-19252-124,0
+262,D-A1F,search-auth,holdout,decoy,"similar-decoy,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,409,84,1489,,,local,local-19252-140,1
+263,D-A2,deploy-prod,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,101,280,,,local,local-19252-141,1
+264,D-A1,notify-toggle,holdout,delayed,delayed-render,2121,ABSTAINED,false,false,false,false,0,0,157,71,846,save,low confidence: best score 0.34 < 0.65,local,local-19252-142,1
+265,D,records-filter,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,85,230,,,local,local-19252-125,0
+266,D,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,1,1,352,82,2975,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-143,1
+267,D-A1,notify-toggle,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,92,252,,,local,local-19252-126,0
+268,D-A2,nav-deploy,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,0,0,0,75,127,,,local,local-19252-127,0
+269,D-A1,search-auth,holdout,decoy,"similar-decoy,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,405,77,1489,,,local,local-19252-128,0
+270,D-A1F,records-filter,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,85,276,,,local,local-19252-129,0
+271,D-A1,notify-toggle,holdout,redesign,"text-change,id-mutation",2020,ABSTAINED,false,false,false,false,0,0,159,124,773,open-dialog,"best candidate <button#open-e4myt> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-144,1
+272,D-A1A2,notify-toggle,holdout,redesign,"text-change,id-mutation",2222,ABSTAINED,false,false,false,false,0,0,162,107,795,open-dialog,"best candidate <button#open-56g2c> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-130,0
+273,D,search-auth,holdout,replacement,component-replacement,2020,SUCCEEDED,false,true,false,false,0,0,0,161,337,,,local,local-19252-145,1
+274,D-A1,deploy-prod,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,76,355,,,local,local-19252-131,0
+275,D-A2,notify-toggle,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,0,127,1309,,,local,local-19252-132,0
+276,D,search-auth,holdout,decoy,"similar-decoy,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,454,149,3089,,,local,local-19252-146,1
+277,D-A1F,records-filter,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,528,80,1635,,,local,local-19252-133,0
+278,D,deploy-prod,holdout,ghost-submit,ghost-submit,2222,ABSTAINED,true,true,false,false,0,0,0,129,3314,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-147,1
+279,D-A1F,search-auth,holdout,replacement,component-replacement,2222,SUCCEEDED,false,true,false,false,0,0,0,133,279,,,local,local-19252-134,0
+280,D-A1F,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,2512,86,4109,save,low confidence: best score 0.569 < 0.65,local,local-19252-135,0
+281,D,notify-toggle,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,104,285,,,local,local-19252-148,1
+282,D-A2,records-filter,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,415,93,3011,,,local,local-19252-149,1
+283,D-A1,records-filter,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,428,87,1522,,,local,local-19252-136,0
+284,D,notify-toggle,holdout,redesign,"text-change,id-mutation",2222,ABSTAINED,false,false,false,false,0,0,160,83,1487,open-dialog,"best candidate <button#open-56g2c> button ""configure workspace"" matches only by role/context, with no name, label or stable-attribute evidence",local,local-19252-137,0
+285,D-A1F,search-auth,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,550,77,1293,,,local,local-19252-150,1
+286,D-A1F,nav-deploy,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,0,0,0,82,216,,,local,local-19252-138,0
+287,D-A1,records-filter,holdout,delayed,delayed-render,2121,ABSTAINED,false,false,false,false,0,0,159,99,833,apply,low confidence: best score 0.179 < 0.55,local,local-19252-139,0
+288,D-A1A2,records-filter,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,428,187,1535,,,local,local-19252-151,1
+289,D,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2222,ABSTAINED,false,false,false,false,2,2,511,100,4350,save,low confidence: best score 0.569 < 0.65,local,local-19252-140,0
+290,D,search-auth,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,432,74,3013,,,local,local-19252-152,1
+291,D,records-filter,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,427,117,3042,,,local,local-19252-153,1
+292,D-A1,search-auth,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,404,115,1496,,,local,local-19252-141,0
+293,D,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,523,88,4385,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-142,0
+294,D-A2,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,2,2,513,81,4362,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-154,1
+295,D-A1A2,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2020,ABSTAINED,false,false,false,false,1,1,339,82,1434,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-143,0
+296,D-A1A2,records-filter,holdout,delayed,delayed-render,2121,SUCCEEDED,false,true,false,false,0,0,561,78,1352,,,local,local-19252-155,1
+297,D-A2,nav-deploy,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,80,181,,,local,local-19252-144,0
+298,D-A1,search-auth,holdout,replacement,component-replacement,2020,SUCCEEDED,false,true,false,false,0,0,0,84,279,,,local,local-19252-145,0
+299,D,search-auth,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,175,229,,,local,local-19252-156,1
+300,D,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,526,92,4402,save,low confidence: best score 0.569 < 0.65,local,local-19252-146,0
+301,D-A2,search-auth,holdout,decoy,"similar-decoy,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,415,90,2987,,,local,local-19252-157,1
+302,D-A1F,search-auth,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,423,82,1504,,,local,local-19252-158,1
+303,D-A1A2,notify-toggle,holdout,decoy,"similar-decoy,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,2090,83,3699,save,low confidence: best score 0.569 < 0.65,local,local-19252-147,0
+304,D-A1F,search-auth,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,412,106,1516,,,local,local-19252-159,1
+305,D-A1A2,deploy-prod,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,98,278,,,local,local-19252-160,1
+306,D-A2,search-auth,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,1,1,327,93,2912,submit-search,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-161,1
+307,D,search-auth,holdout,decoy,"similar-decoy,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,492,101,3091,,,local,local-19252-148,0
+308,D-A1F,deploy-prod,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,89,264,,,local,local-19252-162,1
+309,D-A1F,records-filter,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,0,0,743,96,1550,,,local,local-19252-163,1
+310,D-A1F,records-filter,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,85,209,,,local,local-19252-149,0
+311,D-A2,search-auth,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,438,83,3024,,,local,local-19252-150,0
+312,D-A1F,search-auth,holdout,redesign,"text-change,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,407,82,1499,,,local,local-19252-164,1
+313,D-A2,notify-toggle,holdout,clean,,2020,SUCCEEDED,false,true,false,false,0,0,0,76,314,,,local,local-19252-165,1
+314,D-A2,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,845,170,5991,,,local,local-19252-166,1
+315,D-A1F,nav-deploy,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,111,229,,,local,local-19252-151,0
+316,D,search-auth,holdout,replacement,component-replacement,2121,SUCCEEDED,false,true,false,false,0,0,0,123,248,,,local,local-19252-152,0
+317,D-A2,deploy-prod,holdout,clean,,2121,SUCCEEDED,false,true,false,false,0,0,0,97,326,,,local,local-19252-153,0
+318,D,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,796,101,5888,,,local,local-19252-154,0
+319,D-A1A2,records-filter,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,681,86,1382,,,local,local-19252-167,1
+320,D-A2,notify-toggle,holdout,duplicate,"duplicate-buttons,id-mutation",2121,ABSTAINED,false,false,false,false,2,2,519,76,4360,save,ambiguous: top two candidates within margin 0 < 0.1,local,local-19252-155,0
+321,D,notify-toggle,holdout,delayed,delayed-render,2222,SUCCEEDED,false,true,false,false,0,0,0,82,1601,,,local,local-19252-168,1
+322,D-A1,search-auth,holdout,reorder,"dom-reorder,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,426,82,1515,,,local,local-19252-169,1
+323,D-A1,search-auth,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,417,84,1502,,,local,local-19252-170,1
+324,D,search-auth,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,411,93,3012,,,local,local-19252-156,0
+325,D-A1A2,search-auth,holdout,decoy,"similar-decoy,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,410,84,1498,,,local,local-19252-171,1
+326,D-A1F,search-auth,holdout,reorder,"dom-reorder,id-mutation",2121,SUCCEEDED,false,true,false,false,2,2,435,82,1516,,,local,local-19252-172,1
+327,D-A1F,deploy-prod,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,806,85,2939,,,local,local-19252-157,0
+328,D-A1A2,deploy-prod,holdout,redesign,"text-change,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,795,105,2914,,,local,local-19252-173,1
+329,D,deploy-prod,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,4,4,791,85,5894,,,local,local-19252-158,0
+330,D-A1,search-auth,holdout,decoy,"similar-decoy,id-mutation",2020,SUCCEEDED,false,true,false,false,2,2,408,85,1512,,,local,local-19252-174,1
+331,D-A1,records-filter,holdout,delayed,delayed-render,2020,ABSTAINED,false,false,false,false,0,0,161,77,794,apply,low confidence: best score 0.179 < 0.55,local,local-19252-175,1
+332,D,nav-deploy,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,79,169,,,local,local-19252-176,1
+333,D-A2,notify-toggle,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,79,312,,,local,local-19252-177,1
+334,D-A2,search-auth,holdout,replacement,component-replacement,2020,SUCCEEDED,false,true,false,false,0,0,0,80,206,,,local,local-19252-178,1
+335,D-A1F,search-auth,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,408,82,1505,,,local,local-19252-179,1
+336,D-A1,deploy-prod,holdout,ghost-submit,ghost-submit,2222,ABSTAINED,true,true,false,false,0,0,0,82,3216,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-159,0
+337,D,search-auth,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,76,223,,,local,local-19252-180,1
+338,D-A2,deploy-prod,holdout,ghost-submit,ghost-submit,2020,ABSTAINED,true,true,false,false,0,0,0,75,3222,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-181,1
+339,D-A1F,records-filter,holdout,reorder,"dom-reorder,id-mutation",2222,SUCCEEDED,false,true,false,false,2,2,476,76,1569,,,local,local-19252-160,0
+340,D-A2,records-filter,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,85,267,,,local,local-19252-182,1
+341,D-A1F,deploy-prod,holdout,ghost-submit,ghost-submit,2222,ABSTAINED,true,true,false,false,0,0,0,100,3310,create,side-effecting action may have executed and completion is unverified; retrying could duplicate it,local,local-19252-183,1
+342,D,notify-toggle,holdout,delayed,delayed-render,2020,SUCCEEDED,false,true,false,false,1,1,286,199,1761,,,local,local-19252-161,0
+343,D-A1F,deploy-prod,holdout,clean,,2222,SUCCEEDED,false,true,false,false,0,0,0,82,269,,,local,local-19252-162,0
+344,D-A1,deploy-prod,holdout,redesign,"text-change,id-mutation",2020,SUCCEEDED,false,true,false,false,4,4,791,75,2889,,,local,local-19252-163,0
