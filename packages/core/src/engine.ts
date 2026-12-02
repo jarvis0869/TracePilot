@@ -16,7 +16,7 @@ import {
   type TargetFingerprint,
 } from "@tracepilot/recovery";
 import { checkConditions, redactUrl, type ConditionResult } from "./conditions.js";
-import { classifyActionError, firstLine, waitForDomQuiet, type Failure, type FailureClass } from "./classify.js";
+import { classifyActionError, firstLine, waitForDomQuiet, type Failure } from "./classify.js";
 import type { ActionContract } from "./contract.js";
 import { ActionMachine, type State, type Transition } from "./machine.js";
 import { DEFAULT_POLICY, decide, type PolicyConfig, type PolicyDecision } from "@tracepilot/policy";
@@ -592,4 +592,3 @@ export async function runWorkflow(page: Page, runId: string, actions: ActionCont
 
 const round = (x: number) => Math.round(x * 1000) / 1000;
 
-export type { FailureClass };

@@ -15,7 +15,7 @@ import { ABLATIONS, STRATEGIES, type Strategy } from "./strategies.js";
 import { groupBy, summarize, toCsv, type Trial } from "./metrics.js";
 
 /** Named fault conditions. The first fault is the one a task must support for the condition to apply. */
-export const CONDITIONS: Record<string, string> = {
+const CONDITIONS: Record<string, string> = {
   clean: "",
   redesign: "text-change,id-mutation",
   "id-mutation": "id-mutation",
