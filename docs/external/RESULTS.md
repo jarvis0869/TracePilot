@@ -1,0 +1,123 @@
+# External validation: results
+
+Status: P0 complete. P1 (Similo part) complete. P1 (LLM agent), P2 (threshold sweep), P3 (Steel) and the dashboard integration are not done. Every number below comes from `results/external/*/trials.jsonl`. The design, predictions and all post-hoc changes are in [PREREGISTRATION.md](PREREGISTRATION.md).
+
+## Question
+
+Does TracePilot's reliability carry over from its own fixture site (TraceBench) to environments that its authors did not build?
+
+## What kind of evidence this is
+
+- **Environment:** BreakingWeb (commit `2de1598`, Apache-2.0), unmodified server, tasks and evaluator.
+- **Mode:** scripted action replay. A fixed action sequence replaces the LLM agent. This is **not** an official BreakingWeb agent evaluation. Do not compare these numbers with published agent scores.
+- **P0-A** uses BreakingWeb's own intervention variants: third-party faults.
+- **P0-B** adds TraceBench-style DOM faults in the browser: a **modified benchmark**, with our faults on their tasks and their evaluator.
+- **Provider:** local Chromium only. Nothing here ran on Steel.
+
+## Strategies
+
+| ID | Strategy |
+|---|---|
+| B | Strong Playwright: role and label locators (scoped to the row or form where role and name alone are ambiguous), auto-waiting, web-first assertions, one attempt |
+| B-retry | B, plus a blind retry of the whole write (at most 2) when the assertion or the re-read fails |
+| D | TracePilot, frozen runtime from `main` |
+| D+ | TracePilot plus the experimental verified-absence retry (`packages/core/src/verified-retry.ts`): retry only when a fresh server read positively shows the old state |
+| S | Similo-healed Playwright: the recorded locator gets a 1 s budget, then Similo picks a candidate. Clean-room port of the published algorithm (`benchmarks/external/similo.ts`) |
+
+All strategies use the same actions, time budgets and checks. "Confirmed" means that the strategy reported success and BreakingWeb's evaluator agrees.
+
+## P0-A: BreakingWeb's own faults (240 trials, corrected contracts, commit `5eb5770`)
+
+Six tasks from four environments. Faults: `silent_fail` (fake 200, nothing saved), `error_then_success` (503, nothing saved), `misleading_success`. 5 repetitions per cell, 30 trials per cell.
+
+| Condition | B | B-retry | D | D+ |
+|---|---|---|---|---|
+| clean, confirmed | 30/30 | 30/30 | 30/30 | 30/30 |
+| intervention, confirmed | 0/30 [0, 11] | 30/30 [89, 100] | 0/30 [0, 11] | 30/30 [89, 100] |
+| intervention, abstained | 0 | 0 | 25 | 0 |
+| intervention, median ms | 3338 | 6681 | 3454 | 4346 |
+| silent failures (all conditions) | 0 | 0 | 0 | 0 |
+| duplicate records (all conditions) | 0 | 0 | 0 | 0 |
+
+Brackets show Wilson 95% intervals.
+
+Findings:
+
+- All pre-registered predictions held.
+- In BreakingWeb, all three fault types leave the write uncommitted (verified in its middleware code). A blind retry is therefore always correct there, and frozen TracePilot's conservative policy gives no benefit: it abstains in 25/30 trials where a retry would have worked.
+- D+ matches blind retry (30/30, the same number of writes per task) and has a lower median latency. The latency difference comes from the explicit "absent" check, which ends the wait early. B-retry could adopt the same check, so this is not an advantage of TracePilot as such.
+- BreakingWeb gives no evidence that TracePilot's side-effect policy is better than a blind retry. Its value appears only when a write can commit and still report an error. TraceBench has that case (ghost-submit); BreakingWeb's network faults do not.
+- On `reddit_switch_dark_mode`, the fake 200 made the page show "Settings updated". The UI-level postcondition accepted it; only the authoritative re-read caught the failure. UI postconditions cannot detect `silent_fail`.
+
+An earlier P0-A run (`breakingweb-p0a`, commit `3ed0e6f`) had a contract bug: three recorded locators did not exist, and frozen TracePilot completed those steps through semantic recovery. The outcome pattern was the same. Both runs are published.
+
+## P0-B: TraceBench DOM faults on BreakingWeb tasks (162 trials, commit `d46206b`, modified benchmark)
+
+Same six tasks. `redesign`: all IDs change and the target controls get new labels. `decoy`: IDs change and a non-functional clone of one target control appears at the top of the page. An oracle that knows the changes completes all 12 task/fault pairs, so every failure below is a failure of the strategy, not of the fault. 3 repetitions, 18 trials per cell.
+
+| Condition | B | S (Similo) | D (TracePilot) |
+|---|---|---|---|
+| clean, confirmed | 18/18 | 18/18 | 18/18 |
+| redesign, confirmed | 0/18 [0, 18] | **18/18** [82, 100] | 12/18 [44, 84] |
+| redesign, abstained | 0 | 0 | 3 |
+| redesign, median ms | 8206 | 2464 | 3293 |
+| decoy, confirmed | 6/18 [16, 56] | 18/18 [82, 100] | 18/18 [82, 100] |
+| decoy, median ms | 235 | 1479 | 1991 |
+| decoy clicks (incorrect actions) | 0 | 0 | 0 |
+
+Findings:
+
+- **Negative result for TracePilot:** Similo completed all redesign trials and TracePilot completed 12 of 18. Similo was also faster in both fault conditions.
+- TracePilot's 6 redesign failures have two causes. Both are design limits, not bugs:
+  - `rh_deposit_funds` (3 abstentions): the renamed "Deposit funds" button and the existing "Deposit" tab are lexically almost tied (margin 0.029 < 0.10). Similo separates them with XPath and on-screen position, which TracePilot weights very little (structure weight 0.05).
+  - `booking_add_payment` (3 failures): the redesign changes all six controls the task touches. TracePilot's per-run safety cap allows 5 recoveries, so it refused the sixth. The cap is configurable. It was not raised after these results, because that would be tuning on the evaluation data.
+- The decoy risk did not materialize. No strategy clicked a decoy. Strong Playwright avoided decoys through strict-mode errors (12 failures) or through scoped locators (6 successes). Similo and TracePilot both chose the original control every time.
+- B's 6 decoy completions are the two tasks where its locator is scoped to a row (Gmail article, Booking phone row).
+- Three Reddit decoy trials of B *reported* failure (strict-mode violation) but passed BreakingWeb's evaluator, because Reddit saves the theme when the dropdown changes. They count as verified, not confirmed.
+
+## Pre-registered predictions: outcome
+
+| Prediction | Result |
+|---|---|
+| P0-A: clean, all complete | held |
+| P0-A: intervention, B and D complete none, no silent failures | held |
+| P0-A: B-retry and D+ complete all, no duplicates | held |
+| P0-A: D+ slower than B-retry | **did not hold** (corrected run: D+ faster, for the reason above) |
+| P0-B: redesign, B completes none | held |
+| P0-B: redesign, S completes more than D | held |
+| P0-B: redesign, D abstains on targets with no shared words ("Edit" to "Change") | **did not hold** (TracePilot completed the "Edit" to "Change" task in 3/3 trials; the trial records do not store which features decided it. The abstentions came from a lexical tie in another task.) |
+| P0-B: decoy, S may click a decoy | **did not hold** (0 decoy clicks) |
+
+## Bugs found during this work
+
+| Bug | Effect | Fixed in |
+|---|---|---|
+| Strings passed to `locator.evaluate` are not called | The engine's select-by-label verification never ran (no published result changed); Similo capture stored nothing, which voided the first P0-B run | `d46206b`, with tests that fail on the old code |
+| Three recorded locators in a task contract did not exist | TracePilot recovered them silently; recovery counts inflated | amendment 2 |
+| BreakingWeb backend memory grows about 10 MB per session | Killed by the kernel after about 600 sessions; that P0-B run was discarded | restart before each run (REPRODUCE.md) |
+
+## Comparison with related systems
+
+| | TracePilot | Similo | Healenium | Stagehand | WAREX |
+|---|---|---|---|---|---|
+| Purpose | Action reliability runtime | Locate an element after a page change | Self-healing for Selenium tests | LLM browser actions (`act`, `observe`, `extract`) | Reliability evaluation of web agents |
+| Uses an LLM | No | No | No (described as ML-based) | Yes | Evaluates LLM agents |
+| Abstains when ambiguous | Yes (threshold, margin) | No (always the best score) | Not documented | Not documented | n/a |
+| Verifies the outcome of an action | Yes (postconditions) | No | Not documented | Not documented | n/a |
+| Side-effect policy for writes | Yes | No | No | Not documented | n/a |
+| Measured here | P0-A, P0-B | P0-B (port) | No | No | No (no public code found) |
+
+Sources: the projects' repositories and the WAREX paper (arXiv 2510.03285). Similo was ported from the reference code, because the repository has no license and its harness is tied to its own dataset. Healenium needs Selenium, a proxy and Postgres; it was not integrated. Stagehand and an LLM agent with and without TracePilot are planned for P1.
+
+## Threats to validity
+
+- Six tasks, chosen by a pre-registered rule, but still six. The intervals are wide.
+- Scripted replay removes the agent's own reasoning. An LLM agent may recover from the same faults without help.
+- The P0-B faults and labels were chosen by TracePilot's authors. They were written before any P0-B trial, but they are still ours.
+- The Similo port may differ from the original in details such as visibility, scrolling and rounding. Its unit tests check the documented properties, not equality with the Java output.
+- All runs were local. Steel-backed runs may differ in latency, not in correctness, because the faults act in the page and on the BreakingWeb server.
+- BreakingWeb's health fingerprint changed after a backend restart (`dd85e8eae672` to `2fa0d3a59f5a`) with the same git commit. Both are recorded in `env.json`.
+
+## Reproduce
+
+See [REPRODUCE.md](REPRODUCE.md).

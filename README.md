@@ -247,6 +247,14 @@ The ablation grid adds 12 network-interruption trials. TracePilot abstains in al
 
 Seeds fix the faults, but they do not fix wall-clock timing. In the delayed-rendering condition, the Save button appears up to 1.5 s after the dialog opens. The runtime waits 1 s for the preferred locator, then for 250 ms with no DOM changes. In an earlier run of the standard profile (commit `ece924f`), D confirmed 15/15 delayed-rendering trials, including `settings / delayed / seed 303`. In the published run, the button appeared after these waits and the runtime abstained. This was a safe abstention, not a wrong action. A longer wait prevents it, but adds about 1 s to every real selector failure.
 
+## External validation (branch `experimental/external-validation`)
+
+TracePilot was also tested on BreakingWeb, a third-party benchmark, with scripted action replay and BreakingWeb's own evaluator. Full method, predictions and results: [docs/external/RESULTS.md](docs/external/RESULTS.md).
+
+- BreakingWeb's own write faults (240 trials): frozen TracePilot completes 0/30 faulted trials (25 abstentions). A blind retry completes 30/30, because every BreakingWeb write fault leaves the write uncommitted. TracePilot with the experimental verified-absence retry also completes 30/30, with no duplicates.
+- TraceBench DOM faults on BreakingWeb tasks (162 trials, modified benchmark): under redesign, Similo completes 18/18, TracePilot 12/18 and strong Playwright 0/18. Under decoys, Similo and TracePilot complete 18/18. No strategy clicked a decoy.
+- These are negative or neutral results for TracePilot. They are reported as measured.
+
 ## Installation
 
 Requirements: Node.js 20 or later, pnpm 10, and Chrome or Chromium.
