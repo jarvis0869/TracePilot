@@ -132,9 +132,9 @@ async function extract(page: Page, mark?: string): Promise<{ raw: Raw[]; attrs: 
 
 /** Capture the Similo attributes of the element a locator points to (done once on the clean page). */
 export async function captureSimilo(page: Page, loc: Locator): Promise<SimiloAttrs | null> {
-  await loc.first().evaluate("el => el.setAttribute('data-similo-target', '1')");
+  await loc.first().evaluate((el) => el.setAttribute("data-similo-target", "1"));
   const { raw, attrs } = await extract(page, "data-similo-target");
-  await loc.first().evaluate("el => el.removeAttribute('data-similo-target')").catch(() => undefined);
+  await loc.first().evaluate((el) => el.removeAttribute("data-similo-target")).catch(() => undefined);
   const k = raw.findIndex((r) => r.marked);
   return k >= 0 ? attrs[k]! : null;
 }

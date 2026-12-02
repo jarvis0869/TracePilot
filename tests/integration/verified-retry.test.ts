@@ -81,3 +81,28 @@ describe("verified-absence retry (experimental)", () => {
     expect(server.commits).toBe(0);
   });
 });
+
+describe("engine regression: select verified by visible label", () => {
+  it("accepts a select action whose value is an option label different from its value", async () => {
+    const s = await provider.acquire();
+    await s.page.setContent(`<label for="c">Card type</label><select id="c"><option value="vi">Visa</option><option value="ds">Discover</option></select>`);
+    const { runWorkflow } = await import("@tracepilot/core");
+    const res = await runWorkflow(s.page, "sel", parseWorkflow([{ id: "pick", type: "select", description: "pick", locator: "#c", target: { role: "combobox", label: "Card type" }, value: "Discover", risk: "idempotent" }]));
+    await s.release();
+    expect(res.outcome).toBe("SUCCEEDED");
+  });
+});
+
+describe("Similo port: capture", () => {
+  it("captures the attributes of the located element", async () => {
+    const s = await provider.acquire();
+    await s.page.setContent(`<main><button id="b" class="btn">Save settings</button><button>Cancel</button></main>`);
+    const { captureSimilo, similoLocate } = await import("../../benchmarks/external/similo.js");
+    const a = await captureSimilo(s.page, s.page.locator("#b"));
+    expect(a).toMatchObject({ tag: "button", id: "b", visible_text: "save settings", is_button: "yes" });
+    await s.page.evaluate(() => { const b = document.getElementById("b")!; b.id = "b-r2"; });
+    const hit = await similoLocate(s.page, a!);
+    expect(await hit!.locator.textContent()).toBe("Save settings");
+    await s.release();
+  });
+});
