@@ -5,3 +5,6 @@ node_modules
 dist
 results/.lock
 results-ci
+.env.local
+.env.*
+!.env.example
