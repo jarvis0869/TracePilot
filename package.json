@@ -28,7 +28,9 @@
     "benchmark:confirm-c1": "tsx benchmarks/tracebench/run.ts confirm-c1",
     "calibrate:collect": "tsx benchmarks/calibration/sweep.ts collect --split",
     "calibrate:report": "tsx benchmarks/calibration/sweep.ts report",
-    "llm:compare": "tsx benchmarks/llm-agent/run.ts"
+    "llm:compare": "tsx benchmarks/llm-agent/run.ts",
+    "external:summary": "tsx benchmarks/analysis/external-summary.ts",
+    "adaptive:decision": "tsx benchmarks/analysis/adaptive.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

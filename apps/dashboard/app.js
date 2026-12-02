@@ -29,6 +29,7 @@ async function route() {
     if (tab === "demo") await renderDemo();
     else if (tab === "run") await renderRun(arg);
     else if (tab === "bench") await renderBench(arg);
+    else if (tab === "external") await renderExternal(arg);
     else await renderOverview();
   } catch (e) {
     $view.innerHTML = `<div class="card"><span class="status s-critical">error</span> ${esc(e.message)}</div>`;
@@ -304,4 +305,57 @@ async function renderBench(which) {
   <div class="card" style="margin-top:14px"><h2>By fault condition</h2>${conditionMatrix(prof)}</div>
   <div class="card" style="margin-top:14px"><h2>Latency distribution</h2>${latencyStrip(prof)}</div>
   <div class="card" style="margin-top:14px"><h2>Trial inspection</h2>${failedTrials(prof)}</div>`;
+}
+
+// -------------------------------------------------------------- external ---
+const DECISION_CLASS = { adopted: "s-good", rejected: "s-critical", exploratory: "s-warning", pending: "s-SKIPPED", "not built": "s-SKIPPED" };
+const pctCell = (c) => (c && c.n ? `${c.k}/${c.n}<br><span class="muted">${c.lo === null ? "" : `[${Math.round(100 * c.lo)}, ${Math.round(100 * c.hi)}]`}</span>` : "");
+const harm = (c) => [c.wrong && `${c.wrong} wrong`, c.duplicate && `${c.duplicate} dup`, c.silent && `${c.silent} silent`].filter(Boolean).join(" · ");
+
+/** One horizontal bar per strategy: verified completion on faulted trials. Single series, so no legend; harm is printed as text. */
+function faultedBars(e) {
+  const W = 560, L = 110, rowH = 22, H = e.strategies.length * rowH + 22;
+  const x = (p) => L + (W - L - 150) * p;
+  let out = "";
+  e.strategies.forEach((s, i) => {
+    const c = e.faulted[s], y = 4 + i * rowH, p = c.n ? c.k / c.n : 0;
+    out += `<text x="0" y="${y + 13}" class="ink mono">${esc(s)}</text>`;
+    out += `<rect x="${L}" y="${y + 3}" width="${Math.max(2, x(p) - L)}" height="12" rx="2" fill="var(--s1)"><title>${esc(s)}: ${c.k}/${c.n} verified on faulted trials; P50 ${c.p50} ms, P95 ${c.p95} ms</title></rect>`;
+    out += `<text x="${x(p) + 6}" y="${y + 13}" class="mono">${c.k}/${c.n}</text>`;
+    const h = harm(c);
+    if (h) out += `<text x="${W - 140}" y="${y + 13}" class="mono" style="fill:var(--critical)">✕ ${esc(h)}</text>`;
+  });
+  out += `<line x1="${L}" x2="${x(1)}" y1="${H - 14}" y2="${H - 14}" stroke="var(--axis)"/><text x="${L}" y="${H - 2}">0%</text><text x="${x(1)}" y="${H - 2}" text-anchor="end">100%</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" role="img" aria-label="Verified completion on faulted trials by strategy">${out}</svg>`;
+}
+
+function experimentCard(e) {
+  const head = `<tr><th>Condition</th>${e.strategies.map((s) => `<th class="num">${esc(s)}</th>`).join("")}</tr>`;
+  const rows = e.conditions.map((c) => `<tr><td class="mono">${esc(c)}</td>${e.strategies.map((s) => { const x = e.cells[s][c]; const h = harm(x); return `<td class="num">${pctCell(x)}${h ? `<br><span class="status s-critical">${esc(h)}</span>` : ""}</td>`; }).join("")}</tr>`).join("");
+  const tot = `<tr><td><b>faulted total</b></td>${e.strategies.map((s) => `<td class="num"><b>${pctCell(e.faulted[s])}</b></td>`).join("")}</tr>`;
+  const lat = `<tr><td class="muted">P50 / P95 ms (faulted)</td>${e.strategies.map((s) => `<td class="num muted">${e.faulted[s].p50} / ${e.faulted[s].p95}</td>`).join("")}</tr>`;
+  return `<div class="card" style="margin-top:14px" id="exp-${esc(e.id)}"><h2>${esc(e.title)}</h2>
+  <p class="sub">${esc(e.kind)} · pre-registration ${esc(e.prereg)} · commit <code>${esc(e.commit)}</code> · ${e.trials} trials · verified completion with Wilson 95% intervals</p>
+  ${faultedBars(e)}<div style="overflow-x:auto"><table>${head}${rows}${tot}${lat}</table></div></div>`;
+}
+
+function calibrationCard(c) {
+  if (!c) return "";
+  const ss = [...new Set(c.dev.map((x) => x.s))], ms = [...new Set(c.dev.map((x) => x.m))];
+  const grid = (g, label) => `<h3>${label}</h3><table class="heat"><tr><th>minMargin \\ minScore</th>${ss.map((s) => `<th class="num">${s.toFixed(2)}</th>`).join("")}</tr>${ms
+    .map((m) => `<tr><td class="mono">${m.toFixed(3)}</td>${ss.map((s) => { const x = g.find((y) => y.s === s && y.m === m); const isDef = s === c.default.s && m === c.default.m; return `<td class="cell" title="${x.completed}/${x.n} verified, ${x.incorrect} incorrect, ${x.silent} silent">${isDef ? "<b>" : ""}${x.completed}${isDef ? "*</b>" : ""}${x.incorrect ? `<span class="status s-critical">${x.incorrect}</span>` : ""}</td>`; }).join("")}</tr>`)
+    .join("")}</table>`;
+  return `<div class="card" style="margin-top:14px"><h2>Threshold calibration sweep</h2><p class="sub">Verified completions at each grid point, replayed exactly from one permissive run per trial. * marks the default (0.55, 0.10), kept by the pre-registered rule. No grid point produced an incorrect action or a silent failure. The sweep did not include duplicate buttons, where the margin is known to matter.</p>
+  <div class="grid g2"><div>${grid(c.dev, `dev split (${c.dev[0].n} trials), used for selection`)}</div><div>${c.holdout.length ? grid(c.holdout, `holdout split (${c.holdout[0].n} trials), evaluation only`) : ""}</div></div></div>`;
+}
+
+async function renderExternal() {
+  const x = await api("/api/external");
+  const ledger = `<table><thead><tr><th>Feature</th><th>Status</th><th>Evidence</th></tr></thead><tbody>${x.decisions.map((d) => `<tr><td>${esc(d.feature)}</td><td><span class="status ${DECISION_CLASS[d.status] || ""}">${esc(d.status)}</span></td><td class="muted">${esc(d.evidence)}</td></tr>`).join("")}</tbody></table>`;
+  const nav = x.experiments.map((e) => `<a href="#external" onclick="document.getElementById('exp-${esc(e.id)}').scrollIntoView();return false">${esc(e.id.toUpperCase())}</a>`).join(" · ");
+  $view.innerHTML = `<h1>External validation</h1><p class="sub">Every cell is recomputed from published <code>trials.jsonl</code> files (${x.experiments.reduce((s, e) => s + e.trials, 0)} trials). BreakingWeb DOM-fault sets are a modified benchmark. Strategies: B Playwright locators, S Similo (clean-room port), D TracePilot; suffixes are experimental options. "Wrong" means a click on a decoy, a swapped partner or another row's control, or a wrong-row change found by the evaluator.</p>
+  <div class="card"><h2>Decision ledger</h2>${ledger}</div>
+  <p class="muted" style="margin-top:14px">Jump to: ${nav}</p>
+  ${x.experiments.map(experimentCard).join("")}
+  ${calibrationCard(x.calibration)}`;
 }

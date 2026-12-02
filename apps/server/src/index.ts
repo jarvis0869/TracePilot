@@ -98,6 +98,15 @@ app.get("/api/bench", async () => {
   return out;
 });
 
+// External validation: summary rebuilt from published trial files (benchmarks/analysis/external-summary.ts).
+app.get("/api/external", async (_req, reply) => {
+  try {
+    return JSON.parse(readFileSync("results/external/summary.json", "utf8"));
+  } catch {
+    return reply.code(404).send({ error: "results/external/summary.json missing; run pnpm external:summary" });
+  }
+});
+
 app.get<{ Params: { profile: string; file: string } }>("/results/:profile/:file", async (req, reply) => {
   const { profile, file } = req.params;
   if (!PROFILES.includes(profile) || !DOWNLOADS.has(file)) return reply.code(404).send();

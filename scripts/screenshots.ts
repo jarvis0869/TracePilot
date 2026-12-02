@@ -58,6 +58,14 @@ await page.getByRole("heading", { name: /Ablation/ }).waitFor();
 await page.getByRole("heading", { name: /Ablation/ }).locator("..").screenshot({ path: "docs/images/bench-ablation.png" });
 console.log("  docs/images/bench-*.png");
 
+// 4. External validation
+await page.goto(`${BASE}/#external`);
+await page.getByRole("heading", { name: "Decision ledger" }).waitFor();
+await page.getByRole("heading", { name: "Decision ledger" }).locator("..").screenshot({ path: "docs/images/external-ledger.png" });
+await page.locator("#exp-e2").screenshot({ path: "docs/images/external-e2.png" });
+await page.locator("#exp-k1").screenshot({ path: "docs/images/external-k1.png" });
+console.log("  docs/images/external-*.png");
+
 await browser.close();
 if (errors.length) {
   console.error("Dashboard errors:\n" + errors.join("\n"));
