@@ -1,0 +1,555 @@
+{
+  "gmail_star_email": {
+    "similo": {
+      "star": {
+        "tag": "button",
+        "class": "gmail-email-row__star",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/main[1]/section[1]/article[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/div[1]/main[1]/section[1]/article[1]/button[1]",
+        "is_button": "yes",
+        "location": "268,125",
+        "x": "268",
+        "y": "125",
+        "w": "28",
+        "h": "20",
+        "area": "560",
+        "shape": "140",
+        "neighbor_text": "compose inbox0 starred0 primarypromotionsupdatesall mailmark all read mail primary promotions alice chenunread nina garciaunread"
+      }
+    },
+    "tracepilot": {
+      "star": {
+        "tag": "button",
+        "role": "button",
+        "name": "Star Project Update — Q1 Milestones",
+        "type": "button",
+        "container": "Email results",
+        "containerRole": "region",
+        "depth": 9
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "gmail_compose_new": {
+    "similo": {
+      "compose": {
+        "tag": "button",
+        "class": "wab-button wab-button--primary gmail-compose-trigger",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/nav[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/nav[1]/button[1]",
+        "is_button": "yes",
+        "location": "12,80",
+        "x": "12",
+        "y": "80",
+        "w": "232",
+        "h": "48",
+        "area": "11136",
+        "shape": "483",
+        "visible_text": "compose",
+        "neighbor_text": "gmail ⌕search inbox0 inbox primarypromotionsupdatesall mailmark all read mail primary"
+      },
+      "to": {
+        "tag": "input",
+        "class": "wab-input",
+        "id": "compose-to",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/main[1]/form[1]/div[1]/div[1]/label[1]/input[1]",
+        "idxpath": "//*[@id='compose-to']",
+        "is_button": "no",
+        "location": "289,141",
+        "x": "289",
+        "y": "141",
+        "w": "958",
+        "h": "30",
+        "area": "28740",
+        "shape": "3193",
+        "visible_text": "name@example.com, teammate@example.com"
+      },
+      "subject": {
+        "tag": "input",
+        "class": "wab-input",
+        "id": "compose-subject",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/main[1]/form[1]/div[1]/label[1]/input[1]",
+        "idxpath": "//*[@id='compose-subject']",
+        "is_button": "no",
+        "location": "289,198",
+        "x": "289",
+        "y": "198",
+        "w": "958",
+        "h": "30",
+        "area": "28740",
+        "shape": "3193",
+        "visible_text": "subject line"
+      },
+      "body": {
+        "tag": "textarea",
+        "class": "wab-textarea",
+        "id": "compose-body",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/main[1]/form[1]/div[1]/label[2]/textarea[1]",
+        "idxpath": "//*[@id='compose-body']",
+        "is_button": "no",
+        "location": "289,255",
+        "x": "289",
+        "y": "255",
+        "w": "958",
+        "h": "174",
+        "area": "166692",
+        "shape": "550",
+        "visible_text": "write your message"
+      },
+      "send": {
+        "tag": "button",
+        "class": "wab-button wab-button--primary",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/main[1]/form[1]/footer[1]/button[2]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/div[1]/main[1]/form[1]/footer[1]/button[2]",
+        "is_button": "yes",
+        "location": "372,521",
+        "x": "372",
+        "y": "521",
+        "w": "77",
+        "h": "41",
+        "area": "3157",
+        "shape": "187",
+        "visible_text": "send",
+        "neighbor_text": "budget.xlsx, meeting-notes.pdf mock attachments use comma-separated filenames. cancel"
+      }
+    },
+    "tracepilot": {
+      "compose": {
+        "tag": "button",
+        "role": "button",
+        "name": "Compose a new message",
+        "text": "Compose",
+        "type": "button",
+        "container": "Gmail navigation",
+        "containerRole": "navigation",
+        "nearbyText": "Compose",
+        "depth": 6
+      },
+      "to": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Recipients",
+        "label": "To",
+        "id": "Compose-to",
+        "container": "Compose",
+        "containerRole": "form",
+        "nearbyText": "To",
+        "depth": 11
+      },
+      "subject": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Email subject",
+        "label": "Subject",
+        "id": "Compose-subject",
+        "container": "Compose",
+        "containerRole": "form",
+        "nearbyText": "Subject",
+        "depth": 10
+      },
+      "body": {
+        "tag": "textarea",
+        "role": "textbox",
+        "name": "Email body",
+        "label": "Message",
+        "id": "Compose-body",
+        "container": "Compose",
+        "containerRole": "form",
+        "nearbyText": "Message",
+        "depth": 10
+      },
+      "send": {
+        "tag": "button",
+        "role": "button",
+        "name": "Send",
+        "text": "Send",
+        "type": "submit",
+        "container": "Compose",
+        "containerRole": "form",
+        "nearbyText": "Cancel",
+        "depth": 9
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "reddit_switch_dark_mode": {
+    "similo": {
+      "theme": {
+        "tag": "select",
+        "id": "theme-select",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/section[2]/div[1]/select[1]",
+        "idxpath": "//*[@id='theme-select']",
+        "is_button": "no",
+        "location": "243,404",
+        "x": "243",
+        "y": "404",
+        "w": "200",
+        "h": "36",
+        "area": "7200",
+        "shape": "555",
+        "visible_text": "lightdark",
+        "neighbor_text": "display themelightdark theme compact view on"
+      },
+      "save": {
+        "tag": "button",
+        "class": "settings-save-button",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/section[6]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/div[1]/div[1]/section[6]/button[1]",
+        "is_button": "yes",
+        "location": "243,1398",
+        "x": "243",
+        "y": "1398",
+        "w": "138",
+        "h": "26",
+        "area": "3588",
+        "shape": "530",
+        "visible_text": "save all settings"
+      }
+    },
+    "tracepilot": {
+      "theme": {
+        "tag": "select",
+        "role": "combobox",
+        "name": "Theme",
+        "text": "Light Dark",
+        "label": "Theme",
+        "id": "theme-select",
+        "container": "Display settings",
+        "containerRole": "region",
+        "nearbyText": "Theme",
+        "depth": 9
+      },
+      "save": {
+        "tag": "button",
+        "role": "button",
+        "name": "Save all settings",
+        "text": "Save all settings",
+        "type": "button",
+        "container": "Save settings",
+        "containerRole": "region",
+        "nearbyText": "Save all settings",
+        "depth": 8
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "booking_change_phone": {
+    "similo": {
+      "edit": {
+        "tag": "button",
+        "class": "bk-btn bk-btn--ghost bk-btn--sm",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/button[1]",
+        "is_button": "yes",
+        "location": "738,456",
+        "x": "738",
+        "y": "456",
+        "w": "48",
+        "h": "32",
+        "area": "1536",
+        "shape": "150",
+        "visible_text": "edit",
+        "neighbor_text": "emailjordan.parker@email.comedit edit phone+1-217-555-0142edit nationalityunited statesedit"
+      },
+      "phone": {
+        "tag": "input",
+        "class": "bk-input",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/input[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/input[1]",
+        "is_button": "no",
+        "location": "121,473",
+        "x": "121",
+        "y": "473",
+        "w": "300",
+        "h": "43",
+        "area": "12900",
+        "shape": "697",
+        "visible_text": "+1-217-555-0142",
+        "neighbor_text": "emailjordan.parker@email.comedit emailjordan.parker@email.com jordan.parker@email.com phonesavecancel phone savecancel save nationalityunited statesedit states nationality united"
+      },
+      "save": {
+        "tag": "button",
+        "class": "bk-btn bk-btn--primary bk-btn--sm",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[2]/div[1]/div[1]/div[1]/div[3]/div[1]/div[1]/button[1]",
+        "is_button": "yes",
+        "location": "429,479",
+        "x": "429",
+        "y": "479",
+        "w": "55",
+        "h": "32",
+        "area": "1760",
+        "shape": "171",
+        "visible_text": "save",
+        "neighbor_text": "emailjordan.parker@email.comedit phonesavecancel phone savecancel +1-312-555-0199 cancel nationalityunited statesedit"
+      }
+    },
+    "tracepilot": {
+      "edit": {
+        "tag": "button",
+        "role": "button",
+        "name": "Edit",
+        "text": "Edit",
+        "container": "Jordan Parker",
+        "containerRole": "main",
+        "nearbyText": "Phone+1-217-555-0142",
+        "depth": 11
+      },
+      "phone": {
+        "tag": "input",
+        "role": "textbox",
+        "type": "tel",
+        "container": "Jordan Parker",
+        "containerRole": "main",
+        "depth": 13
+      },
+      "save": {
+        "tag": "button",
+        "role": "button",
+        "name": "Save",
+        "text": "Save",
+        "container": "Jordan Parker",
+        "containerRole": "main",
+        "depth": 13
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "booking_add_payment": {
+    "similo": {
+      "add": {
+        "tag": "button",
+        "class": "bk-btn bk-btn--secondary bk-btn--sm",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[5]/div[1]/div[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[5]/div[1]/div[1]/button[1]",
+        "is_button": "yes",
+        "location": "911,922",
+        "x": "911",
+        "y": "922",
+        "w": "83",
+        "h": "34",
+        "area": "2822",
+        "shape": "244",
+        "visible_text": "add new",
+        "neighbor_text": "payment methodsadd new remove"
+      },
+      "type": {
+        "tag": "select",
+        "class": "bk-select",
+        "id": "pm-card-type",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[5]/div[1]/div[2]/div[1]/div[1]/select[1]",
+        "idxpath": "//*[@id='pm-card-type']",
+        "is_button": "no",
+        "location": "302,1011",
+        "x": "302",
+        "y": "1011",
+        "w": "332",
+        "h": "41",
+        "area": "13612",
+        "shape": "809",
+        "visible_text": "visamastercardamerican expressdiscover",
+        "neighbor_text": "card typevisamastercardamerican expressdiscover type last four digits 1234 expiry (mm/yy) holder name"
+      },
+      "last4": {
+        "tag": "input",
+        "class": "bk-input",
+        "id": "pm-last-four",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[5]/div[1]/div[2]/div[1]/div[2]/input[1]",
+        "idxpath": "//*[@id='pm-last-four']",
+        "is_button": "no",
+        "location": "646,1011",
+        "x": "646",
+        "y": "1011",
+        "w": "332",
+        "h": "43",
+        "area": "14276",
+        "shape": "772",
+        "visible_text": "1234",
+        "neighbor_text": "card typevisamastercardamerican expressdiscover type visamastercardamerican last four digits expiry (mm/yy) holder name"
+      },
+      "expiry": {
+        "tag": "input",
+        "class": "bk-input",
+        "id": "pm-expiry",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[5]/div[1]/div[2]/div[1]/div[3]/input[1]",
+        "idxpath": "//*[@id='pm-expiry']",
+        "is_button": "no",
+        "location": "302,1105",
+        "x": "302",
+        "y": "1105",
+        "w": "332",
+        "h": "43",
+        "area": "14276",
+        "shape": "772",
+        "visible_text": "12/25",
+        "neighbor_text": "expiry (mm/yy) holder name john smith add payment method"
+      },
+      "holder": {
+        "tag": "input",
+        "class": "bk-input",
+        "id": "pm-holder",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[5]/div[1]/div[2]/div[1]/div[4]/input[1]",
+        "idxpath": "//*[@id='pm-holder']",
+        "is_button": "no",
+        "location": "646,1105",
+        "x": "646",
+        "y": "1105",
+        "w": "332",
+        "h": "43",
+        "area": "14276",
+        "shape": "772",
+        "visible_text": "john smith",
+        "neighbor_text": "expiry (mm/yy) 09/28 holder name"
+      },
+      "save": {
+        "tag": "button",
+        "class": "bk-btn bk-btn--primary bk-btn--sm",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/main[1]/div[1]/div[5]/div[1]/div[2]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/main[1]/div[1]/div[5]/div[1]/div[2]/button[1]",
+        "is_button": "yes",
+        "location": "302,1172",
+        "x": "302",
+        "y": "1172",
+        "w": "159",
+        "h": "32",
+        "area": "5088",
+        "shape": "496",
+        "visible_text": "add payment method",
+        "neighbor_text": "expiry (mm/yy) 09/28 visa **** 4242exp: 12/28 · jordan parkerdefault 4242"
+      }
+    },
+    "tracepilot": {
+      "add": {
+        "tag": "button",
+        "role": "button",
+        "name": "Add New",
+        "text": "Add New",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Payment Methods",
+        "depth": 9
+      },
+      "type": {
+        "tag": "select",
+        "role": "combobox",
+        "name": "Card Type",
+        "text": "Visa Mastercard American Express Discover",
+        "label": "Card Type",
+        "id": "pm-card-type",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Card Type",
+        "depth": 11
+      },
+      "last4": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Last Four Digits",
+        "label": "Last Four Digits",
+        "id": "pm-last-four",
+        "type": "text",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Last Four Digits",
+        "depth": 11
+      },
+      "expiry": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Expiry (MM/YY)",
+        "label": "Expiry (MM/YY)",
+        "id": "pm-expiry",
+        "type": "text",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Expiry (MM/YY)",
+        "depth": 11
+      },
+      "holder": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Holder Name",
+        "label": "Holder Name",
+        "id": "pm-holder",
+        "type": "text",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Holder Name",
+        "depth": 11
+      },
+      "save": {
+        "tag": "button",
+        "role": "button",
+        "name": "Add Payment Method",
+        "text": "Add Payment Method",
+        "container": "Settings",
+        "containerRole": "main",
+        "nearbyText": "Card TypeVisaMastercardAmerican ExpressDiscoverLast Four Dig",
+        "depth": 9
+      }
+    },
+    "evaluatorSuccess": true
+  },
+  "rh_deposit_funds": {
+    "similo": {
+      "amount": {
+        "tag": "input",
+        "id": "xfer-amount",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/main[1]/div[1]/div[1]/div[3]/input[1]",
+        "idxpath": "//*[@id='xfer-amount']",
+        "is_button": "no",
+        "location": "53,284",
+        "x": "53",
+        "y": "284",
+        "w": "338",
+        "h": "35",
+        "area": "11830",
+        "shape": "965",
+        "visible_text": "0.00",
+        "neighbor_text": "fromchase checking (checking) ****4521 chase amount submit deposit"
+      },
+      "submit": {
+        "tag": "button",
+        "class": "wab-button wab-button--primary",
+        "xpath": "/html[1]/body[1]/div[1]/div[1]/div[1]/main[1]/div[1]/div[1]/button[1]",
+        "idxpath": "//*[@id='root']/div[1]/div[1]/main[1]/div[1]/div[1]/button[1]",
+        "is_button": "yes",
+        "location": "53,331",
+        "x": "53",
+        "y": "331",
+        "w": "158",
+        "h": "41",
+        "area": "6478",
+        "shape": "385",
+        "visible_text": "submit deposit",
+        "neighbor_text": "amount 500"
+      }
+    },
+    "tracepilot": {
+      "amount": {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Amount",
+        "label": "Amount",
+        "id": "xfer-amount",
+        "type": "number",
+        "container": "Transfers",
+        "containerRole": "main",
+        "nearbyText": "Amount",
+        "depth": 9
+      },
+      "submit": {
+        "tag": "button",
+        "role": "button",
+        "name": "Submit deposit",
+        "text": "Submit Deposit",
+        "type": "button",
+        "container": "Transfers",
+        "containerRole": "main",
+        "nearbyText": "Amount",
+        "depth": 8
+      }
+    },
+    "evaluatorSuccess": true
+  }
+}
