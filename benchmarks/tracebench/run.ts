@@ -5,7 +5,7 @@
  * Env:   TP_PROVIDER, TP_FIXTURE_PUBLIC_URL (for Steel; see scripts/demo-steel.ts)
  */
 import { execSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { parseArgs } from "node:util";
 import { rng, startFixtureServer, TASKS, type TaskDef } from "@tracepilot/fixtures";
@@ -99,6 +99,21 @@ const pkgVersion = (p: string) => {
     return null;
   }
 };
+
+// One benchmark at a time: concurrent runs would contend for CPU and skew latency and timeouts.
+mkdirSync("results", { recursive: true });
+const LOCK = "results/.lock";
+if (existsSync(LOCK)) {
+  const pid = Number(readFileSync(LOCK, "utf8"));
+  let alive = false;
+  try {
+    process.kill(pid, 0);
+    alive = true;
+  } catch {}
+  if (alive) throw new Error(`Another TraceBench run (pid ${pid}) is active. Wait for it or remove ${LOCK}.`);
+}
+writeFileSync(LOCK, String(process.pid));
+process.on("exit", () => rmSync(LOCK, { force: true }));
 
 const server = await startFixtureServer({ host: process.env.TP_FIXTURE_PUBLIC_URL ? "0.0.0.0" : "127.0.0.1", port: process.env.TP_FIXTURE_PUBLIC_URL ? 4173 : 0 });
 const base = (process.env.TP_FIXTURE_PUBLIC_URL ?? server.url).replace(/\/$/, "");
