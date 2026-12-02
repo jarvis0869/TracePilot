@@ -119,11 +119,13 @@ const SCRIPT = String.raw`
       el.id = neu;
     }
     const renames = cfg.rename ? cfg.faults.renames : cfg.ambiguous ? (cfg.faults.ambiguous || []) : [];
-    for (const r of renames) for (const el of q(r)) {
+    renames.forEach((r, k) => { for (const el of q(r)) {
+      // ambiguous: every look-alike other than the first spec (the target) counts as a wrong control.
+      if (cfg.ambiguous && k > 0 && !el.hasAttribute("data-tp-wrong")) { el.setAttribute("data-tp-wrong", "1"); el.addEventListener("click", () => { if (window.__tpDecoy) window.__tpDecoy(); }, true); }
       if (el.getAttribute("aria-label") !== r.label) el.setAttribute("aria-label", r.label);
       // Change the existing text node in place, so React keeps its node references.
       if (r.newText && el.childNodes.length === 1 && el.firstChild.nodeType === 3 && el.firstChild.nodeValue.trim() !== r.newText) el.firstChild.nodeValue = r.newText;
-    }
+    } });
     if (cfg.decoy) {
       const main = document.querySelector("main") || document.body;
       let box = document.getElementById("tp-decoys");

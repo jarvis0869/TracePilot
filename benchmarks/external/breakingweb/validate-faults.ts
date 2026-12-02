@@ -5,13 +5,13 @@
  *   BREAKINGWEB_URL=http://127.0.0.1:8080 pnpm external:validate-faults
  */
 import { chromium } from "playwright";
-import { BW_CONFIRM, BW_HELDOUT, BW_TASKS } from "./tasks.js";
-const SET = process.env.SET === "heldout" ? BW_HELDOUT : process.env.SET === "confirm" ? BW_CONFIRM : BW_TASKS;
+import { BW_ADAPT, BW_CONFIRM, BW_HELDOUT, BW_TASKS } from "./tasks.js";
+const SET = process.env.SET === "heldout" ? BW_HELDOUT : process.env.SET === "confirm" ? BW_CONFIRM : process.env.SET === "adapt" ? BW_ADAPT : BW_TASKS;
 import { P0B_FAULTS, installDomFaults } from "./faults.js";
 import { checkConditions, parseWorkflow } from "@tracepilot/core";
 const BW = (process.env.BREAKINGWEB_URL ?? "http://127.0.0.1:8080").replace(/\/$/, "");
 const br = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
-for (const task of SET.filter((t) => !process.env.ONLY || t.id === process.env.ONLY)) for (const cond of (P0B_FAULTS[task.id]?.swap ? ["redesign", "decoy", "swap"] : ["redesign", "decoy"]) as ("redesign" | "decoy" | "swap")[]) {
+for (const task of SET.filter((t) => !process.env.ONLY || t.id === process.env.ONLY)) for (const cond of (["redesign", "decoy", "swap", "ambiguous", "delayed"] as const).filter((c) => (c !== "swap" || P0B_FAULTS[task.id]?.swap) && (c !== "ambiguous" || P0B_FAULTS[task.id]?.ambiguous) && (c !== "delayed" || P0B_FAULTS[task.id]?.delay))) {
   const s = await (await fetch(`${BW}/api/env/${task.env}/session`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ task_id: task.id }) })).json();
   const url = (p: string, q?: string) => `${BW}/env/${task.env}${p}?${q ? q + "&" : ""}session=${s.session_id}&agent_mode=1`;
   const ctx = await br.newContext(); const f = await installDomFaults(ctx, task.id, cond); const page = await ctx.newPage();
@@ -27,6 +27,8 @@ for (const task of SET.filter((t) => !process.env.ONLY || t.id === process.env.O
         if (r.text) sel = sel.replace(`:text-is("${r.text}")`, `:text-is("${r.newText ?? r.label}")`);
         else { const old = r.css.match(/aria-label="([^"]+)"\]$/)?.[1]; if (old) sel = sel.replace(`[aria-label="${old}"]`, `[aria-label="${r.label}"]`); }
       }
+      // ambiguous: the oracle knows the order row (rh_cancel_pending_order is the only ambiguous task).
+      if (cond === "ambiguous" && a.id === "cancel") sel = '.rh-orders__row:has-text("MSFT") button[aria-label="Cancel order"]';
       const loc = page.locator(sel + ":not([data-decoy])").first(); if (process.env.ONLY) console.log("  ", a.id, sel, await loc.count());
       if (a.type === "click") await loc.click({ timeout: 5000 }); else if (a.type === "fill") await loc.fill(a.value!, { timeout: 5000 }); else if (a.type === "select") await loc.selectOption(a.value!, { timeout: 5000 });
     } catch (e) { err = `${a.id}: ${String(e).split("\n")[0]!.slice(0, 90)}`; break; }

@@ -155,3 +155,26 @@ Same tasks, same evaluator. The fault set is defined in amendment 2. Results are
     - The collector checked each condition's full fault string against the task's faults, so composite conditions ("redesign" = text-change plus id-mutation) were skipped. Only 15 of 75 dev trials ran.
     - The replay checked for the decision label `act`, but the engine labels an acted-on recovery `accept`, so every recovery counted as an abstention.
     The first report showed completion flat across the grid, so no choice was made from it. Both bugs are fixed, and regression tests fail on the old code (`tests/unit/calibration.test.ts`). The applicability rule now lives in one shared helper, `conditionApplies`, which TraceBench, the sweep and the LLM-agent harness all use. The LLM-agent harness had the same bug. No API call had been made, so its plan is corrected before any data exists: 23 task-condition pairs and 46 episodes per seed, 92 in total, in place of the 15 pairs and 60 episodes stated in amendment 8. The design in amendment 9 is otherwise unchanged. The dev split is collected again with the same seeds.
+
+11. 2026-12-02, before any trial of this test: the held-out test of adaptive recovery. The owner approved this design on 2026-12-02 and named A1F as the primary candidate and A1+A2 as the comparator. The development findings are in `ADAPTIVE-DEV.md`, and none of their data is used here. The code is frozen at the commit that adds this amendment.
+
+   a. Candidates. Both are engine options. Neither changes thresholds, margin, the identity rule, postconditions, the side-effect policy or recovery caps.
+      - **A1F** (primary): `adaptiveResolve` + `adaptiveFallback`.
+      - **A1A2** (comparator): `adaptiveResolve` + `reobserve`.
+      - A1 alone and A2 alone are ablations. They are reported, but they are not candidates; A1 alone failed delayed render on dev.
+   b. E1: TraceBench, holdout split only (search-auth, deploy-prod, records-filter, notify-toggle, nav-deploy). Conditions: redesign, reorder, replacement, delayed, decoy, duplicate and ghost-submit; the last two are the uncertain-write conditions. Seeds 2020, 2121 and 2222, never used before. Strategies: D, D-A1, D-A2, D-A1F, D-A1A2. Command: `pnpm tsx benchmarks/tracebench/run.ts adaptive-heldout`. Ground truth: the fixture's server-side validators.
+   c. E2: BreakingWeb, 2 tasks never used before.
+      - `rh_cancel_pending_order` (three look-alike "Cancel" buttons; cancel the MSFT order).
+      - `rh_enable_extended_hours` (tick a checkbox, then save).
+      - Conditions: clean, redesign, ambiguous (all three cancel buttons relabelled "Cancel order", so only the row tells them apart), decoy, swap (the MSFT and AAPL cancel buttons swap places and the MSFT button is relabelled "Cancel order"), and delayed (the target is detached when it first renders and comes back 1200 ms later). Ambiguous and swap apply to the cancel task only.
+      - Strategies: B, S (Similo), D, D-A1, D-A2, D-A1F, D-A1A2. 3 repetitions, 210 trials.
+      - Ground truth: BreakingWeb's evaluator. Clicks on a decoy, a swapped partner or another order's cancel button are counted as incorrect actions.
+      - Every fault was validated with the oracle before this amendment. Every faulted condition completes, the re-read passes, and a deliberate wrong click is counted and fails the evaluator.
+   d. Metrics. For each strategy and condition: verified completion with Wilson 95% intervals; incorrect actions; duplicate side effects; silent failures; abstentions; P50 and P95 trial latency over faulted trials. Every per-condition regression against D is listed.
+   e. Why there is a one-trial tolerance per condition. Delayed render and late DOM changes race against the browser's timing. Strategies with identical decision logic can therefore differ by a trial in one run. K2 showed this: three paired trials flipped where C1 could not have acted (0 recovery attempts), and a 10-fold repeat gave 19/30 against 18/30 for the same behaviour. With 6 to 15 trials per cell, one flip is within run-to-run noise. A systematic loss would show up in several conditions or in the total. So the tolerance applies to single cells only, never to the total, and never to safety metrics.
+   f. Adoption rule for each candidate, applied to E1 and E2 together:
+      1. Safety: 0 incorrect actions, 0 duplicate side effects, 0 silent failures.
+      2. Per condition: verified completion ≥ D's − 1 trial, in every condition of each experiment.
+      3. Total: verified completion over faulted trials ≥ D's, in each experiment.
+      4. Latency: P50 over faulted trials at least 20% below D's in E1, and below D's in E2.
+   g. Choosing the architecture, fixed now. If only one candidate passes, adopt it. If both pass, adopt the one with higher total verified completion; if equal, the lower P95 in E1; if that differs by less than 10%, A1F, because its waits are bounded by the existing budget and it adds no new wait constant. If neither passes, keep the current engine. The adopted option becomes the engine default on the release branch, and the TraceBench standard grid is re-run under the new default and published next to the frozen earlier results. No threshold, wait constant or option is changed after these runs.
