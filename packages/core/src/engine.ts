@@ -192,7 +192,7 @@ async function implicitCheck(action: ActionContract, loc: Locator | undefined, t
       const v = await loc.inputValue({ timeout: 300 });
       if (action.type === "fill") ok = v === action.value;
       else {
-        const label = await loc.evaluate("el => el.selectedOptions && el.selectedOptions[0] ? el.selectedOptions[0].label : ''");
+        const label = await loc.evaluate((el) => (el as HTMLSelectElement).selectedOptions?.[0]?.label ?? "");
         ok = v === action.value || label === action.value;
       }
       observed = ok ? "value applied" : "value differs";

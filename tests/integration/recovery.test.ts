@@ -202,3 +202,13 @@ describe("session lifecycle", () => {
     await expect(ctx!.newPage()).rejects.toThrow();
   });
 });
+
+describe("engine regression: select verified by visible label", () => {
+  it("accepts a select action whose value is an option label different from its value", async () => {
+    const res = await withSession(provider, async (s) => {
+      await s.page.setContent(`<label for="c">Card type</label><select id="c"><option value="vi">Visa</option><option value="ds">Discover</option></select>`);
+      return runWorkflow(s.page, "sel", parseWorkflow([{ id: "pick", type: "select", description: "pick", locator: "#c", target: { role: "combobox", label: "Card type" }, value: "Discover", risk: "idempotent" }]));
+    });
+    expect(res.outcome).toBe("SUCCEEDED");
+  });
+});
