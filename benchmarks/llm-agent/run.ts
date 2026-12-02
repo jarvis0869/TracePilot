@@ -16,7 +16,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { chromium, type Page } from "playwright";
-import { CONDITIONS, startFixtureServer, TASKS } from "@tracepilot/fixtures";
+import { CONDITIONS, conditionApplies, startFixtureServer, TASKS } from "@tracepilot/fixtures";
 import { runWorkflow, type ActionContract } from "@tracepilot/core";
 
 // ---- budget -----------------------------------------------------------------
@@ -173,7 +173,7 @@ const base = server.url.replace(/\/$/, "");
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const plan = taskIds.flatMap((id) => {
   const t = TASKS.find((x) => x.id === id)!;
-  return conds.filter((c) => c === "clean" || t.faults.includes(CONDITIONS[c] as any)).flatMap((c) => (["raw", "tracepilot"] as Arm[]).map((arm) => ({ t, c, arm })));
+  return conds.filter((c) => conditionApplies(t.faults, c)).flatMap((c) => (["raw", "tracepilot"] as Arm[]).map((arm) => ({ t, c, arm })));
 });
 console.log(`${plan.length} episodes; spent so far $${spent().toFixed(4)} of $${CAP_USD}`);
 const rows: any[] = [];

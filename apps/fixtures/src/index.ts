@@ -3,7 +3,7 @@ import Fastify, { type FastifyInstance } from "fastify";
 import { faultCtx, parseFaults, rng } from "./faults.js";
 import { deployPage, interstitialPage, layout, recordsPage, resultsPage, searchPage, settingsPage, type PageCtx } from "./pages.js";
 
-export { CONDITIONS, FAULTS, rng, type Fault } from "./faults.js";
+export { CONDITIONS, conditionApplies, FAULTS, rng, type Fault } from "./faults.js";
 export { TASKS, type TaskDef } from "./tasks.js";
 
 /**

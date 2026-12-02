@@ -16,8 +16,9 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import { CONDITIONS, startFixtureServer, TASKS } from "@tracepilot/fixtures";
+import { CONDITIONS, conditionApplies, startFixtureServer, TASKS } from "@tracepilot/fixtures";
 import { parseWorkflow, runWorkflow } from "@tracepilot/core";
 import { DEFAULT_RANKING } from "@tracepilot/recovery";
 import { wilson } from "../tracebench/metrics.js";
@@ -30,8 +31,8 @@ const M_GRID = [0, 0.025, 0.05, 0.075, 0.1, 0.15, 0.2];
 const BONUS = 0.1;
 const DEFAULT = { s: 0.55, m: 0.1 };
 
-interface Event { action: string; risk: string; decision: string; abstainReason?: string; score?: number; margin?: number }
-interface Trial { task: string; split: string; condition: string; seed: number; reported: string; correct: boolean; incorrect: boolean; duplicate: boolean; events: Event[] }
+export interface Event { action: string; risk: string; decision: string; abstainReason?: string; score?: number; margin?: number }
+export interface Trial { task: string; split: string; condition: string; seed: number; reported: string; correct: boolean; incorrect: boolean; duplicate: boolean; events: Event[] }
 
 async function collect(split: string) {
   mkdirSync(OUT, { recursive: true });
@@ -45,7 +46,7 @@ async function collect(split: string) {
   let i = 0;
   for (const t of tasks)
     for (const c of FAULT_CONDITIONS) {
-      if (!t.faults.includes(CONDITIONS[c] as any)) continue;
+      if (!conditionApplies(t.faults, c)) continue;
       for (const seed of SEEDS) {
         const run = `cal-${split}-${i++}`;
         const ctx = await browser.newContext();
@@ -87,7 +88,7 @@ async function collect(split: string) {
 /** Outcome of one trial at grid point (s, m). */
 export function replay(t: Trial, s: number, m: number) {
   for (const e of t.events) {
-    if (e.decision !== "act") return { completed: false, abstained: true, incorrect: false, silent: false };
+    if (e.decision !== "accept") return { completed: false, abstained: true, incorrect: false, silent: false };
     const need = s + (e.risk === "side-effecting" ? BONUS : 0);
     if ((e.score ?? 0) < need || (e.margin ?? 0) < m) return { completed: false, abstained: true, incorrect: false, silent: false };
   }
@@ -140,8 +141,10 @@ function report() {
   }
 }
 
-const [cmd] = process.argv.slice(2);
-const split = process.argv[process.argv.indexOf("--split") + 1] ?? "dev";
-if (cmd === "collect") await collect(split);
-else report();
-process.exit(0);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const [cmd] = process.argv.slice(2);
+  const split = process.argv[process.argv.indexOf("--split") + 1] ?? "dev";
+  if (cmd === "collect") await collect(split);
+  else report();
+  process.exit(0);
+}

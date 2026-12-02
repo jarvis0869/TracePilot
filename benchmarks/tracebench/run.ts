@@ -8,7 +8,7 @@ import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { parseArgs } from "node:util";
-import { CONDITIONS, rng, startFixtureServer, TASKS, type TaskDef } from "@tracepilot/fixtures";
+import { CONDITIONS, conditionApplies, rng, startFixtureServer, TASKS, type TaskDef } from "@tracepilot/fixtures";
 import { parseWorkflow } from "@tracepilot/core";
 import { providerFromEnv, type BrowserProvider } from "@tracepilot/steel";
 import { ABLATIONS, CONFIRM_C1, GENERALIZATION, LEARNED, STRATEGIES, type Strategy } from "./strategies.js";
@@ -53,7 +53,7 @@ const concurrency = Number(values.concurrency ?? 2);
 const actionTimeoutMs = Number(values["action-timeout"] ?? 5000);
 const outDir = values.out ?? `results/${profileName}`;
 
-const applies = (task: TaskDef, cond: string) => cond === "clean" || task.faults.includes(CONDITIONS[cond]!.split(",")[0] as never);
+const applies = (task: TaskDef, cond: string) => conditionApplies(task.faults, cond);
 
 // ---- trial plan ------------------------------------------------------------
 interface Planned {

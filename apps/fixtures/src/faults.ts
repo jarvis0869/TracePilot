@@ -104,3 +104,10 @@ export const CONDITIONS: Record<string, string> = {
   "nav-divergence": "navigation-divergence",
 };
 
+/** A condition applies to a task when the task's pages can express its primary (first) fault. */
+export function conditionApplies(taskFaults: readonly string[], condition: string): boolean {
+  if (condition === "clean") return true;
+  const primary = CONDITIONS[condition]?.split(",")[0];
+  return primary !== undefined && taskFaults.includes(primary);
+}
+

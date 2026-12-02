@@ -1,0 +1,15 @@
+{"task":"search","split":"dev","condition":"replacement","seed":1212,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"search","split":"dev","condition":"replacement","seed":1313,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"search","split":"dev","condition":"replacement","seed":1414,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"search","split":"dev","condition":"replacement","seed":1515,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"search","split":"dev","condition":"replacement","seed":1616,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"search","split":"dev","condition":"delayed","seed":1212,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[{"action":"submit-search","risk":"read-only","decision":"accept","score":1,"margin":1}]}
+{"task":"search","split":"dev","condition":"delayed","seed":1313,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"search","split":"dev","condition":"delayed","seed":1414,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"search","split":"dev","condition":"delayed","seed":1515,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"search","split":"dev","condition":"delayed","seed":1616,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"settings","split":"dev","condition":"delayed","seed":1212,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[{"action":"save","risk":"side-effecting","decision":"accept","score":1,"margin":0.431}]}
+{"task":"settings","split":"dev","condition":"delayed","seed":1313,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"settings","split":"dev","condition":"delayed","seed":1414,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[{"action":"save","risk":"side-effecting","decision":"accept","score":1,"margin":0.431}]}
+{"task":"settings","split":"dev","condition":"delayed","seed":1515,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
+{"task":"settings","split":"dev","condition":"delayed","seed":1616,"reported":"SUCCEEDED","correct":true,"incorrect":false,"duplicate":false,"events":[]}
