@@ -13,7 +13,12 @@
     "test:integration": "vitest run tests/integration",
     "fixtures": "tsx apps/fixtures/src/main.ts",
     "demo": "tsx scripts/demo.ts",
-    "demo:steel": "tsx scripts/demo-steel.ts"
+    "demo:steel": "tsx scripts/demo-steel.ts",
+    "benchmark:smoke": "tsx benchmarks/tracebench/run.ts smoke",
+    "benchmark:standard": "tsx benchmarks/tracebench/run.ts standard",
+    "benchmark:full": "tsx benchmarks/tracebench/run.ts full",
+    "benchmark:ablation": "tsx benchmarks/tracebench/run.ts ablation",
+    "benchmark:report": "tsx benchmarks/tracebench/report.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

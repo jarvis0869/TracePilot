@@ -26,7 +26,7 @@ export function layout(c: PageCtx, title: string, body: string, script = ""): st
   const q = `run=${encodeURIComponent(c.run)}&fault=${encodeURIComponent(c.faultParam)}&seed=${c.seed}`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(title)} · Acme Deploy</title><style>${CSS}</style></head>
 <body><header><strong>Acme Deploy</strong>
-<nav aria-label="Primary"><a href="/search?${q}">Projects</a> · <a href="/records?${q}">Deployments</a> · <a href="/settings?${q}">Settings</a> · <a href="/deploy?${q}">New deployment</a></nav></header>
+<nav aria-label="Primary"><a href="/search?${q}">Projects</a> · <a href="/records?${q}">Deployments</a> · <a href="/settings?${q}">Settings</a> · <a href="/deploy?${q}">${c.f.text("New deployment", "Deploy")}</a></nav></header>
 <main>${body}</main>
 <script>window.__TP={run:${JSON.stringify(c.run)},fault:${JSON.stringify(c.faultParam)},seed:${c.seed}};
 async function post(path,body){const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({run:__TP.run,...body})});if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
@@ -127,7 +127,7 @@ export function settingsPage(c: PageCtx): string {
 function closeDlg(){document.getElementById('settings-dialog').hidden=true;}
 async function save(btn){const st=document.getElementById('settings-status');st.className='';st.textContent='Saving…';
 const name=document.querySelector('#settings-dialog input:not([type=checkbox])').value;
-try{await post('/api/settings',{workspaceName:name,target:btn.dataset.target});st.textContent='Settings saved';document.getElementById('ws-name').textContent=name;}
+try{await post('/api/settings',{workspaceName:name,target:btn.dataset.target,notify:String(document.querySelector('#settings-dialog input[type=checkbox]').checked)});st.textContent='Settings saved';document.getElementById('ws-name').textContent=name;}
 catch(e){st.className='error';st.textContent='Could not save settings: '+e.message;}}`,
   );
 }
@@ -158,15 +158,22 @@ catch(e){st.className='error';st.textContent='Deployment failed: '+e.message;}}`
 }
 
 // --------------------------------------------------------------- records ---
-export function recordsPage(c: PageCtx, rows: { id: string; service: string; env: string; status: string }[]): string {
+export function recordsPage(c: PageCtx, rows: { id: string; service: string; env: string; status: string }[], status: string): string {
   const { f } = c;
+  const delayed = f.has("delayed-render");
+  const btn = `<button id="${f.id("apply-filter")}" type="submit">${f.text("Apply filter", "Filter")}</button>`;
+  const parts = f.shuffle([
+    `<div><label for="${f.id("status-filter")}">Status</label><select id="${f.id("status-filter")}" name="status"><option value="">All</option>${["succeeded", "failed", "running"].map((s) => `<option${s === status ? " selected" : ""}>${s}</option>`).join("")}</select></div>`,
+    delayed ? `<span id="btn-slot"></span><template id="btn-tpl">${btn}</template>` : btn,
+  ]);
+  const shown = status ? rows.filter((r) => r.status === status) : rows;
   return layout(
     c,
     "Deployments",
-    `<h1>Deployments</h1><div class="row"><div><label for="${f.id("status-filter")}">Status</label><select id="${f.id("status-filter")}" onchange="filter(this.value)"><option value="">All</option><option>succeeded</option><option>failed</option><option>running</option></select></div></div>
-<table aria-label="Deployments"><thead><tr><th>ID</th><th>Service</th><th>Env</th><th>Status</th></tr></thead><tbody>${rows
-      .map((r) => `<tr data-status="${r.status}"><td>${r.id}</td><td>${esc(r.service)}</td><td>${r.env}</td><td>${r.status}</td></tr>`)
-      .join("")}</tbody></table><p id="row-count" role="status">${rows.length} deployments</p>`,
-    `function filter(v){let n=0;document.querySelectorAll('tbody tr').forEach(tr=>{const show=!v||tr.dataset.status===v;tr.hidden=!show;if(show)n++;});document.getElementById('row-count').textContent=n+' deployments';}`,
+    `<h1>Deployments</h1><form role="search" aria-label="Filter deployments" action="/records" method="get">${hidden(c)}<div class="row">${parts.join("")}</div></form>
+<table aria-label="Deployments"><thead><tr><th>ID</th><th>Service</th><th>Env</th><th>Status</th></tr></thead><tbody>${shown
+      .map((r) => `<tr><td>${r.id}</td><td>${esc(r.service)}</td><td>${r.env}</td><td>${r.status}</td></tr>`)
+      .join("")}</tbody></table><p id="row-count" role="status">${shown.length} ${status ? status + " " : ""}deployments</p>`,
+    delayed ? `setTimeout(()=>{const t=document.getElementById('btn-tpl');document.getElementById('btn-slot').replaceWith(t.content.cloneNode(true));},${Math.round(600 + f.rand() * 900)});` : "",
   );
 }

@@ -100,6 +100,8 @@ export interface EngineOptions {
    * settle wait. Default 1000 ms.
    */
   resolveTimeoutMs?: number;
+  /** Ablation: skip declared postconditions (implicit fill/select checks still run). */
+  verifyPostconditions?: boolean;
   /** Disable all recovery (baseline mode). */
   recoveryEnabled?: boolean;
   store?: FingerprintStore;
@@ -213,6 +215,7 @@ export async function executeAction(
   const ranking = opts.ranking ?? DEFAULT_RANKING;
   const policyCfg = opts.policy ?? DEFAULT_POLICY;
   const recoveryEnabled = opts.recoveryEnabled ?? true;
+  const declaredPost = opts.verifyPostconditions === false ? [] : action.postconditions;
   const identityThreshold = opts.identityThreshold ?? 0.45;
   const resolveTimeoutMs = opts.resolveTimeoutMs ?? 1000;
   const m = new ActionMachine(action.id);
@@ -327,7 +330,7 @@ export async function executeAction(
         go("VERIFYING");
         const t0 = performance.now();
         const vt = Math.min(5000, Math.max(200, remaining()));
-        const [imp, post] = await Promise.all([implicitCheck(action, loc, vt), checkConditions(page, action.postconditions, vt, action.evidence)]);
+        const [imp, post] = await Promise.all([implicitCheck(action, loc, vt), checkConditions(page, declaredPost, vt, action.evidence)]);
         r.postconditions = [...imp, ...post.results];
         r.timings.verifyMs += performance.now() - t0;
         if (imp.every((x) => x.ok) && post.ok) {
@@ -355,10 +358,20 @@ export async function executeAction(
       r.indeterminate = action.risk === "side-effecting" && failure.dispatch !== "not-dispatched";
       return finish("FAILED", "recovery disabled");
     }
-    if (remaining() <= 50) {
-      r.indeterminate = action.risk === "side-effecting" && failure.dispatch !== "not-dispatched";
-      return finish("FAILED", "time budget exhausted");
+
+    // The policy decides before the time check, so an unverified side effect
+    // is always reported as ABSTAINED/indeterminate, never as a timeout.
+    const pd = decide(action, failure, {
+      actionLeft: action.retry.maxRecoveries - recoveriesHere,
+      runLeft: policyCfg.runRecoveryBudget - run.recoveriesUsed,
+    });
+    const rec: RecoveryRecord = { attempt: recoveriesHere + 1, failure, strategy: pd.allow ? pd.mode : "none", policy: pd, timings: {}, result: "pending" };
+    if (!pd.allow) {
+      r.recovery.push({ ...rec, result: pd.outcome === "ABSTAINED" ? "abstained" : "failed" });
+      r.indeterminate = pd.indeterminate;
+      return finish(pd.outcome, pd.reason);
     }
+    if (remaining() <= 50) return finish("FAILED", "time budget exhausted");
 
     // Delayed render: give the DOM one event-driven chance to settle, then re-resolve.
     if (failure.cls === "SELECTOR_MISSING" && action.locator && !settleUsed) {
@@ -380,18 +393,8 @@ export async function executeAction(
       continue;
     }
 
-    const pd = decide(action, failure, {
-      actionLeft: action.retry.maxRecoveries - recoveriesHere,
-      runLeft: policyCfg.runRecoveryBudget - run.recoveriesUsed,
-    });
-    const rec: RecoveryRecord = { attempt: recoveriesHere + 1, failure, strategy: pd.allow ? pd.mode : "none", policy: pd, timings: {}, result: "pending" };
-    r.recovery.push(rec);
-    if (!pd.allow) {
-      rec.result = pd.outcome === "ABSTAINED" ? "abstained" : "failed";
-      r.indeterminate = pd.indeterminate;
-      return finish(pd.outcome, pd.reason);
-    }
 
+    r.recovery.push(rec);
     const tRec = performance.now();
     let recLoc: Locator | undefined = loc;
     if (pd.mode === "recover-element") {
@@ -484,7 +487,7 @@ export async function executeAction(
     go("VERIFYING_RECOVERY");
     const t3 = performance.now();
     const vt = Math.min(5000, Math.max(200, remaining()));
-    const [imp, post] = await Promise.all([implicitCheck(action, recLoc, vt), checkConditions(page, action.postconditions, vt, action.evidence)]);
+    const [imp, post] = await Promise.all([implicitCheck(action, recLoc, vt), checkConditions(page, declaredPost, vt, action.evidence)]);
     r.postconditions = [...imp, ...post.results];
     rec.timings.verifyMs = Math.round(performance.now() - t3);
     r.timings.verifyMs += performance.now() - t3;

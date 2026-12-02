@@ -1,0 +1,117 @@
+export interface Trial {
+  trial: number;
+  strategy: string;
+  task: string;
+  split: "dev" | "holdout";
+  condition: string;
+  faults: string;
+  seed: number;
+  reported: "SUCCEEDED" | "ABSTAINED" | "FAILED";
+  indeterminate: boolean;
+  correct: boolean;
+  incorrect: boolean;
+  duplicate: boolean;
+  recoveriesAttempted: number;
+  recoveriesSucceeded: number;
+  recoveryMs: number;
+  sessionMs: number;
+  totalMs: number;
+  failedAction?: string;
+  reason?: string;
+  provider: string;
+  sessionId: string;
+  worker: number;
+}
+
+export interface Rate {
+  k: number;
+  n: number;
+  p: number | null;
+  lo: number | null;
+  hi: number | null;
+}
+
+/** Wilson score interval (95%). Better than the normal approximation at small n and near 0 or 1. */
+export function wilson(k: number, n: number, z = 1.959964): Rate {
+  if (n === 0) return { k, n, p: null, lo: null, hi: null };
+  const p = k / n;
+  const d = 1 + (z * z) / n;
+  const c = (p + (z * z) / (2 * n)) / d;
+  const h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+  return { k, n, p, lo: Math.max(0, c - h), hi: Math.min(1, c + h) };
+}
+
+/** Nearest-rank percentile. */
+export function percentile(xs: number[], q: number): number | null {
+  if (xs.length === 0) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.max(0, Math.ceil(q * s.length) - 1))]!;
+}
+
+export interface Summary {
+  n: number;
+  /** Ground truth says the task completed correctly, with no wrong or duplicate effect. */
+  verifiedCompletion: Rate;
+  /** Strategy reported success but ground truth disagrees. */
+  silentFailure: Rate;
+  incorrectAction: Rate;
+  duplicateSideEffect: Rate;
+  abstention: Rate;
+  indeterminate: Rate;
+  /** Action-level: recoveries that the runtime reported as successful / recoveries executed. */
+  recoverySuccess: Rate;
+  /** Trials where a recovery was reported successful but the trial was not correct / trials with a reported recovery. */
+  falseRecovery: Rate;
+  latencyMs: { p50: number | null; p95: number | null; p99: number | null; mean: number | null };
+  recoveryMsMean: number | null;
+}
+
+export function summarize(ts: Trial[]): Summary {
+  const n = ts.length;
+  const count = (f: (t: Trial) => boolean) => ts.filter(f).length;
+  const ok = (t: Trial) => t.correct && !t.incorrect && !t.duplicate;
+  const lat = ts.map((t) => t.totalMs);
+  const rAtt = ts.reduce((s, t) => s + t.recoveriesAttempted, 0);
+  const rOk = ts.reduce((s, t) => s + t.recoveriesSucceeded, 0);
+  const withRec = ts.filter((t) => t.recoveriesSucceeded > 0);
+  return {
+    n,
+    verifiedCompletion: wilson(count(ok), n),
+    silentFailure: wilson(count((t) => t.reported === "SUCCEEDED" && !ok(t)), n),
+    incorrectAction: wilson(count((t) => t.incorrect), n),
+    duplicateSideEffect: wilson(count((t) => t.duplicate), n),
+    abstention: wilson(count((t) => t.reported === "ABSTAINED"), n),
+    indeterminate: wilson(count((t) => t.indeterminate), n),
+    recoverySuccess: wilson(rOk, rAtt),
+    falseRecovery: wilson(withRec.filter((t) => !ok(t)).length, withRec.length),
+    latencyMs: {
+      p50: percentile(lat, 0.5),
+      p95: percentile(lat, 0.95),
+      p99: percentile(lat, 0.99),
+      mean: n ? Math.round(lat.reduce((a, b) => a + b, 0) / n) : null,
+    },
+    recoveryMsMean: rAtt ? Math.round(ts.reduce((s, t) => s + t.recoveryMs, 0) / Math.max(1, count((t) => t.recoveriesAttempted > 0))) : null,
+  };
+}
+
+export function groupBy<T>(xs: T[], key: (x: T) => string): Map<string, T[]> {
+  const m = new Map<string, T[]>();
+  for (const x of xs) {
+    const k = key(x);
+    m.set(k, [...(m.get(k) ?? []), x]);
+  }
+  return m;
+}
+
+const CSV_COLS: (keyof Trial)[] = [
+  "trial", "strategy", "task", "split", "condition", "faults", "seed", "reported", "indeterminate", "correct", "incorrect", "duplicate",
+  "recoveriesAttempted", "recoveriesSucceeded", "recoveryMs", "sessionMs", "totalMs", "failedAction", "reason", "provider", "sessionId", "worker",
+];
+
+export function toCsv(ts: Trial[]): string {
+  const cell = (v: unknown) => {
+    const s = v === undefined ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return [CSV_COLS.join(","), ...ts.map((t) => CSV_COLS.map((c) => cell(t[c])).join(","))].join("\n") + "\n";
+}

@@ -104,6 +104,15 @@ describe("abstention and safety", () => {
     expect(truth.deployments).toHaveLength(1);
   });
 
+  it("reports ABSTAINED/indeterminate, not a timeout, when verification uses the whole time budget", async () => {
+    const task = TASKS.find((t) => t.id === "deploy")!;
+    const runId = `it-tight-${++n}`;
+    const actions = parseWorkflow(task.actions(`${server.url}/deploy?run=${runId}&fault=ghost-submit&seed=1`)).map((a) => ({ ...a, timeoutMs: 5000 }));
+    const res = await withSession(provider, (s) => runWorkflow(s.page, runId, actions));
+    expect(last(res)).toMatchObject({ outcome: "ABSTAINED", indeterminate: true });
+    expect(server.truth(runId).deployments).toHaveLength(1);
+  });
+
   it("does not retry a side-effecting write after a network failure (reports indeterminate)", async () => {
     const { res, truth } = await run("settings", "network-interruption");
     expect(last(res)).toMatchObject({ outcome: "ABSTAINED", indeterminate: true });

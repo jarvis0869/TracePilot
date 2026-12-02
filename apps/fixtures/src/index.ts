@@ -3,7 +3,7 @@ import Fastify, { type FastifyInstance } from "fastify";
 import { faultCtx, parseFaults, rng } from "./faults.js";
 import { deployPage, interstitialPage, layout, recordsPage, resultsPage, searchPage, settingsPage, type PageCtx } from "./pages.js";
 
-export { FAULTS, type Fault } from "./faults.js";
+export { FAULTS, rng, type Fault } from "./faults.js";
 export { TASKS, type TaskDef } from "./tasks.js";
 
 /**
@@ -12,7 +12,9 @@ export { TASKS, type TaskDef } from "./tasks.js";
  */
 export interface RunTruth {
   searches: { q: string; scope: string }[];
-  settingsSaves: { workspaceName: string; target: string }[];
+  settingsSaves: { workspaceName: string; target: string; notify: string }[];
+  recordQueries: { status: string }[];
+  pageViews: string[];
   deployments: { id: string; service: string; env: string }[];
   decoyActions: string[];
   /** Write requests the server dropped at the network layer (never committed). */
@@ -23,6 +25,8 @@ export interface RunTruth {
 const emptyTruth = (): RunTruth => ({
   searches: [],
   settingsSaves: [],
+  recordQueries: [],
+  pageViews: [],
   deployments: [],
   decoyActions: [],
   droppedWrites: 0,
@@ -71,10 +75,9 @@ export async function startFixtureServer(opts: { port?: number; host?: string } 
   };
   type Q = { Querystring: Record<string, string | undefined> };
   type B = { Body: Record<string, string | undefined> };
-  const html = (body: string) => body;
 
   app.get("/", async (_req, reply) => reply.redirect("/search"));
-  app.get<Q>("/search", async (req, reply) => reply.type("text/html").send(html(searchPage(ctx(req.query)))));
+  app.get<Q>("/search", async (req, reply) => reply.type("text/html").send(searchPage(ctx(req.query))));
   app.get<Q>("/results", async (req, reply) => {
     const c = ctx(req.query);
     const q = req.query.q ?? "";
@@ -100,7 +103,9 @@ export async function startFixtureServer(opts: { port?: number; host?: string } 
       env: r() < 0.5 ? "staging" : "production",
       status: statuses[Math.floor(r() * statuses.length)]!,
     }));
-    return reply.type("text/html").send(recordsPage(c, rows));
+    const status = req.query.status ?? "";
+    if (status) truthFor(c.run).recordQueries.push({ status });
+    return reply.type("text/html").send(recordsPage(c, rows, status));
   });
 
   // ---- synthetic write endpoints -------------------------------------
@@ -123,7 +128,7 @@ export async function startFixtureServer(opts: { port?: number; host?: string } 
       dropConnection(reply);
       return reply;
     }
-    truthFor(run).settingsSaves.push({ workspaceName: req.body.workspaceName ?? "", target: req.body.target ?? "" });
+    truthFor(run).settingsSaves.push({ workspaceName: req.body.workspaceName ?? "", target: req.body.target ?? "", notify: req.body.notify ?? "" });
     return { ok: true };
   });
 
