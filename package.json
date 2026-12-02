@@ -22,7 +22,8 @@
     "dashboard": "tsx apps/server/src/index.ts",
     "screenshots": "tsx scripts/screenshots.ts",
     "external:p0a": "tsx benchmarks/external/breakingweb/run.ts",
-    "external:validate-faults": "tsx benchmarks/external/breakingweb/validate-faults.ts"
+    "external:validate-faults": "tsx benchmarks/external/breakingweb/validate-faults.ts",
+    "external:p0b": "tsx benchmarks/external/breakingweb/p0b.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
