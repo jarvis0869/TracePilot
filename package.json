@@ -12,7 +12,8 @@
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
     "fixtures": "tsx apps/fixtures/src/main.ts",
-    "demo": "tsx scripts/demo.ts"
+    "demo": "tsx scripts/demo.ts",
+    "demo:steel": "tsx scripts/demo-steel.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

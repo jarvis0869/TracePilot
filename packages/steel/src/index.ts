@@ -4,3 +4,4 @@
  * All providers return the same BrowserSession shape.
  */
 export * from "./local.js";
+export * from "./steel.js";
