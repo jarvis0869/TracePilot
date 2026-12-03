@@ -121,7 +121,7 @@ The provider also releases sessions on SIGINT and SIGTERM. It sets a Steel-side 
 Verification status:
 
 - Unit tests with a mocked Steel API cover create, connect, release on error, release on connect failure, key redaction and websocket host rewrite.
-- The provider is **not yet verified against a live Steel session**. The development environment cannot reach `api.steel.dev`.
+- **Verified on Steel Cloud (December 2, 2026).** Both live integration scenarios passed: recovery from renamed elements and prevention of duplicate deployment submissions. Local validation also passed all 84 automated tests (51 unit and 33 browser integration tests).
 
 To run the live test, follow [docs/STEEL.md](docs/STEEL.md). In short:
 
@@ -343,7 +343,7 @@ See [docs/LIMITATIONS.md](docs/LIMITATIONS.md). The most important ones:
 - Recovery cannot map a label with no lexical overlap, for example "Save settings" to "Apply". It abstains.
 - Delayed rendering longer than the resolve budget can cause an abstention. See "Run-to-run variance".
 - Iframes and shadow DOM are not traversed.
-- The Steel provider is not verified against a live session.
+- Steel Cloud integration is verified on two controlled scenarios. Large-scale cloud benchmarking and self-hosted Steel validation remain future work.
 - BrowserGym and MiniWoB++ integration, the threshold calibration sweep and the full benchmark profile (20 tasks) are not implemented.
 
 ## AI assistance
